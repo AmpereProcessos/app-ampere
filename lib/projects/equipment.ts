@@ -76,8 +76,9 @@ function meaningful(value?: string | number | null) {
 	return /[1-9]/.test(text) ? text : "";
 }
 
-function legacyInverter(value?: string | null) {
-	const raw = value?.trim() || "";
+// Some imported projects store spreadsheet numbers (e.g. -36522) here; they carry no inverter data.
+function legacyInverter(value?: unknown) {
+	const raw = typeof value === "string" ? value.trim() : "";
 	const text = /^0\s*x\s*\(\s*0\s*w\s*\)$/i.test(raw) ? "" : raw;
 	// Historical formats: 1xBRAND(5000W), 1 - 6 kW, and 1x(5000W).
 	const quantities = [...text.matchAll(/(?:^|[\s/])\s*(\d+)\s*(?:x|\s-\s)/gi)];

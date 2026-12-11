@@ -9,6 +9,7 @@ import createHttpError from "http-errors";
 import { Collection, Filter } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export type TTechnicalAnalysisByFiltersResult = {
 	analysis: TTechnicalAnalysisDTOSimplified[];
@@ -18,14 +19,12 @@ export type TTechnicalAnalysisByFiltersResult = {
 
 const QueryParamsSchema = z.object({
 	after: z.string({
-		required_error: "Parâmetros de período não fornecidos ou inválidos.",
-		invalid_type_error: "Parâmetros de período não fornecidos ou inválidos.",
+		error: zodTypeError({ required: "Parâmetros de período não fornecidos ou inválidos.", invalidType: "Parâmetros de período não fornecidos ou inválidos." }),
 	}),
 	before: z.string({
-		required_error: "Parâmetros de período não fornecidos ou inválidos.",
-		invalid_type_error: "Parâmetros de período não fornecidos ou inválidos.",
+		error: zodTypeError({ required: "Parâmetros de período não fornecidos ou inválidos.", invalidType: "Parâmetros de período não fornecidos ou inválidos." }),
 	}),
-	page: z.string({ required_error: "Parâmetro de páginação não informado." }),
+	page: z.string({ error: zodTypeError({ required: "Parâmetro de páginação não informado." }) }),
 });
 type PostResponse = {
 	data: TTechnicalAnalysisByFiltersResult;

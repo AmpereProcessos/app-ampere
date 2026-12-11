@@ -5,9 +5,10 @@ import type { TMaterial } from "@/utils/schemas/materials";
 import connectToWarehouseDatabase from "@/utils/services/mongodb/warehouse";
 import type { NextApiRequest, NextApiResponse } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetMaterialsSnapshotInputSchema = z.object({
-	paramDate: z.string({ required_error: "Data de início é obrigatória", invalid_type_error: "Data de início inválida." }).datetime({
+	paramDate: z.string({ error: zodTypeError({ required: "Data de início é obrigatória", invalidType: "Data de início inválida." }) }).datetime({
 		message: "Data de início inválida.",
 	}),
 });

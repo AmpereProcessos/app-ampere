@@ -164,7 +164,7 @@ export default async function handler(req, res) {
 		let changes = req.body.map((mat) => {
 			return {
 				updateOne: {
-					filter: { _id: ObjectId(mat._id) },
+					filter: { _id: new ObjectId(mat._id) },
 					update: {
 						$set: { "contrato.comissaoVendedor": mat.porcentagemComissao },
 					},

@@ -8,10 +8,10 @@ export default async function handler(req, res) {
 		console.log(id, changes);
 		let newDocument = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(id),
+				_id: new ObjectId(id),
 			},
 			{ $set: changes },
-			{ returnNewDocument: true },
+			{ returnNewDocument: true, includeResultMetadata: true },
 		);
 		// await collection.insertOne(req.body);
 		//  return res.status(201).json("Proposta gerada");*/
@@ -23,19 +23,19 @@ export default async function handler(req, res) {
 		if (req.body.rejected == true) {
 			let newDocument = await collection.findOneAndUpdate(
 				{
-					_id: ObjectId(req.body.id),
+					_id: new ObjectId(req.body.id),
 				},
 				{ $set: { rejected: req.body.rejected } },
-				{ returnNewDocument: true },
+				{ returnNewDocument: true, includeResultMetadata: true },
 			);
 			return res.json(newDocument);
 		} else {
 			let newDocument = await collection.findOneAndUpdate(
 				{
-					_id: ObjectId(req.body.id),
+					_id: new ObjectId(req.body.id),
 				},
 				{ $set: { currentPlanOption: Number(req.body.plan) } },
-				{ returnNewDocument: true },
+				{ returnNewDocument: true, includeResultMetadata: true },
 			);
 			return res.json(newDocument);
 		}
@@ -45,7 +45,7 @@ export default async function handler(req, res) {
 		const collection = db.collection("infos");
 		let newDocument = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(id),
+				_id: new ObjectId(id),
 			},
 			{ $set: { closed: true } },
 			{ returnNewDocument: true },
@@ -57,7 +57,7 @@ export default async function handler(req, res) {
 			const id = req.query.id;
 			console.log(id);
 			const collection = db.collection("infos");
-			let response = await collection.deleteOne({ _id: ObjectId(id) });
+			let response = await collection.deleteOne({ _id: new ObjectId(id) });
 			if (response.deletedCount == 0) {
 				throw { msg: "Proposta não encontrada." };
 			}

@@ -6,39 +6,35 @@ import createHttpError from "http-errors";
 import { type Db, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetManySupportCallsInputSchema = z.object({
 	page: z
 		.string({
-			required_error: "Página não informada",
-			invalid_type_error: "Tipo não válido para página",
+			error: zodTypeError({ required: "Página não informada", invalidType: "Tipo não válido para página" }),
 		})
 		.transform((s) => Number(s)),
 	periodField: z.enum(["abertura", "fechamento"]).optional().nullable(),
 	periodAfter: z
 		.string({
-			required_error: "Período depois não informado",
-			invalid_type_error: "Tipo não válido para período depois",
+			error: zodTypeError({ required: "Período depois não informado", invalidType: "Tipo não válido para período depois" }),
 		})
 		.optional()
 		.nullable(),
 	periodBefore: z
 		.string({
-			required_error: "Período antes não informado",
-			invalid_type_error: "Tipo não válido para período antes",
+			error: zodTypeError({ required: "Período antes não informado", invalidType: "Tipo não válido para período antes" }),
 		})
 		.optional()
 		.nullable(),
 	status: z
 		.string({
-			required_error: "Status não informado",
-			invalid_type_error: "Tipo não válido para status",
+			error: zodTypeError({ required: "Status não informado", invalidType: "Tipo não válido para status" }),
 		})
 		.transform((s) => s.split(",").filter((s) => s.trim().length > 0)),
 	search: z
 		.string({
-			required_error: "Busca não informada",
-			invalid_type_error: "Tipo não válido para busca",
+			error: zodTypeError({ required: "Busca não informada", invalidType: "Tipo não válido para busca" }),
 		})
 		.optional()
 		.nullable(),
@@ -47,8 +43,7 @@ export type TGetManySupportCallsInput = z.infer<typeof GetManySupportCallsInputS
 
 const GetSupportCallByIdInputSchema = z.object({
 	id: z.string({
-		required_error: "ID não informado",
-		invalid_type_error: "Tipo não válido para ID",
+		error: zodTypeError({ required: "ID não informado", invalidType: "Tipo não válido para ID" }),
 	}),
 });
 export type TGetSupportCallByIdInput = z.infer<typeof GetSupportCallByIdInputSchema>;
@@ -188,8 +183,7 @@ const createSupportCallHandler: NextApiHandler<TCreateSupportCallOutput> = async
 
 const UpdateSupportCallInputSchema = z.object({
 	id: z.string({
-		required_error: "ID não informado",
-		invalid_type_error: "Tipo não válido para ID",
+		error: zodTypeError({ required: "ID não informado", invalidType: "Tipo não válido para ID" }),
 	}),
 	changes: SupportCallSchema.partial(),
 });

@@ -1,5 +1,6 @@
 import { ObjectId } from "mongodb";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GeneralNotificationSchema = z.object({
 	remetente: z.string(),
@@ -13,35 +14,31 @@ const GeneralNotificationSchema = z.object({
 	dataDeLeitura: z.union([z.string(), z.date()]).optional().nullable(),
 });
 export const InsertNotificationSchema = z.object({
-	remetente: z.string({ required_error: "Remetente não informado.", invalid_type_error: "Tipo não válido para remetente." }),
-	remetenteId: z.string({ invalid_type_error: "Tipo não válido para o ID do remetente." }).optional().nullable(),
-	destinatario: z.string({ required_error: "Destinatário não informado.", invalid_type_error: "Tipo não válido para destinatário." }),
+	remetente: z.string({ error: zodTypeError({ required: "Remetente não informado.", invalidType: "Tipo não válido para remetente." }) }),
+	remetenteId: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do remetente." }) }).optional().nullable(),
+	destinatario: z.string({ error: zodTypeError({ required: "Destinatário não informado.", invalidType: "Tipo não válido para destinatário." }) }),
 	projetoReferencia: z
 		.union([z.number(), z.string()], {
-			required_error: "Projeto referência não informado.",
-			invalid_type_error: "Tipo não válido para projeto referência.",
+			error: zodTypeError({ required: "Projeto referência não informado.", invalidType: "Tipo não válido para projeto referência." }),
 		})
 		.optional()
 		.nullable(),
 	nomeDoProjeto: z
-		.string({ required_error: "Nome do projeto não informado.", invalid_type_error: "Tipo não válido para nome do projeto." })
+		.string({ error: zodTypeError({ required: "Nome do projeto não informado.", invalidType: "Tipo não válido para nome do projeto." }) })
 		.optional()
 		.nullable(),
 	mensagem: z
 		.string({
-			required_error: "Mensagem não informada.",
-			invalid_type_error: "Tipo não válido para mensagem.",
+			error: zodTypeError({ required: "Mensagem não informada.", invalidType: "Tipo não válido para mensagem." }),
 		})
 		.min(3, "Digite uma mensagem de ao menos 3 letras."),
-	lido: z.boolean({ required_error: "Status de leitura não informado.", invalid_type_error: "Tipo não válido para status de leitura." }),
+	lido: z.boolean({ error: zodTypeError({ required: "Status de leitura não informado.", invalidType: "Tipo não válido para status de leitura." }) }),
 	dataDeEnvio: z.union([z.date(), z.string()], {
-		required_error: "Data de envio não informada.",
-		invalid_type_error: "Tipo não válido para data de envio.",
+		error: zodTypeError({ required: "Data de envio não informada.", invalidType: "Tipo não válido para data de envio." }),
 	}),
 	dataDeLeitura: z
 		.union([z.date(), z.string()], {
-			required_error: "Data de envio não informada.",
-			invalid_type_error: "Tipo não válido para data de envio.",
+			error: zodTypeError({ required: "Data de envio não informada.", invalidType: "Tipo não válido para data de envio." }),
 		})
 		.optional()
 		.nullable(),

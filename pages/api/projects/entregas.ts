@@ -6,36 +6,37 @@ import dayjs from "dayjs";
 import type { Db, Filter } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const ProjectDeliveryQueryFiltersSchema = z.object({
-	search: z.string({ invalid_type_error: "Tipo não válido para o filtro de busca." }).optional().nullable(),
+	search: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de busca." }) }).optional().nullable(),
 	deliveryStatus: z
-		.string({ invalid_type_error: "Tipo não válido para o filtro de status de entrega." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de status de entrega." }) })
 		.optional()
 		.nullable()
 		.transform((v) => (v ? v.split(",") : [])),
 	cities: z
-		.string({ invalid_type_error: "Tipo não válido para o filtro de cidades." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de cidades." }) })
 		.optional()
 		.nullable()
 		.transform((v) => (v ? v.split(",") : [])),
 	ufs: z
-		.string({ invalid_type_error: "Tipo não válido para o filtro de UFs." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de UFs." }) })
 		.optional()
 		.nullable()
 		.transform((v) => (v ? v.split(",") : [])),
 	tagIds: z
-		.string({ invalid_type_error: "Tipo não válido para o filtro de IDs de etiquetas." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de IDs de etiquetas." }) })
 		.optional()
 		.nullable()
 		.transform((v) => (v ? v.split(",") : [])),
 	purchasedOnly: z
-		.string({ invalid_type_error: "Tipo não válido para o filtro de projetos comprados." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de projetos comprados." }) })
 		.optional()
 		.nullable()
 		.transform((v) => v === "true"),
 	deliveredRecentOnly: z
-		.string({ invalid_type_error: "Tipo não válido para o filtro de projetos entregues." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de projetos entregues." }) })
 		.optional()
 		.nullable()
 		.transform((v) => v === "true"),

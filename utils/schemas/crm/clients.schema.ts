@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ObjectId } from "mongodb";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const GeneralClientSchema = z.object({
 	representante: z.object({
@@ -35,18 +36,16 @@ export const GeneralClientSchema = z.object({
 export const InsertClientSchema = z.object({
 	representante: z.object(
 		{
-			id: z.string({ required_error: "Informe o ID do representante." }),
-			nome: z.string({ required_error: "Informe o nome do representante." }),
+			id: z.string({ error: zodTypeError({ required: "Informe o ID do representante." }) }),
+			nome: z.string({ error: zodTypeError({ required: "Informe o nome do representante." }) }),
 		},
 		{
-			required_error: "Por favor, especifique o representante.",
-			invalid_type_error: "Por favor, especifique o representante.",
+			error: zodTypeError({ required: "Por favor, especifique o representante.", invalidType: "Por favor, especifique o representante." }),
 		},
 	),
 	nome: z
 		.string({
-			required_error: "Por favor, preencha o nome do cliente.",
-			invalid_type_error: "Por favor, preencha o nome do cliente.",
+			error: zodTypeError({ required: "Por favor, preencha o nome do cliente.", invalidType: "Por favor, preencha o nome do cliente." }),
 		})
 		.min(5, { message: "Por favor, preencha um nome com ao menos 5 letras." }),
 	idParceiro: z.string().optional().nullable(),
@@ -54,38 +53,32 @@ export const InsertClientSchema = z.object({
 	idIndicacao: z.string().optional().nullable(),
 	cpfCnpj: z
 		.string({
-			required_error: "Por favor, preencha o CPF ou CNPJ do cliente.",
-			invalid_type_error: "Por favor, preencha o CPF ou CNPJ do cliente.",
+			error: zodTypeError({ required: "Por favor, preencha o CPF ou CNPJ do cliente.", invalidType: "Por favor, preencha o CPF ou CNPJ do cliente." }),
 		})
 		.optional(),
 	telefonePrimario: z
 		.string({
-			required_error: "Por favor, preencha o telefone do cliente.",
-			invalid_type_error: "Por favor, preencha o telefone do cliente.",
+			error: zodTypeError({ required: "Por favor, preencha o telefone do cliente.", invalidType: "Por favor, preencha o telefone do cliente." }),
 		})
 		.min(11, "Por favor, preencha um um telefone válido."),
 	telefoneSecundario: z.string().optional(),
 	email: z.string({
-		required_error: "Por favor, preencha o email do cliente.",
-		invalid_type_error: "Por favor, preencha o email do cliente.",
+		error: zodTypeError({ required: "Por favor, preencha o email do cliente.", invalidType: "Por favor, preencha o email do cliente." }),
 	}),
-	cep: z.string({ required_error: "Por favor, preencha o CEP do cliente." }),
+	cep: z.string({ error: zodTypeError({ required: "Por favor, preencha o CEP do cliente." }) }),
 	bairro: z.string({
-		required_error: "Por favor, preencha o bairro do cliente.",
+		error: zodTypeError({ required: "Por favor, preencha o bairro do cliente." }),
 	}),
 	endereco: z.string({
-		required_error: "Por favor, preencha o endereço do cliente.",
-		invalid_type_error: "Por favor, preencha o endereço do cliente.",
+		error: zodTypeError({ required: "Por favor, preencha o endereço do cliente.", invalidType: "Por favor, preencha o endereço do cliente." }),
 	}),
 	numeroOuIdentificador: z.string({
-		required_error: "Por favor, preencha o número ou código que identifique a residência.",
-		invalid_type_error: "Por favor, preencha o número ou código que identifique a residência.",
+		error: zodTypeError({ required: "Por favor, preencha o número ou código que identifique a residência.", invalidType: "Por favor, preencha o número ou código que identifique a residência." }),
 	}),
 	complemento: z.string(),
-	uf: z.string({ required_error: "Por vavor, preencha a UF do cliente.", invalid_type_error: "Tipo não válido para a UF do cliente." }),
+	uf: z.string({ error: zodTypeError({ required: "Por vavor, preencha a UF do cliente.", invalidType: "Tipo não válido para a UF do cliente." }) }),
 	cidade: z.string({
-		required_error: "Por favor, preencha a cidade do cliente.",
-		invalid_type_error: "Por favor, preencha a cidade do cliente.",
+		error: zodTypeError({ required: "Por favor, preencha a cidade do cliente.", invalidType: "Por favor, preencha a cidade do cliente." }),
 	}),
 	indicador: z.string().optional(),
 	canalVenda: z.string().optional().nullable(),

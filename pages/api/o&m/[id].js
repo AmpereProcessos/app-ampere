@@ -6,7 +6,7 @@ export default async function handler(req, res) {
 		const db = await connectToDatabase(process.env.DB2_KEY);
 		const collection = db.collection("infos");
 		let user = await collection.findOne({
-			_id: ObjectId(id),
+			_id: new ObjectId(id),
 		});
 		return res.status(201).json(user);
 	}

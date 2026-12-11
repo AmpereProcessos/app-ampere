@@ -9,7 +9,7 @@ import { NextApiHandler } from "next";
 import { z } from "zod";
 
 const UpdateManyServiceOrdersByProjectIdPayloadSchema = z.object({
-  filters: z.record(z.any()),
+  filters: z.record(z.string(), z.any()),
   changes: ServiceOrderSchema.partial(),
 });
 const handleUpdateManyServiceOrders: NextApiHandler<any> = async (req, res) => {

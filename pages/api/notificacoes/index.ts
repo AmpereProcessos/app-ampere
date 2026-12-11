@@ -10,6 +10,7 @@ import { type Collection, type Db, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import type { TAuthSession } from "@/lib/authentication/types";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type GetResponse = {
 	data: TNotification[] | TNotification;
@@ -42,41 +43,34 @@ type PostResponse = {
 const CreateNotificationInputSchema = z.object({
 	notificadosIds: z.array(
 		z.string({
-			required_error: "ID do destinatário não informado.",
-			invalid_type_error: "Tipo não válido para ID do destinatário.",
+			error: zodTypeError({ required: "ID do destinatário não informado.", invalidType: "Tipo não válido para ID do destinatário." }),
 		}),
 	),
 	assunto: z.string({
-		required_error: "Assunto não informado.",
-		invalid_type_error: "Tipo não válido para assunto.",
+		error: zodTypeError({ required: "Assunto não informado.", invalidType: "Tipo não válido para assunto." }),
 	}),
 	corpo: z.string({
-		required_error: "Corpo não informado.",
-		invalid_type_error: "Tipo não válido para corpo.",
+		error: zodTypeError({ required: "Corpo não informado.", invalidType: "Tipo não válido para corpo." }),
 	}),
 	acaoPrimaria: z
 		.object({
 			titulo: z.string({
-				required_error: "Título não informado.",
-				invalid_type_error: "Tipo não válido para título.",
+				error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para título." }),
 			}),
 			link: z.string({
-				required_error: "Link não informado.",
-				invalid_type_error: "Tipo não válido para link.",
+				error: zodTypeError({ required: "Link não informado.", invalidType: "Tipo não válido para link." }),
 			}),
 		})
 		.optional()
 		.nullable(),
 	enviarSMS: z
 		.boolean({
-			required_error: "Envio de SMS não informado.",
-			invalid_type_error: "Tipo não válido para envio de SMS.",
+			error: zodTypeError({ required: "Envio de SMS não informado.", invalidType: "Tipo não válido para envio de SMS." }),
 		})
 		.optional(),
 	enviarEmail: z
 		.boolean({
-			required_error: "Envio de e-mail não informado.",
-			invalid_type_error: "Tipo não válido para envio de e-mail.",
+			error: zodTypeError({ required: "Envio de e-mail não informado.", invalidType: "Tipo não válido para envio de e-mail." }),
 		})
 		.optional(),
 });

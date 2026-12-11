@@ -1,4 +1,5 @@
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ProjectJourneyLegacySchema = z.object({
 	assDocumentacoes: z.boolean().optional().nullable(),
@@ -29,22 +30,18 @@ export const ProjectJourneyLegacySchema = z.object({
 
 export const ProjectJourneyStageLegacySchema = z.object({
 	ordem: z.number({
-		required_error: "Ordem do estágio não informada.",
-		invalid_type_error: "Ordem do estágio inválida.",
+		error: zodTypeError({ required: "Ordem do estágio não informada.", invalidType: "Ordem do estágio inválida." }),
 	}),
 	titulo: z.string({
-		required_error: "Título do estágio não informado.",
-		invalid_type_error: "Título do estágio inválido.",
+		error: zodTypeError({ required: "Título do estágio não informado.", invalidType: "Título do estágio inválido." }),
 	}),
 	versao: z.literal("LEGADO"),
 	concluido: z.boolean({
-		required_error: "Status de conclusão do estágio não informado.",
-		invalid_type_error: "Status de conclusão do estágio inválido.",
+		error: zodTypeError({ required: "Status de conclusão do estágio não informado.", invalidType: "Status de conclusão do estágio inválido." }),
 	}),
 	dataConclusao: z
 		.string({
-			required_error: "Data de conclusão do estágio não informada.",
-			invalid_type_error: "Data de conclusão do estágio inválida.",
+			error: zodTypeError({ required: "Data de conclusão do estágio não informada.", invalidType: "Data de conclusão do estágio inválida." }),
 		})
 		.optional()
 		.nullable(),
@@ -125,12 +122,10 @@ export const ProjectJourneyStageWorkflowActionTriggerNativeSchema = z.object({
 
 export const ProjectJourneyStageWorkflowSchema = z.object({
 	ordem: z.number({
-		required_error: "Ordem do estágio não informada.",
-		invalid_type_error: "Ordem do estágio inválida.",
+		error: zodTypeError({ required: "Ordem do estágio não informada.", invalidType: "Ordem do estágio inválida." }),
 	}),
 	titulo: z.string({
-		required_error: "Título do estágio não informado.",
-		invalid_type_error: "Título do estágio inválido.",
+		error: zodTypeError({ required: "Título do estágio não informado.", invalidType: "Título do estágio inválido." }),
 	}),
 	versao: z.literal("WORKFLOW"),
 	acoes: z.array(
@@ -138,13 +133,11 @@ export const ProjectJourneyStageWorkflowSchema = z.object({
 			tipo: z.enum(["ENVIAR_MENSAGEM_TEMPLATE_WHATSAPP"]),
 			metadados: z.object({
 				whatsappTemplateId: z.string({
-					required_error: "ID do template do WhatsApp não informado.",
-					invalid_type_error: "ID do template do WhatsApp inválido.",
+					error: zodTypeError({ required: "ID do template do WhatsApp não informado.", invalidType: "ID do template do WhatsApp inválido." }),
 				}),
 				whatsappMessageId: z
 					.string({
-						required_error: "ID da mensagem do WhatsApp não informado.",
-						invalid_type_error: "ID da mensagem do WhatsApp inválido.",
+						error: zodTypeError({ required: "ID da mensagem do WhatsApp não informado.", invalidType: "ID da mensagem do WhatsApp inválido." }),
 					})
 					.optional()
 					.nullable(),
@@ -153,13 +146,11 @@ export const ProjectJourneyStageWorkflowSchema = z.object({
 	),
 	gatilho: ProjectJourneyStageWorkflowActionTriggerNativeSchema,
 	concluido: z.boolean({
-		required_error: "Status de conclusão do estágio não informado.",
-		invalid_type_error: "Status de conclusão do estágio inválido.",
+		error: zodTypeError({ required: "Status de conclusão do estágio não informado.", invalidType: "Status de conclusão do estágio inválido." }),
 	}),
 	dataConclusao: z
 		.string({
-			required_error: "Data de ativação não informada.",
-			invalid_type_error: "Data de ativação inválida.",
+			error: zodTypeError({ required: "Data de ativação não informada.", invalidType: "Data de ativação inválida." }),
 		})
 		.datetime({ message: "Formato inválido para data de ativação." })
 		.optional()
@@ -169,21 +160,18 @@ export type TProjectJourneyStageWorkflow = z.infer<typeof ProjectJourneyStageWor
 
 export const ProjectJourneySchema = z.object({
 	anotacoes: z.string({
-		required_error: "Anotações do projeto não informadas.",
-		invalid_type_error: "Anotações do projeto inválidas.",
+		error: zodTypeError({ required: "Anotações do projeto não informadas.", invalidType: "Anotações do projeto inválidas." }),
 	}),
 	estagios: z.array(z.discriminatedUnion("versao", [ProjectJourneyStageLegacySchema, ProjectJourneyStageWorkflowSchema])),
 	dataUltimaInteracao: z
 		.string({
-			required_error: "Data da última interação não informada.",
-			invalid_type_error: "Data da última interação inválida.",
+			error: zodTypeError({ required: "Data da última interação não informada.", invalidType: "Data da última interação inválida." }),
 		})
 		.optional()
 		.nullable(),
 	dataEfetivacao: z
 		.string({
-			required_error: "Data de efetivação não informada.",
-			invalid_type_error: "Data de efetivação inválida.",
+			error: zodTypeError({ required: "Data de efetivação não informada.", invalidType: "Data de efetivação inválida." }),
 		})
 		.optional()
 		.nullable(),

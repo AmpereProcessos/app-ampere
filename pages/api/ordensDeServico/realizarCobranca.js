@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 		console.log(req.body);
 		var newObj = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(req.body.id),
+				_id: new ObjectId(req.body.id),
 				"ordensDeServico.index": req.body.index,
 			},
 			{
@@ -41,6 +41,7 @@ export default async function handler(req, res) {
 			},
 			{
 				returnDocument: "after",
+				includeResultMetadata: true,
 			},
 		);
 		res.json(newObj);
@@ -49,7 +50,7 @@ export default async function handler(req, res) {
 		const collection = db.collection("dados");
 		var newObj = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(req.body.id),
+				_id: new ObjectId(req.body.id),
 				"ordensDeServico.index": req.body.index,
 			},
 			{
@@ -59,6 +60,7 @@ export default async function handler(req, res) {
 			},
 			{
 				returnDocument: "after",
+				includeResultMetadata: true,
 			},
 		);
 		res.json(newObj);

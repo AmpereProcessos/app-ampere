@@ -6,6 +6,7 @@ import createHttpError from "http-errors";
 import type { Db, Filter } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export type TPurchaseControlsByFiltersResult = {
 	purchaseControls: TPurchaseControlSimplifiedDTO[];
@@ -13,7 +14,7 @@ export type TPurchaseControlsByFiltersResult = {
 	totalPages: number;
 };
 const QueryParamsSchema = z.object({
-	page: z.string({ required_error: "Parâmetro de páginação não informado." }),
+	page: z.string({ error: zodTypeError({ required: "Parâmetro de páginação não informado." }) }),
 });
 const getPurchasesControlsBySearchRoute: NextApiHandler<{ data: TPurchaseControlsByFiltersResult }> = async (req, res) => {
 	const PAGE_SIZE = 50;

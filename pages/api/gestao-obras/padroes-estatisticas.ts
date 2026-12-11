@@ -4,10 +4,11 @@ import connectToDatabase from "@/utils/services/mongodb/projects";
 import createHttpError from "http-errors";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const EnergyPAStatsQueryParams = z.object({
-	after: z.string({ required_error: "A data de início é obrigatória." }).datetime({ message: "A data de início deve ser uma data válida." }),
-	before: z.string({ required_error: "A data de término é obrigatória." }).datetime({ message: "A data de término deve ser uma data válida." }),
+	after: z.string({ error: zodTypeError({ required: "A data de início é obrigatória." }) }).datetime({ message: "A data de início deve ser uma data válida." }),
+	before: z.string({ error: zodTypeError({ required: "A data de término é obrigatória." }) }).datetime({ message: "A data de término deve ser uma data válida." }),
 });
 export type TEnergyPAStatsInput = z.infer<typeof EnergyPAStatsQueryParams>;
 export type TEnergyPAStatsOutput = {

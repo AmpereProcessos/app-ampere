@@ -11,6 +11,7 @@ import dayjs from "dayjs";
 import { type Filter, type WithId, type Collection, type Db, ObjectId } from "mongodb";
 import { type NextApiHandler, type NextApiRequest, type NextApiResponse } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const PAGE_SIZE = 25;
 
@@ -152,23 +153,20 @@ const getAccountingEntriesRoute: NextApiHandler = async (
 
 const UpdateAccountingEntryInputSchema = z.object({
   entryId: z.string({
-    required_error: "ID do lançamento contábil não informado.",
-    invalid_type_error: "Tipo inválido para o ID do lançamento contábil.",
+    error: zodTypeError({ required: "ID do lançamento contábil não informado.", invalidType: "Tipo inválido para o ID do lançamento contábil." }),
   }),
   entry: AccountingEntriesSchema,
   entryFinancialTransactions: z.array(
     FinancialTransactionSchema.omit({ lancamentoContabil: true, autor: true }).extend({
       id: z
         .string({
-          required_error: "ID da transação financeira não informado.",
-          invalid_type_error: "Tipo inválido para o ID da transação financeira.",
+          error: zodTypeError({ required: "ID da transação financeira não informado.", invalidType: "Tipo inválido para o ID da transação financeira." }),
         })
         .optional()
         .nullable(),
       deletar: z
         .boolean({
-          required_error: "Deletar não informado.",
-          invalid_type_error: "Tipo inválido para o deletar.",
+          error: zodTypeError({ required: "Deletar não informado.", invalidType: "Tipo inválido para o deletar." }),
         })
         .optional()
         .nullable(),

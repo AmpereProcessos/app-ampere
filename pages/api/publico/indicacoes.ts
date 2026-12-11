@@ -10,6 +10,7 @@ import createHttpError from "http-errors";
 import { Collection, Db, ObjectId, WithId } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export type TIndicationProject = Pick<TCRMProject, "nome" | "funis" | "solicitacaoContrato" | "contrato"> & { _id: string };
 
@@ -39,11 +40,10 @@ const getIndications: NextApiHandler<GetResponse> = async (req, res) => {
 };
 
 const IndicationSchema = z.object({
-	nome: z.string({ required_error: "Nome do indicado não informado.", invalid_type_error: "Tipo não válido para o nome do indicado." }),
-	telefone: z.string({ required_error: "Telefone do indicado não informado.", invalid_type_error: "Tipo não válido para o telefone do indicado." }),
+	nome: z.string({ error: zodTypeError({ required: "Nome do indicado não informado.", invalidType: "Tipo não válido para o nome do indicado." }) }),
+	telefone: z.string({ error: zodTypeError({ required: "Telefone do indicado não informado.", invalidType: "Tipo não válido para o telefone do indicado." }) }),
 	idIndicacao: z.string({
-		required_error: "ID de referência do indicador não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do indicador.",
+		error: zodTypeError({ required: "ID de referência do indicador não informado.", invalidType: "Tipo não válido para o ID de referência do indicador." }),
 	}),
 });
 export type TIndicationBody = z.infer<typeof IndicationSchema>;

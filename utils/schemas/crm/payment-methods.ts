@@ -1,34 +1,29 @@
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { AuthorSchema } from "./user.schema";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const FractionnementItemSchema = z.object({
 	porcentagem: z.number({
-		required_error: "Porcentagem do item de fracionamento não informada.",
-		invalid_type_error: "Tipo não válido para porcentagem do item de fracionamento.",
+		error: zodTypeError({ required: "Porcentagem do item de fracionamento não informada.", invalidType: "Tipo não válido para porcentagem do item de fracionamento." }),
 	}),
 	metodo: z.string({
-		required_error: "Método do item de fracionamento não informado.",
-		invalid_type_error: "Tipo não válido para o método do item de fracionamento.",
+		error: zodTypeError({ required: "Método do item de fracionamento não informado.", invalidType: "Tipo não válido para o método do item de fracionamento." }),
 	}),
 	maximoParcelas: z.number({
-		required_error: "Número máximo de parcelas do item de fracionamento não informado.",
-		invalid_type_error: "Tipo não válido para o número máximo de parcelas do item de fracionamento.",
+		error: zodTypeError({ required: "Número máximo de parcelas do item de fracionamento não informado.", invalidType: "Tipo não válido para o número máximo de parcelas do item de fracionamento." }),
 	}),
 	parcelas: z
 		.number({
-			required_error: "Número de parcelas do item de fracionamento não informado.",
-			invalid_type_error: "Tipo não válido para o número de parcelas do item de fracionamento.",
+			error: zodTypeError({ required: "Número de parcelas do item de fracionamento não informado.", invalidType: "Tipo não válido para o número de parcelas do item de fracionamento." }),
 		})
 		.optional()
 		.nullable(),
 	taxaUnica: z.number({
-		required_error: "Taxa única do item de fracionamento não informada.",
-		invalid_type_error: "Tipo não válido para a taxa única do item de fracionamento.",
+		error: zodTypeError({ required: "Taxa única do item de fracionamento não informada.", invalidType: "Tipo não válido para a taxa única do item de fracionamento." }),
 	}),
 	taxaJuros: z.number({
-		required_error: "Taxa de juros do item de fracionamento não informada.",
-		invalid_type_error: "Tipo não válido para a taxa de juros do item de fracionamento.",
+		error: zodTypeError({ required: "Taxa de juros do item de fracionamento não informada.", invalidType: "Tipo não válido para a taxa de juros do item de fracionamento." }),
 	}),
 	modalidade: z
 		.union([z.literal("SIMPLES"), z.literal("COMPOSTOS")])
@@ -49,26 +44,23 @@ const GeneralPaymentMethodSchema = z.object({
 export const InsertPaymentMethodSchema = z.object({
 	nome: z
 		.string({
-			required_error: "Nome da metodologia de pagamento não informado.",
-			invalid_type_error: "Tipo não válido para o nome da metodologia de pagamento.",
+			error: zodTypeError({ required: "Nome da metodologia de pagamento não informado.", invalidType: "Tipo não válido para o nome da metodologia de pagamento." }),
 		})
 		.min(2, "Por favor, dê um título de ao menos 2 letras para o método de pagamento."),
 	ativo: z.boolean({
-		required_error: "Estado de ativação do método não informado.",
-		invalid_type_error: "Tipo não válido para o estado de ativação do método.",
+		error: zodTypeError({ required: "Estado de ativação do método não informado.", invalidType: "Tipo não válido para o estado de ativação do método." }),
 	}),
 	idParceiro: z
-		.string({ required_error: "Referência a parceiro não informada.", invalid_type_error: "Tipo não válido para referência a parceiro." })
+		.string({ error: zodTypeError({ required: "Referência a parceiro não informada.", invalidType: "Tipo não válido para referência a parceiro." }) })
 		.optional()
 		.nullable(),
 	descricao: z.string({
-		required_error: "Descrição da metodologia de pagamento não informada.",
-		invalid_type_error: "Tipo não válido para a descrição da metodologia de pagamento.",
+		error: zodTypeError({ required: "Descrição da metodologia de pagamento não informada.", invalidType: "Tipo não válido para a descrição da metodologia de pagamento." }),
 	}),
 	fracionamento: z.array(FractionnementItemSchema).min(1, "Adicione ao menos um item de fracionamento."),
 	autor: AuthorSchema,
 	dataInsercao: z
-		.string({ required_error: "Data de inserção do método não informada.", invalid_type_error: "Tipo não válido para data de inserção do método." })
+		.string({ error: zodTypeError({ required: "Data de inserção do método não informada.", invalidType: "Tipo não válido para data de inserção do método." }) })
 		.datetime(),
 });
 

@@ -1,192 +1,158 @@
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 export const AuthorSchema = z.object({
-	id: z.string({ required_error: "ID de referência do autor não fornecido.", invalid_type_error: "Tipo não válido para o ID do autor." }),
-	nome: z.string({ required_error: "Nome do autor não fornecido.", invalid_type_error: "Tipo não válido para o nome do autor." }),
-	avatar_url: z.string({ invalid_type_error: "Avatar do autor não fornecido." }).optional().nullable(),
+	id: z.string({ error: zodTypeError({ required: "ID de referência do autor não fornecido.", invalidType: "Tipo não válido para o ID do autor." }) }),
+	nome: z.string({ error: zodTypeError({ required: "Nome do autor não fornecido.", invalidType: "Tipo não válido para o nome do autor." }) }),
+	avatar_url: z.string({ error: zodTypeError({ invalidType: "Avatar do autor não fornecido." }) }).optional().nullable(),
 });
 
 const PermissionsSchema = z.object({
 	usuarios: z.object({
 		escopo: z.array(z.string()).optional().nullable(),
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de usuários não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de usuários.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de usuários não informada.", invalidType: "Tipo não válido para permissão de visualização de usuários." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de usuários não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de usuários.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de usuários não informada.", invalidType: "Tipo não válido para permissão de edição de usuários." }),
 		}),
 		criar: z.boolean({
-			required_error: "Ativação da permissão de criação de usuários não informada.",
-			invalid_type_error: "Tipo não válido para permissão de criação de usuários.",
+			error: zodTypeError({ required: "Ativação da permissão de criação de usuários não informada.", invalidType: "Tipo não válido para permissão de criação de usuários." }),
 		}),
 	}),
 	comercial: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização comercial não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização comercial.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização comercial não informada.", invalidType: "Tipo não válido para permissão de visualização comercial." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição comercial não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição comercial.",
+			error: zodTypeError({ required: "Ativação da permissão de edição comercial não informada.", invalidType: "Tipo não válido para permissão de edição comercial." }),
 		}),
 	}),
 	posVenda: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização pós-venda não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização pós-venda.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização pós-venda não informada.", invalidType: "Tipo não válido para permissão de visualização pós-venda." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição pós-venda não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição pós-venda.",
+			error: zodTypeError({ required: "Ativação da permissão de edição pós-venda não informada.", invalidType: "Tipo não válido para permissão de edição pós-venda." }),
 		}),
 	}),
 	suprimentos: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de suprimentos não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de suprimentos.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de suprimentos não informada.", invalidType: "Tipo não válido para permissão de visualização de suprimentos." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de suprimentos não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de suprimentos.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de suprimentos não informada.", invalidType: "Tipo não válido para permissão de edição de suprimentos." }),
 		}),
 	}),
 	engenharia: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de engenharia não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de engenharia.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de engenharia não informada.", invalidType: "Tipo não válido para permissão de visualização de engenharia." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de engenharia não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de engenharia.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de engenharia não informada.", invalidType: "Tipo não válido para permissão de edição de engenharia." }),
 		}),
 	}),
 	execucao: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de obras não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de obras.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de obras não informada.", invalidType: "Tipo não válido para permissão de visualização de obras." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de obras não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de obras.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de obras não informada.", invalidType: "Tipo não válido para permissão de edição de obras." }),
 		}),
 	}),
 	suporte: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de suporte não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de suporte.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de suporte não informada.", invalidType: "Tipo não válido para permissão de visualização de suporte." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de suporte não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de suporte.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de suporte não informada.", invalidType: "Tipo não válido para permissão de edição de suporte." }),
 		}),
 	}),
 	administrativo: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de administrativo não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de administrativo.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de administrativo não informada.", invalidType: "Tipo não válido para permissão de visualização de administrativo." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de administrativo não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de administrativo.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de administrativo não informada.", invalidType: "Tipo não válido para permissão de edição de administrativo." }),
 		}),
 	}),
 	financeiro: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de financeiro não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de financeiro.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de financeiro não informada.", invalidType: "Tipo não válido para permissão de visualização de financeiro." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de financeiro não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de financeiro.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de financeiro não informada.", invalidType: "Tipo não válido para permissão de edição de financeiro." }),
 		}),
 	}),
 	recursosHumanos: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de recursos humanos não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de recursos humanos.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de recursos humanos não informada.", invalidType: "Tipo não válido para permissão de visualização de recursos humanos." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de recursos humanos não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de recursos humanos.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de recursos humanos não informada.", invalidType: "Tipo não válido para permissão de edição de recursos humanos." }),
 		}),
 	}),
 	ordensDeServico: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de ordens de serviço não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de ordens de serviço.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de ordens de serviço não informada.", invalidType: "Tipo não válido para permissão de visualização de ordens de serviço." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de ordens de serviço não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de ordens de serviço.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de ordens de serviço não informada.", invalidType: "Tipo não válido para permissão de edição de ordens de serviço." }),
 		}),
 		criar: z.boolean({
-			required_error: "Ativação da permissão de criação de ordens de serviço não informada.",
-			invalid_type_error: "Tipo não válido para permissão de criação de ordens de serviço.",
+			error: zodTypeError({ required: "Ativação da permissão de criação de ordens de serviço não informada.", invalidType: "Tipo não válido para permissão de criação de ordens de serviço." }),
 		}),
 	}),
 	certificacoes: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de certificações não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de certificações.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de certificações não informada.", invalidType: "Tipo não válido para permissão de visualização de certificações." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de certificações não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de certificações.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de certificações não informada.", invalidType: "Tipo não válido para permissão de edição de certificações." }),
 		}),
 		criar: z.boolean({
-			required_error: "Ativação da permissão de criação de certificações não informada.",
-			invalid_type_error: "Tipo não válido para permissão de criação de certificações.",
+			error: zodTypeError({ required: "Ativação da permissão de criação de certificações não informada.", invalidType: "Tipo não válido para permissão de criação de certificações." }),
 		}),
 	}),
 	chats: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de chats não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de chats.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de chats não informada.", invalidType: "Tipo não válido para permissão de visualização de chats." }),
 		}),
 		enviarMensagens: z.boolean({
-			required_error: "Ativação da permissão de envio de mensagens não informada.",
-			invalid_type_error: "Tipo não válido para permissão de envio de mensagens.",
+			error: zodTypeError({ required: "Ativação da permissão de envio de mensagens não informada.", invalidType: "Tipo não válido para permissão de envio de mensagens." }),
 		}),
 	}),
 	almoxarifado: z.object({
 		visualizar: z.boolean({
-			required_error: "Ativação da permissão de visualização de almoxarifado não informada.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de almoxarifado.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de almoxarifado não informada.", invalidType: "Tipo não válido para permissão de visualização de almoxarifado." }),
 		}),
 		editar: z.boolean({
-			required_error: "Ativação da permissão de edição de almoxarifado não informada.",
-			invalid_type_error: "Tipo não válido para permissão de edição de almoxarifado.",
+			error: zodTypeError({ required: "Ativação da permissão de edição de almoxarifado não informada.", invalidType: "Tipo não válido para permissão de edição de almoxarifado." }),
 		}),
 		criar: z.boolean({
-			required_error: "Ativação da permissão de criação de almoxarifado não informada.",
-			invalid_type_error: "Tipo não válido para permissão de criação de almoxarifado.",
+			error: zodTypeError({ required: "Ativação da permissão de criação de almoxarifado não informada.", invalidType: "Tipo não válido para permissão de criação de almoxarifado." }),
 		}),
 	}),
 	gestao: z.object({
 		visualizarResultados: z.boolean({
-			required_error: "Ativação da permissão de visualização de resultados.",
-			invalid_type_error: "Tipo não válido para permissão de visualização de resultados.",
+			error: zodTypeError({ required: "Ativação da permissão de visualização de resultados.", invalidType: "Tipo não válido para permissão de visualização de resultados." }),
 		}),
 		restringirProjetos: z.boolean({
-			required_error: "Ativação da permissão de restrição de projetos.",
-			invalid_type_error: "Tipo não válido para permissão de restrição de projetos.",
+			error: zodTypeError({ required: "Ativação da permissão de restrição de projetos.", invalidType: "Tipo não válido para permissão de restrição de projetos." }),
 		}),
 	}),
 });
 
 const PositionSchema = z.object({
 	cargo: z
-		.string({ required_error: "Nome do cargo não informado.", invalid_type_error: "Tipo não válido para o nome do cargo." })
+		.string({ error: zodTypeError({ required: "Nome do cargo não informado.", invalidType: "Tipo não válido para o nome do cargo." }) })
 		.min(2, "Cargo deve possuir ao menos duas letras."),
-	cbo: z.string({ required_error: "CBO do cargo não informado.", invalid_type_error: "Tipo não válido para o CBO do cargo." }),
+	cbo: z.string({ error: zodTypeError({ required: "CBO do cargo não informado.", invalidType: "Tipo não válido para o CBO do cargo." }) }),
 	dataInicio: z
-		.string({ required_error: "Data de início do cargo não informada.", invalid_type_error: "Tipo não válido para a data de início do cargo." })
+		.string({ error: zodTypeError({ required: "Data de início do cargo não informada.", invalidType: "Tipo não válido para a data de início do cargo." }) })
 		.datetime({ message: "Formato inválido para data de início do cargo." }),
 	dataFinal: z
 		.string({
-			required_error: "Data de fim do cargo não informada.",
-			invalid_type_error: "Tipo não válido para a data de fim do cargo.",
+			error: zodTypeError({ required: "Data de fim do cargo não informada.", invalidType: "Tipo não válido para a data de fim do cargo." }),
 		})
 		.datetime({ message: "Formato inválido para data de fim do cargo." })
 		.optional()
@@ -194,20 +160,18 @@ const PositionSchema = z.object({
 });
 export type TCorporatePosition = z.infer<typeof PositionSchema>;
 const WorkingHoursSchema = z.object({
-	horarioInicio: z.string({ required_error: "Horário de início não informado.", invalid_type_error: "Tipo não válido para horário de início." }),
+	horarioInicio: z.string({ error: zodTypeError({ required: "Horário de início não informado.", invalidType: "Tipo não válido para horário de início." }) }),
 	horarioFinal: z.string({
-		required_error: "Horário de conclusão não informado.",
-		invalid_type_error: "Tipo não válido para horário de conclusão.",
+		error: zodTypeError({ required: "Horário de conclusão não informado.", invalidType: "Tipo não válido para horário de conclusão." }),
 	}),
 });
 
 export type TWorkingHours = z.infer<typeof WorkingHoursSchema>;
 const AuxiliarContactSchema = z.object({
-	nome: z.string({ required_error: "Nome do contato auxiliar não informado.", invalid_type_error: "Tipo não válido para nome do contato auxiliar." }),
-	grau: z.string({ required_error: "Grau do contato auxiliar não informado.", invalid_type_error: "Grau não válido para nome do contato auxiliar." }),
+	nome: z.string({ error: zodTypeError({ required: "Nome do contato auxiliar não informado.", invalidType: "Tipo não válido para nome do contato auxiliar." }) }),
+	grau: z.string({ error: zodTypeError({ required: "Grau do contato auxiliar não informado.", invalidType: "Grau não válido para nome do contato auxiliar." }) }),
 	telefone: z.string({
-		required_error: "Telefone do contato auxiliar não informado.",
-		invalid_type_error: "Tipo não válido para telefone do contato auxiliar.",
+		error: zodTypeError({ required: "Telefone do contato auxiliar não informado.", invalidType: "Tipo não válido para telefone do contato auxiliar." }),
 	}),
 });
 export type TEmployeeAuxiliarContact = z.infer<typeof AuxiliarContactSchema>;
@@ -262,164 +226,137 @@ export const GeneralUserSchema = z.object({
 });
 
 export const InsertUserSchema = z.object({
-	acessoAtivo: z.boolean({ required_error: "Liberação de acesso não informada.", invalid_type_error: "Tipo não válido para liberação de acesso." }),
+	acessoAtivo: z.boolean({ error: zodTypeError({ required: "Liberação de acesso não informada.", invalidType: "Tipo não válido para liberação de acesso." }) }),
 	colaboradorAtivo: z.boolean({
-		required_error: "Ativação do colaborador não informada.",
-		invalid_type_error: "Tipo não válido para ativação do colaborador.",
+		error: zodTypeError({ required: "Ativação do colaborador não informada.", invalidType: "Tipo não válido para ativação do colaborador." }),
 	}),
 
-	nome: z.string({ required_error: "Nome do colaborador não informado.", invalid_type_error: "Tipo não válido para nome do colaborador." }),
-	usuario: z.string({ required_error: "Usuário do colaborador não informado.", invalid_type_error: "Tipo não válido para usuário do colaborador." }),
-	email: z.string({ required_error: "Email do colaborador não informado.", invalid_type_error: "Email não válido para nome do colaborador." }),
+	nome: z.string({ error: zodTypeError({ required: "Nome do colaborador não informado.", invalidType: "Tipo não válido para nome do colaborador." }) }),
+	usuario: z.string({ error: zodTypeError({ required: "Usuário do colaborador não informado.", invalidType: "Tipo não válido para usuário do colaborador." }) }),
+	email: z.string({ error: zodTypeError({ required: "Email do colaborador não informado.", invalidType: "Email não válido para nome do colaborador." }) }),
 	telefone: z.string({
-		required_error: "Telefone do colaborador não informado.",
-		invalid_type_error: "Telefone não válido para nome do colaborador.",
+		error: zodTypeError({ required: "Telefone do colaborador não informado.", invalidType: "Telefone não válido para nome do colaborador." }),
 	}),
 	senha: z.string({
-		required_error: "Senha de acesso do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para senha de acesso do colaborador.",
+		error: zodTypeError({ required: "Senha de acesso do colaborador não informado.", invalidType: "Tipo não válido para senha de acesso do colaborador." }),
 	}),
 	avatar_url: z
-		.string({ required_error: "Avatar do colaborador não informado.", invalid_type_error: "Tipo não válido para avatar do colaborador." })
+		.string({ error: zodTypeError({ required: "Avatar do colaborador não informado.", invalidType: "Tipo não válido para avatar do colaborador." }) })
 		.optional()
 		.nullable(),
 	visualizacao: z.object({
 		tipo: z
 			.enum(["OPERACIONAL", "EXECUÇÃO", "VENDAS"], {
-				required_error: "Tipo da visualização não informada.",
-				invalid_type_error: "Tipo não válido para o tipo de visualização do usuário.",
+				error: zodTypeError({ required: "Tipo da visualização não informada.", invalidType: "Tipo não válido para o tipo de visualização do usuário." }),
 			})
 			.optional()
 			.nullable(),
 		referencia: z
 			.string({
-				required_error: "Referência da visualização não informada.",
-				invalid_type_error: "Tipo não válido para a referência da visualização.",
+				error: zodTypeError({ required: "Referência da visualização não informada.", invalidType: "Tipo não válido para a referência da visualização." }),
 			})
 			.optional()
 			.nullable(),
 	}),
 	permissoes: PermissionsSchema,
 	empresaVinculada: z.string({
-		required_error: "Empresa ao qual o colaborador está vinculado não informada.",
-		invalid_type_error: "Tipo não válido para a empresa de vinculação do colaborador.",
+		error: zodTypeError({ required: "Empresa ao qual o colaborador está vinculado não informada.", invalidType: "Tipo não válido para a empresa de vinculação do colaborador." }),
 	}),
 	dataNascimento: z
 		.string({
-			required_error: "Data de nascimento do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para data de nascimento do colaborador.",
+			error: zodTypeError({ required: "Data de nascimento do colaborador não informado.", invalidType: "Tipo não válido para data de nascimento do colaborador." }),
 		})
 		.optional()
 		.nullable(),
 	localNascimento: z.string({
-		required_error: "Local de nascimento do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para local de nascimento do colaborador.",
+		error: zodTypeError({ required: "Local de nascimento do colaborador não informado.", invalidType: "Tipo não válido para local de nascimento do colaborador." }),
 	}),
 	nacionalidade: z.string({
-		required_error: "Nacionalidade do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para nacionalidade do colaborador.",
+		error: zodTypeError({ required: "Nacionalidade do colaborador não informado.", invalidType: "Tipo não válido para nacionalidade do colaborador." }),
 	}),
-	estadoCivil: z.string({ required_error: "Nome do colaborador não informado.", invalid_type_error: "Tipo não válido para nome do colaborador." }),
+	estadoCivil: z.string({ error: zodTypeError({ required: "Nome do colaborador não informado.", invalidType: "Tipo não válido para nome do colaborador." }) }),
 	grauInstrucao: z.string({
-		required_error: "Grau de instrução do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para grau de instrução do colaborador.",
+		error: zodTypeError({ required: "Grau de instrução do colaborador não informado.", invalidType: "Tipo não válido para grau de instrução do colaborador." }),
 	}),
 	tituloEleitor: z.string({
-		required_error: "Titulo de eleitor do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para titulo de eleitor do colaborador.",
+		error: zodTypeError({ required: "Titulo de eleitor do colaborador não informado.", invalidType: "Tipo não válido para titulo de eleitor do colaborador." }),
 	}),
 	carteiraTrabalho: z.object({
 		pisPaseb: z.string({
-			required_error: "PIS/Paseb do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para PIS/Paseb do colaborador.",
+			error: zodTypeError({ required: "PIS/Paseb do colaborador não informado.", invalidType: "Tipo não válido para PIS/Paseb do colaborador." }),
 		}),
 		numero: z.string({
-			required_error: "Número da carteira de trabalho do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para número da carteira de trabalho do colaborador.",
+			error: zodTypeError({ required: "Número da carteira de trabalho do colaborador não informado.", invalidType: "Tipo não válido para número da carteira de trabalho do colaborador." }),
 		}),
 		serie: z.string({
-			required_error: "Número de série da carteira de trabalho do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para número de série da carteira de trabalho do colaborador.",
+			error: zodTypeError({ required: "Número de série da carteira de trabalho do colaborador não informado.", invalidType: "Tipo não válido para número de série da carteira de trabalho do colaborador." }),
 		}),
 	}),
 	rg: z.string({
-		required_error: "RG do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para RG do colaborador.",
+		error: zodTypeError({ required: "RG do colaborador não informado.", invalidType: "Tipo não válido para RG do colaborador." }),
 	}),
 	cpf: z.string({
-		required_error: "CPF do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para CPF do colaborador.",
+		error: zodTypeError({ required: "CPF do colaborador não informado.", invalidType: "Tipo não válido para CPF do colaborador." }),
 	}),
 	carteiraTransito: z.object({
 		numero: z.string({
-			required_error: "Número da carteira de trânsito do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para número da carteira de trânsito do colaborador.",
+			error: zodTypeError({ required: "Número da carteira de trânsito do colaborador não informado.", invalidType: "Tipo não válido para número da carteira de trânsito do colaborador." }),
 		}),
 		dataVencimento: z
 			.string({
-				required_error: "Data de vencimento da carteira de trabalho do colaborador não informada.",
-				invalid_type_error: "Tipo não válido para data de vencimento da carteira de trabalho do colaborador.",
+				error: zodTypeError({ required: "Data de vencimento da carteira de trabalho do colaborador não informada.", invalidType: "Tipo não válido para data de vencimento da carteira de trabalho do colaborador." }),
 			})
 			.optional()
 			.nullable(),
 	}),
 	qtdeFilhos: z.number({
-		required_error: "Quantidade de filhos do colaborador não informada.",
-		invalid_type_error: "Tipo não válido para quantidade de filhos do colaborador.",
+		error: zodTypeError({ required: "Quantidade de filhos do colaborador não informada.", invalidType: "Tipo não válido para quantidade de filhos do colaborador." }),
 	}),
 	localizacao: z.object({
 		cep: z
 			.string({
-				required_error: "CEP do colaborador não informado.",
-				invalid_type_error: "Tipo não válido para CEP do colaborador.",
+				error: zodTypeError({ required: "CEP do colaborador não informado.", invalidType: "Tipo não válido para CEP do colaborador." }),
 			})
 			.optional()
 			.nullable(),
 		uf: z
 			.string({
-				required_error: "UF de endereço do colaborador não informado.",
-				invalid_type_error: "Tipo não válido para UF de endereço do colaborador.",
+				error: zodTypeError({ required: "UF de endereço do colaborador não informado.", invalidType: "Tipo não válido para UF de endereço do colaborador." }),
 			})
 			.optional()
 			.nullable(),
 		cidade: z
 			.string({
-				required_error: "Cidade de endereço do colaborador não informado.",
-				invalid_type_error: "Tipo não válido para cidade de endereço do colaborador.",
+				error: zodTypeError({ required: "Cidade de endereço do colaborador não informado.", invalidType: "Tipo não válido para cidade de endereço do colaborador." }),
 			})
 			.optional()
 			.nullable(),
 		bairro: z.string({
-			required_error: "Bairro de endereço do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para bairro de endereço do colaborador.",
+			error: zodTypeError({ required: "Bairro de endereço do colaborador não informado.", invalidType: "Tipo não válido para bairro de endereço do colaborador." }),
 		}),
 		endereco: z.string({
-			required_error: "Logradouro de endereço do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para logradouro de endereço do colaborador.",
+			error: zodTypeError({ required: "Logradouro de endereço do colaborador não informado.", invalidType: "Tipo não válido para logradouro de endereço do colaborador." }),
 		}),
 		numeroOuIdentificador: z.string({
-			required_error: "Número de endereço do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para número de endereço do colaborador.",
+			error: zodTypeError({ required: "Número de endereço do colaborador não informado.", invalidType: "Tipo não válido para número de endereço do colaborador." }),
 		}),
 	}),
 	dataAdmissao: z
 		.string({
-			required_error: "Data de admissão do colaborador não informado.",
-			invalid_type_error: "Tipo não válido para data de admissão do colaborador.",
+			error: zodTypeError({ required: "Data de admissão do colaborador não informado.", invalidType: "Tipo não válido para data de admissão do colaborador." }),
 		})
 		.datetime({ message: "Formato inválido para data de admissão." })
 		.optional()
 		.nullable(),
 	cargos: z.array(PositionSchema),
 	salarioBase: z.number({
-		required_error: "Salário base do colaborador não informado.",
-		invalid_type_error: "Tipo não válido para salário base do colaborador.",
+		error: zodTypeError({ required: "Salário base do colaborador não informado.", invalidType: "Tipo não válido para salário base do colaborador." }),
 	}),
 	horariosTrabalho: z.array(WorkingHoursSchema),
 	contatosAuxiliares: z.array(AuxiliarContactSchema),
 	autor: AuthorSchema,
 	dataInsercao: z
-		.string({ required_error: "Data de inserção não informada.", invalid_type_error: "Tipo não válido para a data de inserção." })
+		.string({ error: zodTypeError({ required: "Data de inserção não informada.", invalidType: "Tipo não válido para a data de inserção." }) })
 		.datetime(),
 });
 

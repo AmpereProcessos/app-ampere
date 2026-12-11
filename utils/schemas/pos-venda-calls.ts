@@ -1,36 +1,30 @@
 import { z } from "zod";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const PosVendaCallSchema = z.object({
 	titulo: z.string({
-		required_error: "Título é obrigatório",
-		invalid_type_error: "Título deve ser uma string",
+		error: zodTypeError({ required: "Título é obrigatório", invalidType: "Título deve ser uma string" }),
 	}),
 	status: z.enum(["PENDENTE", "AGUARDANDO PAGAMENTO", "PAGO", "CONCLUÍDO"], {
-		required_error: "Status é obrigatório",
-		invalid_type_error: "Status deve ser uma string",
+		error: zodTypeError({ required: "Status é obrigatório", invalidType: "Status deve ser uma string" }),
 	}),
 	descricao: z.string({
-		required_error: "Descrição é obrigatória",
-		invalid_type_error: "Descrição deve ser uma string",
+		error: zodTypeError({ required: "Descrição é obrigatória", invalidType: "Descrição deve ser uma string" }),
 	}),
 	projeto: z
 		.object({
 			id: z.string({
-				required_error: "ID do projeto é obrigatório",
-				invalid_type_error: "ID do projeto deve ser uma string",
+				error: zodTypeError({ required: "ID do projeto é obrigatório", invalidType: "ID do projeto deve ser uma string" }),
 			}),
 			identificador: z.string({
-				required_error: "Identificador do projeto é obrigatório",
-				invalid_type_error: "Identificador do projeto deve ser uma string",
+				error: zodTypeError({ required: "Identificador do projeto é obrigatório", invalidType: "Identificador do projeto deve ser uma string" }),
 			}),
 			nome: z.string({
-				required_error: "Nome do projeto é obrigatório",
-				invalid_type_error: "Nome do projeto deve ser uma string",
+				error: zodTypeError({ required: "Nome do projeto é obrigatório", invalidType: "Nome do projeto deve ser uma string" }),
 			}),
 			tipo: z.string({
-				required_error: "Tipo do projeto é obrigatório",
-				invalid_type_error: "Tipo do projeto deve ser uma string",
+				error: zodTypeError({ required: "Tipo do projeto é obrigatório", invalidType: "Tipo do projeto deve ser uma string" }),
 			}),
 		})
 		.optional()
@@ -38,22 +32,19 @@ export const PosVendaCallSchema = z.object({
 	metadados: z.object({
 		cobravel: z
 			.boolean({
-				required_error: "Cobravel é obrigatório",
-				invalid_type_error: "Cobravel deve ser uma boolean",
+				error: zodTypeError({ required: "Cobravel é obrigatório", invalidType: "Cobravel deve ser uma boolean" }),
 			})
 			.optional()
 			.nullable(),
 		valor: z
 			.number({
-				required_error: "Valor é obrigatório",
-				invalid_type_error: "Valor deve ser um número",
+				error: zodTypeError({ required: "Valor é obrigatório", invalidType: "Valor deve ser um número" }),
 			})
 			.optional()
 			.nullable(),
 		dataPagamento: z
 			.string({
-				required_error: "Data de pagamento é obrigatória",
-				invalid_type_error: "Data de pagamento deve ser uma string",
+				error: zodTypeError({ required: "Data de pagamento é obrigatória", invalidType: "Data de pagamento deve ser uma string" }),
 			})
 			.datetime({
 				message: "Data de pagamento deve ser uma data válida",
@@ -64,40 +55,34 @@ export const PosVendaCallSchema = z.object({
 	atualizacoes: z.array(
 		z.object({
 			descricao: z.string({
-				required_error: "Descrição da atualização é obrigatória",
-				invalid_type_error: "Descrição da atualização deve ser uma string",
+				error: zodTypeError({ required: "Descrição da atualização é obrigatória", invalidType: "Descrição da atualização deve ser uma string" }),
 			}),
 			data: z.string({
-				required_error: "Data da atualização é obrigatória",
-				invalid_type_error: "Data da atualização deve ser uma string",
+				error: zodTypeError({ required: "Data da atualização é obrigatória", invalidType: "Data da atualização deve ser uma string" }),
 			}),
 			autor: AuthorSchema,
 		}),
 		{
-			required_error: "Atualizações são obrigatórias",
-			invalid_type_error: "Atualizações devem ser um array",
+			error: zodTypeError({ required: "Atualizações são obrigatórias", invalidType: "Atualizações devem ser um array" }),
 		},
 	),
 	dataInsercao: z
 		.string({
-			required_error: "Data de inserção é obrigatória",
-			invalid_type_error: "Data de inserção deve ser uma string",
+			error: zodTypeError({ required: "Data de inserção é obrigatória", invalidType: "Data de inserção deve ser uma string" }),
 		})
 		.datetime({
 			message: "Data de inserção deve ser uma data válida",
 		}),
 	dataUltimaAtualizacao: z
 		.string({
-			required_error: "Data da última atualização é obrigatória",
-			invalid_type_error: "Data da última atualização deve ser uma string",
+			error: zodTypeError({ required: "Data da última atualização é obrigatória", invalidType: "Data da última atualização deve ser uma string" }),
 		})
 		.datetime({
 			message: "Data de inserção deve ser uma data válida",
 		}),
 	dataEfetivacao: z
 		.string({
-			required_error: "Data de efetivação é obrigatória",
-			invalid_type_error: "Data de efetivação deve ser uma string",
+			error: zodTypeError({ required: "Data de efetivação é obrigatória", invalidType: "Data de efetivação deve ser uma string" }),
 		})
 		.datetime({
 			message: "Data de efetivação deve ser uma data válida",

@@ -1,18 +1,16 @@
 import z from "zod";
 import { ConditionTypesEnumSchema } from "./enums";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ContractTemplateVariableNativeSchema = z.object({
 	titulo: z.string({
-		required_error: "Título não informado",
-		invalid_type_error: "Tipo inválido para título",
+		error: zodTypeError({ required: "Título não informado", invalidType: "Tipo inválido para título" }),
 	}),
 	identificador: z.string({
-		required_error: "Identificador não informado",
-		invalid_type_error: "Tipo inválido para identificador",
+		error: zodTypeError({ required: "Identificador não informado", invalidType: "Tipo inválido para identificador" }),
 	}),
 	descricao: z.string({
-		required_error: "Descrição não informada",
-		invalid_type_error: "Tipo inválido para descrição",
+		error: zodTypeError({ required: "Descrição não informada", invalidType: "Tipo inválido para descrição" }),
 	}),
 	categoria: z.literal("NATIVA"),
 });
@@ -20,76 +18,64 @@ export type TContractTemplateVariableNative = z.infer<typeof ContractTemplateVar
 const ContractTemplateVariableComputedCondition = z.object({
 	tipo: ConditionTypesEnumSchema,
 	variavelId: z.string({
-		required_error: "Variável ID não informado",
-		invalid_type_error: "Tipo inválido para variável ID",
+		error: zodTypeError({ required: "Variável ID não informado", invalidType: "Tipo inválido para variável ID" }),
 	}),
 	igual: z
 		.string({
-			required_error: "Valor igual não informado",
-			invalid_type_error: "Tipo inválido para valor igual",
+			error: zodTypeError({ required: "Valor igual não informado", invalidType: "Tipo inválido para valor igual" }),
 		})
 		.optional()
 		.nullable(),
 	maiorQue: z
 		.number({
-			required_error: "Valor maior que não informado",
-			invalid_type_error: "Tipo inválido para valor maior que",
+			error: zodTypeError({ required: "Valor maior que não informado", invalidType: "Tipo inválido para valor maior que" }),
 		})
 		.optional()
 		.nullable(),
 	menorQue: z
 		.number({
-			required_error: "Valor menor que não informado",
-			invalid_type_error: "Tipo inválido para valor menor que",
+			error: zodTypeError({ required: "Valor menor que não informado", invalidType: "Tipo inválido para valor menor que" }),
 		})
 		.optional()
 		.nullable(),
 	intervaloMinimo: z
 		.number({
-			required_error: "Valor mínimo do intervalo não informado",
-			invalid_type_error: "Tipo inválido para valor mínimo do intervalo",
+			error: zodTypeError({ required: "Valor mínimo do intervalo não informado", invalidType: "Tipo inválido para valor mínimo do intervalo" }),
 		})
 		.optional()
 		.nullable(),
 	intervaloMaximo: z
 		.number({
-			required_error: "Valor máximo do intervalo não informado",
-			invalid_type_error: "Tipo inválido para valor máximo do intervalo",
+			error: zodTypeError({ required: "Valor máximo do intervalo não informado", invalidType: "Tipo inválido para valor máximo do intervalo" }),
 		})
 		.optional()
 		.nullable(),
 	incluiLista: z
 		.array(
 			z.string({
-				required_error: "Lista de valores não informada",
-				invalid_type_error: "Tipo inválido para lista de valores",
+				error: zodTypeError({ required: "Lista de valores não informada", invalidType: "Tipo inválido para lista de valores" }),
 			}),
 		)
 		.optional()
 		.nullable(),
 	valor: z.string({
-		required_error: "Valor não informado",
-		invalid_type_error: "Tipo inválido para valor",
+		error: zodTypeError({ required: "Valor não informado", invalidType: "Tipo inválido para valor" }),
 	}),
 });
 export type TContractTemplateVariableComputedCondition = z.infer<typeof ContractTemplateVariableComputedCondition>;
 export const ContractTemplateVariableComputedSchema = z.object({
 	titulo: z.string({
-		required_error: "Título não informado",
-		invalid_type_error: "Tipo inválido para título",
+		error: zodTypeError({ required: "Título não informado", invalidType: "Tipo inválido para título" }),
 	}),
 	identificador: z.string({
-		required_error: "Identificador não informado",
-		invalid_type_error: "Tipo inválido para identificador",
+		error: zodTypeError({ required: "Identificador não informado", invalidType: "Tipo inválido para identificador" }),
 	}),
 	descricao: z.string({
-		required_error: "Descrição não informada",
-		invalid_type_error: "Tipo inválido para descrição",
+		error: zodTypeError({ required: "Descrição não informada", invalidType: "Tipo inválido para descrição" }),
 	}),
 	categoria: z.literal("COMPUTADA"),
 	fallback: z.string({
-		required_error: "Valor padrão não informado",
-		invalid_type_error: "Tipo inválido para valor padrão",
+		error: zodTypeError({ required: "Valor padrão não informado", invalidType: "Tipo inválido para valor padrão" }),
 	}),
 	condicionais: z.array(ContractTemplateVariableComputedCondition),
 });

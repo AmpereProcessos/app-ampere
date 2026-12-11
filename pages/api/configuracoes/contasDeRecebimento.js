@@ -66,7 +66,7 @@ export default async function handler(req, res) {
 
 async function getSingleAccount({ id, collection }) {
 	try {
-		return await collection.findOne({ _id: ObjectId(id) });
+		return await collection.findOne({ _id: new ObjectId(id) });
 	} catch (error) {
 		throw error;
 	}
@@ -96,7 +96,7 @@ async function insertReceiptAccount({ data, collection }) {
 }
 async function updateReceiptAccount({ id, data, collection }) {
 	try {
-		const updateResponse = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...data } });
+		const updateResponse = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...data } });
 		return updateResponse;
 	} catch (error) {
 		throw error;

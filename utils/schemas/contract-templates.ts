@@ -1,23 +1,21 @@
 import z from "zod";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ContractTemplateSchema = z.object({
 	titulo: z.string({
-		required_error: "Título não informado",
-		invalid_type_error: "Tipo inválido para título",
+		error: zodTypeError({ required: "Título não informado", invalidType: "Tipo inválido para título" }),
 	}),
 	descricao: z.string({
-		required_error: "Descrição não informada",
-		invalid_type_error: "Tipo inválido para descrição",
+		error: zodTypeError({ required: "Descrição não informada", invalidType: "Tipo inválido para descrição" }),
 	}),
 	conteudo: z.string({
-		required_error: "Conteúdo não informado",
-		invalid_type_error: "Tipo inválido para conteúdo",
+		error: zodTypeError({ required: "Conteúdo não informado", invalidType: "Tipo inválido para conteúdo" }),
 	}),
 	autor: AuthorSchema,
 	dataInsercao: z
 		.string({
-			invalid_type_error: "Tipo inválido para data de inserção",
+			error: zodTypeError({ invalidType: "Tipo inválido para data de inserção" }),
 		})
 		.datetime({ message: "Tipo inválido para data de inserção" }),
 });

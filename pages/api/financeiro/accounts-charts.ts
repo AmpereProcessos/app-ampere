@@ -6,12 +6,12 @@ import { ObjectId, WithId } from "mongodb";
 import { NextApiHandler, NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import { TAuthSession } from "@/lib/authentication/types";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetAccountsChartsInputSchema = z.object({
   id: z
     .string({
-      required_error: "ID não informado.",
-      invalid_type_error: "Tipo inválido para o ID.",
+      error: zodTypeError({ required: "ID não informado.", invalidType: "Tipo inválido para o ID." }),
     })
     .optional()
     .nullable(),
@@ -114,8 +114,7 @@ const createAccountsChartRoute: NextApiHandler = async (
 
 const UpdateAccountsChartInputSchema = z.object({
   chartId: z.string({
-    required_error: "ID não informado.",
-    invalid_type_error: "Tipo inválido para o ID.",
+    error: zodTypeError({ required: "ID não informado.", invalidType: "Tipo inválido para o ID." }),
   }),
   chart: AccountsChartSchema,
 });

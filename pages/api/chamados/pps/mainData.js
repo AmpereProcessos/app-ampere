@@ -113,7 +113,7 @@ export default async function handler(req, res) {
 			const { changes } = req.body;
 			if (!id || typeof id != "string") throw new createHttpError("ID inválido!");
 			if (!changes) throw new createHttpError("Objeto de alterações não fornecido.");
-			const dbResponse = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...changes } });
+			const dbResponse = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...changes } });
 			return res.status(201).json("Alterações feitas com sucesso.");
 		} catch (error) {
 			errorHandler(error, res);
@@ -125,7 +125,7 @@ export default async function handler(req, res) {
 			const collection = db.collection("pps");
 			const { id } = req.body;
 			if (!id || typeof id != "string") throw new createHttpError("ID inválido!");
-			const dbResponse = await collection.deleteOne({ _id: ObjectId(id) });
+			const dbResponse = await collection.deleteOne({ _id: new ObjectId(id) });
 			if (!dbResponse.deletedCount) throw new createHttpError.NotFound("Chamado não encontrado.");
 			return res.status(200).json("Chamado excluído com sucesso.");
 		} catch (error) {

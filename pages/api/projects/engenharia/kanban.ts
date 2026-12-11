@@ -6,100 +6,83 @@ import createHttpError from "http-errors";
 import connectToDatabase from "@/utils/services/mongodb/projects";
 import type { TProject } from "@/utils/schemas/projects";
 import type { Filter, WithId } from "mongodb";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const EngineeringProjectsKanbanInputSchema = z.object({
 	search: z.string({
-		required_error: "Parâmetro de busca não informado",
-		invalid_type_error: "Tipo não válido para parâmetro de busca",
+		error: zodTypeError({ required: "Parâmetro de busca não informado", invalidType: "Tipo não válido para parâmetro de busca" }),
 	}),
 	projectTypes: z.array(
 		z.string({
-			required_error: "Parâmetro de tipos de projetos não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de tipos de projetos",
+			error: zodTypeError({ required: "Parâmetro de tipos de projetos não informado", invalidType: "Tipo não válido para parâmetro de tipos de projetos" }),
 		}),
 		{
-			required_error: "Parâmetro de tipos de projetos não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de tipos de projetos",
+			error: zodTypeError({ required: "Parâmetro de tipos de projetos não informado", invalidType: "Tipo não válido para parâmetro de tipos de projetos" }),
 		},
 	),
 	cities: z.array(
 		z.string({
-			required_error: "Parâmetro de cidades não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de cidades",
+			error: zodTypeError({ required: "Parâmetro de cidades não informado", invalidType: "Tipo não válido para parâmetro de cidades" }),
 		}),
 		{
-			required_error: "Parâmetro de cidades não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de cidades",
+			error: zodTypeError({ required: "Parâmetro de cidades não informado", invalidType: "Tipo não válido para parâmetro de cidades" }),
 		},
 	),
 	ufs: z.array(
 		z.string({
-			required_error: "Parâmetro de UFs não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de UFs",
+			error: zodTypeError({ required: "Parâmetro de UFs não informado", invalidType: "Tipo não válido para parâmetro de UFs" }),
 		}),
 		{
-			required_error: "Parâmetro de UFs não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de UFs",
+			error: zodTypeError({ required: "Parâmetro de UFs não informado", invalidType: "Tipo não válido para parâmetro de UFs" }),
 		},
 	),
 	deliveryStatus: z.array(
 		z.string({
-			required_error: "Parâmetro de status de entrega não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de status de entrega",
+			error: zodTypeError({ required: "Parâmetro de status de entrega não informado", invalidType: "Tipo não válido para parâmetro de status de entrega" }),
 		}),
 		{
-			required_error: "Parâmetro de status de entrega não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de status de entrega",
+			error: zodTypeError({ required: "Parâmetro de status de entrega não informado", invalidType: "Tipo não válido para parâmetro de status de entrega" }),
 		},
 	),
 	tagIds: z.array(
 		z.string({
-			required_error: "Parâmetro de IDs de etiquetas não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de IDs de etiquetas",
+			error: zodTypeError({ required: "Parâmetro de IDs de etiquetas não informado", invalidType: "Tipo não válido para parâmetro de IDs de etiquetas" }),
 		}),
 		{
-			required_error: "Parâmetro de IDs de etiquetas não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de IDs de etiquetas",
+			error: zodTypeError({ required: "Parâmetro de IDs de etiquetas não informado", invalidType: "Tipo não válido para parâmetro de IDs de etiquetas" }),
 		},
 	),
 	sellerNames: z.array(
 		z.string({
-			required_error: "Parâmetros de nomes de vendedores não informados",
-			invalid_type_error: "Tipo não válido para parâmetros de nomes de vendedores",
+			error: zodTypeError({ required: "Parâmetros de nomes de vendedores não informados", invalidType: "Tipo não válido para parâmetros de nomes de vendedores" }),
 		}),
 		{
-			required_error: "Parâmetros de nomes de vendedores não informados",
-			invalid_type_error: "Tipo não válido para parâmetros de nomes de vendedores",
+			error: zodTypeError({ required: "Parâmetros de nomes de vendedores não informados", invalidType: "Tipo não válido para parâmetros de nomes de vendedores" }),
 		},
 	),
 	accessGrantingStatus: z.array(
 		z.string({
-			required_error: "Parâmetros de status de liberação de acesso não informados",
-			invalid_type_error: "Tipo não válido para parâmetros de status de liberação de acesso",
+			error: zodTypeError({ required: "Parâmetros de status de liberação de acesso não informados", invalidType: "Tipo não válido para parâmetros de status de liberação de acesso" }),
 		}),
 		{
-			required_error: "Parâmetros de status de liberação de acesso não informados",
-			invalid_type_error: "Tipo não válido para parâmetros de status de liberação de acesso",
+			error: zodTypeError({ required: "Parâmetros de status de liberação de acesso não informados", invalidType: "Tipo não válido para parâmetros de status de liberação de acesso" }),
 		},
 	),
 	pendingVistoryOnly: z
 		.boolean({
-			required_error: "Parâmetro de status de vistoria pendente não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de status de vistoria pendente",
+			error: zodTypeError({ required: "Parâmetro de status de vistoria pendente não informado", invalidType: "Tipo não válido para parâmetro de status de vistoria pendente" }),
 		})
 		.optional()
 		.nullable(),
 	pendingDrawingOnly: z
 		.boolean({
-			required_error: "Parâmetro de status de desenho pendente não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de status de desenho pendente",
+			error: zodTypeError({ required: "Parâmetro de status de desenho pendente não informado", invalidType: "Tipo não válido para parâmetro de status de desenho pendente" }),
 		})
 		.optional()
 		.nullable(),
 	pendingDiagramOnly: z
 		.boolean({
-			required_error: "Parâmetro de status de diagrama pendente não informado",
-			invalid_type_error: "Tipo não válido para parâmetro de status de diagrama pendente",
+			error: zodTypeError({ required: "Parâmetro de status de diagrama pendente não informado", invalidType: "Tipo não válido para parâmetro de status de diagrama pendente" }),
 		})
 		.optional()
 		.nullable(),
@@ -122,16 +105,14 @@ const EngineeringProjectsKanbanInputSchema = z.object({
 			.nullable(),
 		after: z
 			.string({
-				required_error: "Parâmetro de data depois não informado",
-				invalid_type_error: "Tipo não válido para parâmetro de data depois",
+				error: zodTypeError({ required: "Parâmetro de data depois não informado", invalidType: "Tipo não válido para parâmetro de data depois" }),
 			})
 			.datetime({ message: "Formato inválido para parâmetro de início de período" })
 			.optional()
 			.nullable(),
 		before: z
 			.string({
-				required_error: "Parâmetro de data antes não informado",
-				invalid_type_error: "Tipo não válido para parâmetro de data antes",
+				error: zodTypeError({ required: "Parâmetro de data antes não informado", invalidType: "Tipo não válido para parâmetro de data antes" }),
 			})
 			.datetime({ message: "Formato inválido para parâmetro de fim de período" })
 			.optional()

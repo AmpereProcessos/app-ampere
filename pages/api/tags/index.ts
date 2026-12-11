@@ -6,12 +6,13 @@ import { type Db, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler, NextApiRequest } from "next";
 import type { TAuthSession } from "@/lib/authentication/types";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 /**
  * GET
  */
 const FetchTagsRouteInputSchema = z.object({
-	id: z.string({ invalid_type_error: "ID inválido." }).optional().nullable(),
+	id: z.string({ error: zodTypeError({ invalidType: "ID inválido." }) }).optional().nullable(),
 	applicableToOpportunities: z.enum(["true", "false"]).optional().nullable(),
 	applicableToProposals: z.enum(["true", "false"]).optional().nullable(),
 	applicableToPurchases: z.enum(["true", "false"]).optional().nullable(),

@@ -10,16 +10,17 @@ import createHttpError from "http-errors";
 import { AnyBulkWriteOperation, type Collection, type Db, ObjectId, WithId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
-const FormularyIdSchema = z.string({ invalid_type_error: "Tipo inválido para o ID do formulário." }).optional().nullable();
+const FormularyIdSchema = z.string({ error: zodTypeError({ invalidType: "Tipo inválido para o ID do formulário." }) }).optional().nullable();
 const UpdateSchema = z.object({
-	id: z.string({ invalid_type_error: "Tipo inválido para o ID do material." }),
-	nome: z.string({ invalid_type_error: "Tipo inválido para o nome do material" }),
-	diferenca: z.number({ required_error: "Diferença para atualização do material não informada." }),
+	id: z.string({ error: zodTypeError({ invalidType: "Tipo inválido para o ID do material." }) }),
+	nome: z.string({ error: zodTypeError({ invalidType: "Tipo inválido para o nome do material" }) }),
+	diferenca: z.number({ error: zodTypeError({ required: "Diferença para atualização do material não informada." }) }),
 });
 const ProjectReferenceSchema = z.object({
-	id: z.string({ required_error: "ID de referência do projeto não fornecido." }).optional().nullable(),
-	nome: z.string({ required_error: "Nome de referência do projeto não fornecido." }).optional().nullable(),
+	id: z.string({ error: zodTypeError({ required: "ID de referência do projeto não fornecido." }) }).optional().nullable(),
+	nome: z.string({ error: zodTypeError({ required: "Nome de referência do projeto não fornecido." }) }).optional().nullable(),
 });
 
 type PutResponse = {

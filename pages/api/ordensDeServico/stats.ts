@@ -3,30 +3,28 @@ import type { TServiceOrder } from "@/utils/schemas/service-order";
 import connectToDatabase from "@/utils/services/mongodb/projects";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const ServiceOrderStatsQueryFiltersSchema = z.object({
 	period: z.object(
 		{
 			after: z
 				.string({
-					required_error: "Período de tempo é obrigatório",
-					invalid_type_error: "Período de tempo deve ser uma string",
+					error: zodTypeError({ required: "Período de tempo é obrigatório", invalidType: "Período de tempo deve ser uma string" }),
 				})
 				.datetime({
 					message: "Período de tempo deve ser uma data válida",
 				}),
 			before: z
 				.string({
-					required_error: "Período de tempo é obrigatório",
-					invalid_type_error: "Período de tempo deve ser uma string",
+					error: zodTypeError({ required: "Período de tempo é obrigatório", invalidType: "Período de tempo deve ser uma string" }),
 				})
 				.datetime({
 					message: "Período de tempo deve ser uma data válida",
 				}),
 		},
 		{
-			required_error: "Parâmetros de período de tempo são obrigatórios",
-			invalid_type_error: "Parâmetros de período de tempo deve ser um objeto",
+			error: zodTypeError({ required: "Parâmetros de período de tempo são obrigatórios", invalidType: "Parâmetros de período de tempo deve ser um objeto" }),
 		},
 	),
 });

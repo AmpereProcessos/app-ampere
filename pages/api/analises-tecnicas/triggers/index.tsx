@@ -9,12 +9,12 @@ import createHttpError from "http-errors";
 import { type Collection, ObjectId, type WithId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const TriggerType = z.enum(["create-technical-analysis-service-order"]);
 const HandleTriggerPayload = z.object({
 	technicalAnalysisId: z.string({
-		required_error: "ID da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID da análise técnica.",
+		error: zodTypeError({ required: "ID da análise técnica não informado.", invalidType: "Tipo não válido para o ID da análise técnica." }),
 	}),
 	triggerType: TriggerType,
 });

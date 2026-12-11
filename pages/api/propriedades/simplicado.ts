@@ -3,10 +3,11 @@ import type { TProperty } from "@/utils/schemas/properties";
 import connectToAdministrationDatabase from "@/utils/services/mongodb/administration";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const SimplifiedPropertiesQueryParamsSchema = z.object({
   search: z
-    .string({ invalid_type_error: "Tipo não válido para o search." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para o search." }) })
     .optional()
     .nullable(),
 });

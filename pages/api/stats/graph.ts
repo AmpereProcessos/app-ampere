@@ -8,33 +8,34 @@ import dayjs from "dayjs";
 import createHttpError from "http-errors";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetGraphStatsInput = z.object({
 	metric: z.enum(["SALE_VALUE", "SALE_QUANTITY", "SALE_UFV_POWER"]),
 	periodStart: z
 		.string({
-			required_error: "Período de início é obrigatório",
+			error: zodTypeError({ required: "Período de início é obrigatório" }),
 		})
 		.datetime({
 			message: "Período de início deve ser uma data válida",
 		}),
 	periodEnd: z
 		.string({
-			required_error: "Período de fim é obrigatório",
+			error: zodTypeError({ required: "Período de fim é obrigatório" }),
 		})
 		.datetime({
 			message: "Período de fim deve ser uma data válida",
 		}),
 	previousPeriodStart: z
 		.string({
-			required_error: "Período de início do período anterior é obrigatório",
+			error: zodTypeError({ required: "Período de início do período anterior é obrigatório" }),
 		})
 		.datetime({
 			message: "Período de início do período anterior deve ser uma data válida",
 		}),
 	previousPeriodEnd: z
 		.string({
-			required_error: "Período de fim do período anterior é obrigatório",
+			error: zodTypeError({ required: "Período de fim do período anterior é obrigatório" }),
 		})
 		.datetime({
 			message: "Período de fim do período anterior deve ser uma data válida",

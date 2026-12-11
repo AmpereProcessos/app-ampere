@@ -6,10 +6,10 @@ import createHttpError from "http-errors";
 import { Collection, Filter, WithId } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const UtilsIdentifierSchema = z.enum(["EQUIPMENT", "CREDITOR"], {
-	required_error: "Identificador não informado.",
-	invalid_type_error: "Tipo inválido para identificador.",
+	error: zodTypeError({ required: "Identificador não informado.", invalidType: "Tipo inválido para identificador." }),
 });
 type GetResponse = {
 	data: TUtil[];

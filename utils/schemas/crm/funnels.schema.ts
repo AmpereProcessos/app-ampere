@@ -1,18 +1,16 @@
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const GeneralFunnelSchema = z.object({
 	nome: z.string({
-		required_error: "Nome do funil não informado.",
-		invalid_type_error: "Tipo não válido para o nome do funil.",
+		error: zodTypeError({ required: "Nome do funil não informado.", invalidType: "Tipo não válido para o nome do funil." }),
 	}),
 	descricao: z.string({
-		required_error: "Descrição do funil não informada.",
-		invalid_type_error: "Tipo não válido para a descrição do funil.",
+		error: zodTypeError({ required: "Descrição do funil não informada.", invalidType: "Tipo não válido para a descrição do funil." }),
 	}),
 	idParceiro: z
 		.string({
-			required_error: "Referência a parceiro não informada.",
-			invalid_type_error: "Tipo não válido para referência a parceiro.",
+			error: zodTypeError({ required: "Referência a parceiro não informada.", invalidType: "Tipo não válido para referência a parceiro." }),
 		})
 		.optional()
 		.nullable(),

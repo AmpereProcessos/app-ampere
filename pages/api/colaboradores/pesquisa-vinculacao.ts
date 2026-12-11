@@ -6,10 +6,11 @@ import createHttpError from "http-errors";
 import type { Collection } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const EmployeeSearchQueryParams = z.object({
-	cpf: z.string({ required_error: "O CPF é obrigatório." }),
-	email: z.string({ required_error: "O email é obrigatório." }),
+	cpf: z.string({ error: zodTypeError({ required: "O CPF é obrigatório." }) }),
+	email: z.string({ error: zodTypeError({ required: "O email é obrigatório." }) }),
 });
 
 export type TEmployeeSearchInput = z.infer<typeof EmployeeSearchQueryParams>;

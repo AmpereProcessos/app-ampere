@@ -40,7 +40,7 @@ export async function getServerSideProps({ query }) {
 	const db = await connectToSolicitacoesDatabase(process.env.DB_KEY);
 	const collection = db.collection("contrato");
 	let os = await collection.findOne({
-		_id: ObjectId(id),
+		_id: new ObjectId(id),
 	});
 	let info = JSON.parse(JSON.stringify(os));
 	// Pass data to the page via props

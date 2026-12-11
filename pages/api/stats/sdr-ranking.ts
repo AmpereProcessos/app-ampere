@@ -5,15 +5,14 @@ import connectToCRMDatabase from "@/utils/services/mongodb/crm/main";
 import dayjs from "dayjs";
 import { NextApiHandler, NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetSDRRankingQueryParams = z.object({
 	type: z.enum(["current-month", "current-semester", "current-year"], {
-		required_error: "Tipo de ranking é obrigatório",
-		invalid_type_error: "Tipo de ranking inválido",
+		error: zodTypeError({ required: "Tipo de ranking é obrigatório", invalidType: "Tipo de ranking inválido" }),
 	}),
 	rankBy: z.enum(["opportunities-created-qty", "opportunities-won-qty", "opportunities-send-qty"], {
-		required_error: "Tipo de ranking é obrigatório",
-		invalid_type_error: "Tipo de ranking inválido",
+		error: zodTypeError({ required: "Tipo de ranking é obrigatório", invalidType: "Tipo de ranking inválido" }),
 	}),
 });
 export type TGetSDRRankingInput = z.infer<typeof GetSDRRankingQueryParams>;

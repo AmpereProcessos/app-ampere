@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 /**
  * Contrato comum de entrada das rotas de relatório (visão geral, perfil de
@@ -7,7 +8,7 @@ import { z } from "zod";
  */
 
 const SegmentValueSchema = z
-  .string({ invalid_type_error: "Tipo não válido para o valor de segmento." })
+  .string({ error: zodTypeError({ invalidType: "Tipo não válido para o valor de segmento." }) })
   .optional()
   .nullable();
 
@@ -24,12 +25,12 @@ export const ReportSegmentSchema = z
 export const ReportPeriodSchema = z
   .object({
     after: z
-      .string({ invalid_type_error: "Tipo não válido para a data de início." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de início." }) })
       .datetime({ message: "Data de início deve ser uma data válida" })
       .optional()
       .nullable(),
     before: z
-      .string({ invalid_type_error: "Tipo não válido para a data de fim." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de fim." }) })
       .datetime({ message: "Data de fim deve ser uma data válida" })
       .optional()
       .nullable(),
@@ -45,9 +46,8 @@ export const ReportLocationSchema = z
 
 export const ReportFilterInputSchema = z.object({
   projectTypes: z
-    .array(z.string({ invalid_type_error: "Tipos de projetos inválidos" }), {
-      required_error: "Tipos de projetos são obrigatórios",
-      invalid_type_error: "Tipos de projetos inválidos",
+    .array(z.string({ error: zodTypeError({ invalidType: "Tipos de projetos inválidos" }) }), {
+      error: zodTypeError({ required: "Tipos de projetos são obrigatórios", invalidType: "Tipos de projetos inválidos" }),
     })
     .default([]),
   period: ReportPeriodSchema,

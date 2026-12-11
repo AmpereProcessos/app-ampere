@@ -11,24 +11,25 @@ import type { TOpportunity } from "@/utils/schemas/crm/opportunity.schema";
 import dayjs from "dayjs";
 import { apiHandler, UnwrapNextResponse, validateAuthenticationWithSession } from "@/utils/api";
 import { GeneralComissionDataOutputSchema } from "@/utils/methods/query/comissions";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ComissionableItems = ["SISTEMA", "PADRÃO", "ESTRUTURA PERSONALIZADA", "OEM", "SEGURO"];
 export type TComissionableItemsEnum = "SISTEMA" | "PADRÃO" | "ESTRUTURA PERSONALIZADA" | "OEM" | "SEGURO";
 
 const GeneralQueryParamsSchema = z.object({
 	after: z
-		.string({ required_error: "Parâmetros de período inválidos.", invalid_type_error: "Parâmetros de período inválidos." })
+		.string({ error: zodTypeError({ required: "Parâmetros de período inválidos.", invalidType: "Parâmetros de período inválidos." }) })
 		.datetime({ message: "Parâmetros de período inválidos." }),
 	before: z
-		.string({ required_error: "Parâmetros de período inválidos.", invalid_type_error: "Parâmetros de período inválidos." })
+		.string({ error: zodTypeError({ required: "Parâmetros de período inválidos.", invalidType: "Parâmetros de período inválidos." }) })
 		.datetime({ message: "Parâmetros de período inválidos." }),
-	sellers: z.string({ invalid_type_error: "Tipo não válido para os vendedores." }).optional().nullable(),
-	insiders: z.string({ invalid_type_error: "Tipo não válido para os insiders." }).optional().nullable(),
-	serviceTypes: z.string({ invalid_type_error: "Tipo não válido para os tipos de serviço." }).optional().nullable(),
+	sellers: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os vendedores." }) }).optional().nullable(),
+	insiders: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os insiders." }) }).optional().nullable(),
+	serviceTypes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os tipos de serviço." }) }).optional().nullable(),
 });
 
 const ProjectIdQueryParamsSchema = z.object({
-	projectId: z.string({ required_error: "ID do projeto é obrigatório.", invalid_type_error: "ID do projeto é obrigatório." }),
+	projectId: z.string({ error: zodTypeError({ required: "ID do projeto é obrigatório.", invalidType: "ID do projeto é obrigatório." }) }),
 });
 
 const QueryParamsSchema = z.union([GeneralQueryParamsSchema, ProjectIdQueryParamsSchema]);
@@ -71,24 +72,19 @@ const UpdateComissionDataSchema = z.object({
 	changes: z.array(
 		z.object({
 			crmProjectId: z.string({
-				required_error: "ID do projeto CRM é obrigatório.",
-				invalid_type_error: "ID do projeto CRM é obrigatório.",
+				error: zodTypeError({ required: "ID do projeto CRM é obrigatório.", invalidType: "ID do projeto CRM é obrigatório." }),
 			}),
 			appProjectId: z.string({
-				required_error: "ID do projeto App é obrigatório.",
-				invalid_type_error: "ID do projeto App é obrigatório.",
+				error: zodTypeError({ required: "ID do projeto App é obrigatório.", invalidType: "ID do projeto App é obrigatório." }),
 			}),
 			sellerCommission: z.number({
-				required_error: "Porcentagem de comissão do vendedor é obrigatória.",
-				invalid_type_error: "Porcentagem de comissão do vendedor é obrigatória.",
+				error: zodTypeError({ required: "Porcentagem de comissão do vendedor é obrigatória.", invalidType: "Porcentagem de comissão do vendedor é obrigatória." }),
 			}),
 			insiderCommission: z.number({
-				required_error: "Porcentagem de comissão do insider é obrigatória.",
-				invalid_type_error: "Porcentagem de comissão do insider é obrigatória.",
+				error: zodTypeError({ required: "Porcentagem de comissão do insider é obrigatória.", invalidType: "Porcentagem de comissão do insider é obrigatória." }),
 			}),
 			validateComissionValues: z.boolean({
-				required_error: "Validação de comissões é obrigatória.",
-				invalid_type_error: "Validação de comissões é obrigatória.",
+				error: zodTypeError({ required: "Validação de comissões é obrigatória.", invalidType: "Validação de comissões é obrigatória." }),
 			}),
 		}),
 	),

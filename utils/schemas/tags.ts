@@ -1,62 +1,54 @@
 import { z } from "zod";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const TagSchema = z.object({
 	titulo: z.string({
-		required_error: "Título da tag não informado.",
-		invalid_type_error: "Tipo não válido para o título da tag.",
+		error: zodTypeError({ required: "Título da tag não informado.", invalidType: "Tipo não válido para o título da tag." }),
 	}),
 	cores: z.object({
 		primaria: z.string({
-			required_error: "Código da cor da etiqueta não fornecido.",
-			invalid_type_error: "Tipo não válido para o código de cor da etiqueta.",
+			error: zodTypeError({ required: "Código da cor da etiqueta não fornecido.", invalidType: "Tipo não válido para o código de cor da etiqueta." }),
 		}),
 		secundaria: z.string({
-			required_error: "Código da cor secundária da etiqueta não fornecido.",
-			invalid_type_error: "Tipo não válido para o código de cor secundária da etiqueta.",
+			error: zodTypeError({ required: "Código da cor secundária da etiqueta não fornecido.", invalidType: "Tipo não válido para o código de cor secundária da etiqueta." }),
 		}),
 	}),
 	entidades: z.object({
 		oportunidades: z
 			.boolean({
-				required_error: "Flag para liberação da etiqueta à oportunidades não definida.",
-				invalid_type_error: "Tipo não válido para a flag de liberação da etiqueta à oportunidades.",
+				error: zodTypeError({ required: "Flag para liberação da etiqueta à oportunidades não definida.", invalidType: "Tipo não válido para a flag de liberação da etiqueta à oportunidades." }),
 			})
 			.optional()
 			.nullable(),
 		propostas: z
 			.boolean({
-				required_error: "Flag para liberação da etiqueta à propostas não definida.",
-				invalid_type_error: "Tipo não válido para a flag de liberação da etiqueta à propostas.",
+				error: zodTypeError({ required: "Flag para liberação da etiqueta à propostas não definida.", invalidType: "Tipo não válido para a flag de liberação da etiqueta à propostas." }),
 			})
 			.optional()
 			.nullable(),
 		compras: z
 			.boolean({
-				required_error: "Flag para liberação da etiqueta à compras não definida.",
-				invalid_type_error: "Tipo não válido para a flag de liberação da etiqueta à compras.",
+				error: zodTypeError({ required: "Flag para liberação da etiqueta à compras não definida.", invalidType: "Tipo não válido para a flag de liberação da etiqueta à compras." }),
 			})
 			.optional()
 			.nullable(),
 		projetos: z
 			.boolean({
-				required_error: "Flag para liberação da etiqueta à projetos não definida.",
-				invalid_type_error: "Tipo não válido para a flag de liberação da etiqueta à projetos.",
+				error: zodTypeError({ required: "Flag para liberação da etiqueta à projetos não definida.", invalidType: "Tipo não válido para a flag de liberação da etiqueta à projetos." }),
 			})
 			.optional()
 			.nullable(),
 		ordensServico: z
 			.boolean({
-				required_error: "Flag para liberação da etiqueta à ordens de serviço não definida.",
-				invalid_type_error: "Tipo não válido para a flag de liberação da etiqueta à ordens de serviço.",
+				error: zodTypeError({ required: "Flag para liberação da etiqueta à ordens de serviço não definida.", invalidType: "Tipo não válido para a flag de liberação da etiqueta à ordens de serviço." }),
 			})
 			.optional()
 			.nullable(),
 	}),
 	autor: AuthorSchema,
 	dataInsercao: z.string({
-		required_error: "Data de inserção da tag não informada.",
-		invalid_type_error: "Tipo não válido para a data de inserção.",
+		error: zodTypeError({ required: "Data de inserção da tag não informada.", invalidType: "Tipo não válido para a data de inserção." }),
 	}),
 });
 

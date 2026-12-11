@@ -39,7 +39,7 @@ async function handleAllocation(req: NextApiRequest, res: NextApiResponse) {
       { $set: { "alocacoes.$.quantidadePrevista": input.quantidadePrevista } },
       { returnDocument: "after", projection: { alocacoes: 1 } },
     );
-    if (!result.value)
+    if (!result)
       throw new createHttpError.Conflict(
         "A alocação foi alterada ou removida. Atualize os dados e tente novamente.",
       );
@@ -72,7 +72,7 @@ async function handleAllocation(req: NextApiRequest, res: NextApiResponse) {
       ],
       { returnDocument: "after", projection: { alocacoes: 1 } },
     );
-    if (!result.value)
+    if (!result)
       throw new createHttpError.Conflict("Esse material já possui uma alocação no projeto.");
   }
 
@@ -86,7 +86,7 @@ async function handleAllocation(req: NextApiRequest, res: NextApiResponse) {
     dataAlteracao: now.toISOString(),
     dataAlteracaoFormatada: now.toLocaleString("pt-br"),
   });
-  return res.json({ data: result.value.alocacoes || [], message: "Alocação salva com sucesso." });
+  return res.json({ data: result.alocacoes || [], message: "Alocação salva com sucesso." });
 }
 
 export default apiHandler({ POST: handleAllocation, PATCH: handleAllocation });

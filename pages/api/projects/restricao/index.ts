@@ -10,23 +10,21 @@ import type { TProject, TProjectRestriction } from "@/utils/schemas/projects";
 import { apiHandler, validateAuthenticationWithSession } from "@/utils/api";
 import connectToDatabase from "@/utils/services/mongodb/projects";
 import connectToCRMDatabase from "@/utils/services/mongodb/crm/main";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const UpdateProjectRestrictionInputSchema = z.discriminatedUnion("type", [
 	z.object({
 		projectId: z.string({
-			required_error: "ID do projeto não informado.",
-			invalid_type_error: "Tipo não válido para o ID do projeto.",
+			error: zodTypeError({ required: "ID do projeto não informado.", invalidType: "Tipo não válido para o ID do projeto." }),
 		}),
 		type: z.literal("ADD_RESTRICTION"),
 		observations: z.string({
-			required_error: "Observações não informadas.",
-			invalid_type_error: "Tipo não válido para as observações.",
+			error: zodTypeError({ required: "Observações não informadas.", invalidType: "Tipo não válido para as observações." }),
 		}),
 	}),
 	z.object({
 		projectId: z.string({
-			required_error: "ID do projeto não informado.",
-			invalid_type_error: "Tipo não válido para o ID do projeto.",
+			error: zodTypeError({ required: "ID do projeto não informado.", invalidType: "Tipo não válido para o ID do projeto." }),
 		}),
 		type: z.literal("REMOVE_RESTRICTION"),
 	}),

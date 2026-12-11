@@ -5,6 +5,7 @@ import createHttpError from "http-errors";
 import { ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 async function getContractTemplateVariables({ id }: { id?: string | null }) {
 	const db = await connectToAdministrationDatabase();
@@ -40,7 +41,7 @@ export type TGetContractTemplateVariablesOutputById = Exclude<TGetContractTempla
 const getContractTemplateVariablesInput = z.object({
 	id: z
 		.string({
-			invalid_type_error: "Tipo inválido para ID",
+			error: zodTypeError({ invalidType: "Tipo inválido para ID" }),
 		})
 		.optional()
 		.nullable(),
@@ -82,7 +83,7 @@ const createContractTemplateVariableHandler: NextApiHandler<TCreateContractTempl
 const UpdateContractTemplateVariableInput = z.object({
 	id: z
 		.string({
-			invalid_type_error: "Tipo inválido para ID",
+			error: zodTypeError({ invalidType: "Tipo inválido para ID" }),
 		})
 		.refine((v) => ObjectId.isValid(v), {
 			message: "ID inválido.",

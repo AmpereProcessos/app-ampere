@@ -8,12 +8,12 @@ export default async function handler(req, res) {
 		delete changes._id;
 		let newDocument = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(req.body._id),
+				_id: new ObjectId(req.body._id),
 			},
 			{
 				$set: { ...changes },
 			},
-			{ returnNewDocument: true },
+			{ returnNewDocument: true, includeResultMetadata: true },
 		);
 		return res.json(newDocument);
 	} else if (req.method === "PUT") {
@@ -23,7 +23,7 @@ export default async function handler(req, res) {
 		delete changes._id;
 		let newDocument = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(req.body._id),
+				_id: new ObjectId(req.body._id),
 			},
 			{
 				$set: { ...changes },

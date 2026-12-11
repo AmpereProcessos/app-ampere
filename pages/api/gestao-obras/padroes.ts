@@ -6,6 +6,7 @@ import type { TProject, TProjectDTO } from "@/utils/schemas/projects";
 import { z } from "zod";
 import createHttpError from "http-errors";
 import type { TServiceOrder } from "@/utils/schemas/service-order";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const EnergyPAExecutionProjection = {
 	_id: 1,
@@ -71,38 +72,31 @@ const getEnergyPAExecutions: NextApiHandler<GetResponse> = async (req, res) => {
 
 const EnergyPAExecutionWithFiltersInput = z.object({
 	page: z.number({
-		required_error: "Página não informada.",
-		invalid_type_error: "Tipo não válido para a página.",
+		error: zodTypeError({ required: "Página não informada.", invalidType: "Tipo não válido para a página." }),
 	}),
 	search: z.string({
-		required_error: "Filtro de pesquisa não informado.",
-		invalid_type_error: "Tipo não válido para o filtro de pesquisa.",
+		error: zodTypeError({ required: "Filtro de pesquisa não informado.", invalidType: "Tipo não válido para o filtro de pesquisa." }),
 	}),
 	segments: z.array(
 		z.string({
-			required_error: "Filtro de segmento não informado.",
-			invalid_type_error: "Tipo não válido para o filtro de segmento.",
+			error: zodTypeError({ required: "Filtro de segmento não informado.", invalidType: "Tipo não válido para o filtro de segmento." }),
 		}),
 	),
 	homologationStatus: z.array(
 		z.string({
-			required_error: "Filtro de status de homologação não informado.",
-			invalid_type_error: "Tipo não válido para o filtro de status de homologação.",
+			error: zodTypeError({ required: "Filtro de status de homologação não informado.", invalidType: "Tipo não válido para o filtro de status de homologação." }),
 		}),
 	),
 	responsabilityTypes: z.array(
 		z.string({
-			required_error: "Filtro de tipo de responsabilidade não informado.",
-			invalid_type_error: "Tipo não válido para o filtro de tipo de responsabilidade.",
+			error: zodTypeError({ required: "Filtro de tipo de responsabilidade não informado.", invalidType: "Tipo não válido para o filtro de tipo de responsabilidade." }),
 		}),
 	),
 	pendingExecutionOnly: z.boolean({
-		required_error: "Filtro de execução pendente não informado.",
-		invalid_type_error: "Tipo não válido para o filtro de execução pendente.",
+		error: zodTypeError({ required: "Filtro de execução pendente não informado.", invalidType: "Tipo não válido para o filtro de execução pendente." }),
 	}),
 	paidOnly: z.boolean({
-		required_error: "Filtro de execução pendente não informado.",
-		invalid_type_error: "Tipo não válido para o filtro de execução pendente.",
+		error: zodTypeError({ required: "Filtro de execução pendente não informado.", invalidType: "Tipo não válido para o filtro de execução pendente." }),
 	}),
 	period: z.object({
 		field: z
@@ -117,14 +111,13 @@ const EnergyPAExecutionWithFiltersInput = z.object({
 			.nullable(),
 		after: z
 			.string({
-				required_error: "Filtro de período não informado.",
-				invalid_type_error: "Tipo não válido para o filtro de período.",
+				error: zodTypeError({ required: "Filtro de período não informado.", invalidType: "Tipo não válido para o filtro de período." }),
 			})
 			.optional()
 			.nullable(),
 		before: z
 			.string({
-				required_error: "Filtro de período não informado.",
+				error: zodTypeError({ required: "Filtro de período não informado." }),
 			})
 			.optional()
 			.nullable(),

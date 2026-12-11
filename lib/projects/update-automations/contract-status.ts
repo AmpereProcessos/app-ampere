@@ -1,7 +1,10 @@
 import { type Collection, type WithId, ObjectId } from "mongodb";
 import type { TProject } from "@/utils/schemas/projects";
 import type { TOpportunity } from "@/utils/schemas/crm/opportunity.schema";
-import resend from "@/lib/integrations/resend";
+import { createElement } from "react";
+import { sendTemplatedEmail } from "@/lib/emails";
+import ContractRescindedEmail, { getContractRescindedEmailSubject } from "@/lib/emails/templates/contract-rescinded";
+import ContractSignedEmail, { getContractSignedEmailSubject } from "@/lib/emails/templates/contract-signed";
 import { getContractValue } from "@/utils/methods/util/projects";
 import connectToCRMDatabase from "@/utils/services/mongodb/crm/main";
 import dayjs from "dayjs";
@@ -54,37 +57,39 @@ export async function handleProjectSigningAutomation({
     previousContractStatus !== newContractStatus && newContractStatus === "ASSINADO";
   if (!isBeingSigned) return;
 
-  const resendResponse = await resend.emails.send({
-    from: "Notificações Internas <notifications@ampereenergias.com.br>",
+  const signedEmailProps = {
+    projeto: {
+      id: project._id.toString(),
+      codigo: project.qtde,
+      nomeContrato: project.nomeDoContrato,
+      tipoServico: project.tipoDeServico,
+      dataAssinatura: project.contrato.dataAssinatura,
+      valorContrato: getContractValue({
+        projectValue: project.sistema?.valorProjeto,
+        paValue: project.padrao?.valor,
+        structureValue: project.estruturaPersonalizada?.valor,
+        oemValue: project.oem?.valor,
+        insuranceValue: project.seguro?.valor,
+      }),
+      formaPagamento: project.pagamento?.forma,
+      vendedor: project.vendedor?.nome,
+    },
+    cliente: {
+      email: project.email,
+      cpfCnpj: project.cpf_cnpj,
+      telefone: project.telefone,
+      logradouro: project.logradouro,
+      numero: project.numeroResidencia,
+      bairro: project.bairro,
+      cidade: project.cidade,
+      uf: project.uf,
+      cep: project.cep,
+    },
+  };
+  const resendResponse = await sendTemplatedEmail({
     to: notifyEmails,
-    subject: "NOVO CONTRATO ASSINADO",
-    text: `
-	Olá, passando para avisar que o projeto ${project.nomeDoContrato} foi atualizado como ASSINADO.
-	Dados do projeto:
-	ID: ${project._id}
-	CÓDIGO: ${project.qtde}
-	TIPO DE SERVIÇO: ${project.tipoDeServico}
-	NOME DO CONTRATO: ${project.nomeDoContrato}
-	DATA DE ASSINATURA: ${project.contrato.dataAssinatura}
-	EMAIL DO CLIENTE: ${project.email}
-	CPF/CNPJ DO CLIENTE: ${project.cpf_cnpj}
-	TELEFONE DO CLIENTE: ${project.telefone}
-	CEP DO CLIENTE: ${project.cep}
-	UF DO CLIENTE: ${project.uf}
-	CIDADE DO CLIENTE: ${project.cidade}
-	BAIRRO DO CLIENTE: ${project.bairro}
-	LOGRADOURO DO CLIENTE: ${project.logradouro}
-	NUMERO RESIDENCIAL DO CLIENTE: ${project.numeroResidencia}
-	VALOR DO CONTRATO: ${getContractValue({
-    projectValue: project.sistema?.valorProjeto,
-    paValue: project.padrao?.valor,
-    structureValue: project.estruturaPersonalizada?.valor,
-    oemValue: project.oem?.valor,
-    insuranceValue: project.seguro?.valor,
-  })}
-    FORMA DE PAGAMENTO: ${project.pagamento.forma}
-	VENDEDOR: ${project.vendedor.nome}
-	`,
+    subject: getContractSignedEmailSubject(signedEmailProps),
+    template: createElement(ContractSignedEmail, signedEmailProps),
   });
   console.log("[HANDLE PROJECT SIGNING AUTOMATION] RESEND RESPONSE", resendResponse);
 
@@ -155,17 +160,18 @@ export async function handleProjectRescissionAutomation({
 
   const notifyEmails = ["financeiro@ampereenergias.com.br", "contasareceber@ampereenergias.com.br"];
 
-  const resendResponse = await resend.emails.send({
-    from: "Notificações Internas <notifications@ampereenergias.com.br>",
+  const rescindedEmailProps = {
+    projeto: {
+      id: project._id.toString(),
+      codigo: project.qtde,
+      nomeContrato: project.nomeDoContrato,
+      tipoServico: project.tipoDeServico,
+    },
+  };
+  const resendResponse = await sendTemplatedEmail({
     to: notifyEmails,
-    subject: "RESCISÃO DE CONTRATO",
-    text: `
-	Olá, passando para avisar que o projeto ${project.nomeDoContrato} foi atualizado como RECISÃO DE CONTRATO.
-	Dados do projeto:
-	ID: ${project._id}
-	CÓDIGO: ${project.qtde}
-	TIPO DE SERVIÇO: ${project.tipoDeServico}
-	`,
+    subject: getContractRescindedEmailSubject(rescindedEmailProps),
+    template: createElement(ContractRescindedEmail, rescindedEmailProps),
   });
   console.log("[HANDLE PROJECT RESCINDING AUTOMATION] RESEND RESPONSE", resendResponse);
 

@@ -7,7 +7,7 @@ export default async function handler(req, res) {
 		var exists = req.body.dataDeConclusao;
 		let newDocument = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(req.body._id),
+				_id: new ObjectId(req.body._id),
 			},
 			{
 				$set: {
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
 		const collection = db.collection("pps");
 		let newDocument = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(req.body._id),
+				_id: new ObjectId(req.body._id),
 			},
 			{
 				$set: {

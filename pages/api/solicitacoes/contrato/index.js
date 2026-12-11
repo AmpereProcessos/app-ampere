@@ -58,7 +58,7 @@ export default async function handler(req, res) {
 		const { id } = req.query;
 		if (!id || typeof id != "string" || !ObjectId.isValid(id)) throw new createHttpError.BadRequest("ID inválido.");
 		delete req.body._id;
-		var newObj = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...req.body } });
+		var newObj = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...req.body } });
 		return res.status(201).json(newObj);
 	}
 }

@@ -9,24 +9,25 @@ import dayjs from "dayjs";
 import createHttpError from "http-errors";
 import type { Collection, Db, Filter } from "mongodb";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const commaSeparatedStrings = (label: string) =>
   z
-    .string({ invalid_type_error: `Tipo não válido para ${label}.` })
+    .string({ error: zodTypeError({ invalidType: `Tipo não válido para ${label}.` }) })
     .optional()
     .nullable()
     .transform((v) => (v ? v.split(",").filter((s) => s.trim().length > 0) : []));
 
 const queryBoolean = (label: string) =>
   z
-    .string({ invalid_type_error: `Tipo não válido para ${label}.` })
+    .string({ error: zodTypeError({ invalidType: `Tipo não válido para ${label}.` }) })
     .optional()
     .nullable()
     .transform((v) => v === "true");
 
 const nullableQueryString = (label: string) =>
   z
-    .string({ invalid_type_error: `Tipo não válido para ${label}.` })
+    .string({ error: zodTypeError({ invalidType: `Tipo não válido para ${label}.` }) })
     .optional()
     .nullable()
     .transform((v) => (v?.trim() ? v : null));
@@ -34,12 +35,12 @@ const nullableQueryString = (label: string) =>
 export const GetADMProjectsInputSchema = z
   .object({
     page: z
-      .string({ required_error: "Parâmetro de paginação não informado." })
+      .string({ error: zodTypeError({ required: "Parâmetro de paginação não informado." }) })
       .optional()
       .nullable()
       .transform((v) => Number(v ?? "1")),
     search: z
-      .string({ invalid_type_error: "Tipo não válido para busca." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para busca." }) })
       .optional()
       .nullable()
       .transform((v) => v ?? ""),
@@ -61,7 +62,7 @@ export const GetADMProjectsInputSchema = z
     dateBefore: nullableQueryString("data final"),
     dateField: z
       .enum(["obra.saida", "medidor.data", "contrato.dataAssinatura"], {
-        invalid_type_error: "Tipo não válido para campo de data.",
+        error: zodTypeError({ invalidType: "Tipo não válido para campo de data." }),
       })
       .optional()
       .nullable(),

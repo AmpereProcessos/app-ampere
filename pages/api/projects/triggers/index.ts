@@ -23,6 +23,7 @@ import createHttpError from "http-errors";
 import { type Collection, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type PostResponse = {
 	data: { insertedId?: string; updatedId?: string };
@@ -38,7 +39,7 @@ const TriggerType = z.enum([
 ]);
 
 const HandleTriggerPayload = z.object({
-	projectId: z.string({ required_error: "ID do projeto não informado.", invalid_type_error: "Tipo não válido para o ID do projeto." }),
+	projectId: z.string({ error: zodTypeError({ required: "ID do projeto não informado.", invalidType: "Tipo não válido para o ID do projeto." }) }),
 	triggerType: TriggerType,
 });
 export type THandleProjectTriggerInput = z.infer<typeof HandleTriggerPayload>;

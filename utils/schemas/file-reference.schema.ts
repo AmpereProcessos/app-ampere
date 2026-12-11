@@ -1,5 +1,6 @@
 import { ObjectId } from "mongodb";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GeneralFileReferenceSchema = z.object({
 	idProjeto: z.string().optional().nullable(),
@@ -19,31 +20,29 @@ const GeneralFileReferenceSchema = z.object({
 });
 
 export const InsertFileReferenceSchema = z.object({
-	idProjeto: z.string({ invalid_type_error: "Tipo não válido para referência de projeto." }).optional().nullable(),
-	idColaborador: z.string({ invalid_type_error: "Tipo não válido para referência de colaborador." }).optional().nullable(),
+	idProjeto: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para referência de projeto." }) }).optional().nullable(),
+	idColaborador: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para referência de colaborador." }) }).optional().nullable(),
 	titulo: z
-		.string({ required_error: "Titulo do arquivo não informado.", invalid_type_error: "Tipo não válido para titulo do arquivo." })
+		.string({ error: zodTypeError({ required: "Titulo do arquivo não informado.", invalidType: "Tipo não válido para titulo do arquivo." }) })
 		.min(2, "É necessário que o titulo do arquivo tenha ao menos 2 caracteres."),
-	formato: z.string({ required_error: "Formato do arquivo não informado.", invalid_type_error: "Tipo não válido para o formato do arquivo." }),
+	formato: z.string({ error: zodTypeError({ required: "Formato do arquivo não informado.", invalidType: "Tipo não válido para o formato do arquivo." }) }),
 	url: z.string(),
 	autor: z.object({
 		id: z.string({
-			required_error: "ID do criador do arquivo não informado.",
-			invalid_type_error: "Tipo não válido para id do criador do arquivo.",
+			error: zodTypeError({ required: "ID do criador do arquivo não informado.", invalidType: "Tipo não válido para id do criador do arquivo." }),
 		}),
 		nome: z.string({
-			required_error: "Nome do criador do arquivo não informado.",
-			invalid_type_error: "Tipo não válido para nome do criador do arquivo.",
+			error: zodTypeError({ required: "Nome do criador do arquivo não informado.", invalidType: "Tipo não válido para nome do criador do arquivo." }),
 		}),
 		avatar_url: z.string().optional().nullable(),
 	}),
-	tamanho: z.number({ invalid_type_error: "Tipo não válido para o tamanho do arquivo." }).optional().nullable(),
+	tamanho: z.number({ error: zodTypeError({ invalidType: "Tipo não válido para o tamanho do arquivo." }) }).optional().nullable(),
 	dataExclusao: z
-		.string({ invalid_type_error: "Tipo não válido para data de exclusão." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para data de exclusão." }) })
 		.datetime({ message: "Tipo não válido para data de exclusão." })
 		.optional()
 		.nullable(),
-	autorIdExclusao: z.string({ invalid_type_error: "Tipo não válido para o autor da exclusão." }).optional().nullable(),
+	autorIdExclusao: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o autor da exclusão." }) }).optional().nullable(),
 
 	dataInsercao: z.string().datetime(),
 });

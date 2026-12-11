@@ -161,8 +161,8 @@ export async function syncLaborCostExpense({
     { $set: expense },
     { upsert: true, returnDocument: 'after' }
   )
-  if (!response.value) throw new createHttpError.InternalServerError('Não foi possível sincronizar o custo da OS.')
-  return { status: 'SYNCED', expense: mapExpense(response.value) }
+  if (!response) throw new createHttpError.InternalServerError('Não foi possível sincronizar o custo da OS.')
+  return { status: 'SYNCED', expense: mapExpense(response) }
 }
 
 export async function saveManualLaborCostExpense({
@@ -242,8 +242,8 @@ export async function saveManualLaborCostExpense({
     { $set: expense },
     { upsert: true, returnDocument: 'after' }
   )
-  if (!response.value) throw new createHttpError.InternalServerError('Não foi possível salvar o custo manual.')
-  return mapExpense(response.value)
+  if (!response) throw new createHttpError.InternalServerError('Não foi possível salvar o custo manual.')
+  return mapExpense(response)
 }
 
 export async function confirmLaborCostExpense({
@@ -306,8 +306,8 @@ export async function confirmLaborCostExpense({
     },
     { returnDocument: 'after' }
   )
-  if (!response.value) throw new createHttpError.InternalServerError('Não foi possível confirmar o custo.')
-  return mapExpense(response.value)
+  if (!response) throw new createHttpError.InternalServerError('Não foi possível confirmar o custo.')
+  return mapExpense(response)
 }
 
 export async function reopenLaborCostExpense(serviceOrderId: string) {
@@ -321,8 +321,8 @@ export async function reopenLaborCostExpense(serviceOrderId: string) {
     { $set: { efetivacao: { efetivado: false, data: null } } },
     { returnDocument: 'after' }
   )
-  if (!response.value) throw new createHttpError.NotFound('Custo de mão de obra não encontrado.')
-  return mapExpense(response.value)
+  if (!response) throw new createHttpError.NotFound('Custo de mão de obra não encontrado.')
+  return mapExpense(response)
 }
 
 export async function deleteLaborCostExpense({

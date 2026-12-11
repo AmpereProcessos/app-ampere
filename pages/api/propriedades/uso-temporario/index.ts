@@ -1,4 +1,7 @@
 import type { TAuthSession } from '@/lib/authentication/types'
+import { sendTemplatedEmail } from '@/lib/emails'
+import VehicleReviewAlertEmail, { getVehicleReviewAlertEmailSubject, type TVehicleReviewAlertEmailProps } from '@/lib/emails/templates/vehicle-review-alert'
+import { createElement } from 'react'
 import { getVehicleReviewAlertLevelByKmDifference } from '@/lib/property-usage'
 import { apiHandler, validateAuthenticationWithSession } from '@/utils/api'
 import { PropertyTemporaryUsageSchema, type TProperty, type TPropertyTemporaryUsage } from '@/utils/schemas/properties'
@@ -7,10 +10,10 @@ import clientPromise from '@/utils/services/mongodb/mongo-client'
 import createHttpError from 'http-errors'
 import { type Filter, ObjectId } from 'mongodb'
 import type { NextApiHandler } from 'next'
-import nodemailer from 'nodemailer'
 import { z } from 'zod'
 import { waitUntil } from '@vercel/functions'
 import { randomUUID } from 'node:crypto'
+import { zodTypeError } from '@/lib/zod-errors'
 
 const VEHICLE_REVIEW_ALERT_EMAIL = 'comercial@ampereenergias.com.br'
 const PROPERTY_USAGE_METRICS_HEADER = 'x-property-usage-client-metrics'
@@ -43,35 +46,14 @@ function logPropertyUsageMetric(event: string, data: Record<string, unknown>) {
   console.info('[PROPERTY_USAGE_METRIC]', JSON.stringify({ event, ...data }))
 }
 
-type TVehicleReviewAlertEmailPayload = {
-  subject: string
-  message: string
-}
+type TVehicleReviewAlertEmailPayload = TVehicleReviewAlertEmailProps
 
 async function sendVehicleReviewAlertEmail(payload: TVehicleReviewAlertEmailPayload) {
-  const smtpUser = process.env.SMTP_USER
-  const smtpPass = process.env.SMTP_PASS
-  if (!smtpUser || !smtpPass) {
-    throw new Error('SMTP_USER e SMTP_PASS devem estar configurados.')
-  }
-
-  const msg = {
-    from: smtpUser,
-    to: VEHICLE_REVIEW_ALERT_EMAIL,
-    subject: payload.subject,
-    text: payload.message,
-  }
-  await nodemailer
-    .createTransport({
-      service: 'gmail',
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-      port: 587,
-      host: 'smtp.gmail.com',
-    })
-    .sendMail(msg)
+  await sendTemplatedEmail({
+    to: [VEHICLE_REVIEW_ALERT_EMAIL],
+    subject: getVehicleReviewAlertEmailSubject(payload),
+    template: createElement(VehicleReviewAlertEmail, payload),
+  })
 }
 
 function scheduleVehicleReviewAlertEmail({
@@ -113,11 +95,10 @@ function scheduleVehicleReviewAlertEmail({
 }
 
 const PropertyTemporaryUsagesByPeriodQueryParams = z.object({
-  search: z.string({ invalid_type_error: 'Tipo não válido para o search.' }).optional().nullable(),
+  search: z.string({ error: zodTypeError({ invalidType: 'Tipo não válido para o search.' }) }).optional().nullable(),
   propertyIds: z
     .string({
-      invalid_type_error: 'Tipo não válido para o propertyIds.',
-      required_error: 'Property IDs não informados.',
+      error: zodTypeError({ required: 'Property IDs não informados.', invalidType: 'Tipo não válido para o propertyIds.' }),
     })
     .optional()
     .nullable()
@@ -125,16 +106,14 @@ const PropertyTemporaryUsagesByPeriodQueryParams = z.object({
   type: z.enum(['all', 'open', 'closed']),
   periodAfter: z
     .string({
-      required_error: 'Data de início não informada.',
-      invalid_type_error: 'Tipo não válido para a data de início.',
+      error: zodTypeError({ required: 'Data de início não informada.', invalidType: 'Tipo não válido para a data de início.' }),
     })
     .datetime({ message: 'Tipo inválido para a data de início.' })
     .optional()
     .nullable(),
   periodBefore: z
     .string({
-      required_error: 'Data de término não informada.',
-      invalid_type_error: 'Tipo não válido para a data de término.',
+      error: zodTypeError({ required: 'Data de término não informada.', invalidType: 'Tipo não válido para a data de término.' }),
     })
     .datetime({ message: 'Tipo inválido para a data de término.' })
     .optional()
@@ -145,8 +124,7 @@ export type TPropertyTemporaryUsagesByPeriodInput = z.infer<typeof PropertyTempo
 
 const PropertyTemporaryUsageByIdQueryParams = z.object({
   id: z.string({
-    required_error: 'ID da propriedade não informado.',
-    invalid_type_error: 'Tipo não válido para o ID da propriedade.',
+    error: zodTypeError({ required: 'ID da propriedade não informado.', invalidType: 'Tipo não válido para o ID da propriedade.' }),
   }),
 })
 export type TPropertyTemporaryUsageByIdInput = z.infer<typeof PropertyTemporaryUsageByIdQueryParams>
@@ -291,8 +269,7 @@ const createTemporaryUsageHandler: NextApiHandler<TCreateTemporaryUsageOutput> =
 
 const UpdatePropertyTemporaryUsageSchema = z.object({
   id: z.string({
-    required_error: 'ID da propriedade não informado.',
-    invalid_type_error: 'Tipo não válido para o ID da propriedade.',
+    error: zodTypeError({ required: 'ID da propriedade não informado.', invalidType: 'Tipo não válido para o ID da propriedade.' }),
   }),
   changes: PropertyTemporaryUsageSchema,
 })
@@ -366,18 +343,9 @@ async function updateTemporaryUsageRoute({ payload, requestId }: { payload: TUpd
           const vehicleReviewAlertLevel = getVehicleReviewAlertLevelByKmDifference(kmDifferenceUntilNextReview)
           if (vehicleReviewAlertLevel) {
             vehicleReviewAlertEmailPayload = {
-              subject: `[ALERTA] Revisao de veiculo ${currentProperty.identificador}`,
-              message: [
-                'Atenção: a kilometragem de revisão do veículo está próxima/atingida.',
-                '',
-                `Propriedade: ${currentProperty.nome} (${currentProperty.identificador})`,
-                `Quilometragem atual: ${finalKilometers}km`,
-                `Próxima revisão: ${currentProperty.metadados.kmProximaRevisao}km`,
-                `Diferença para revisão: ${kmDifferenceUntilNextReview}km`,
-                `Nível de alerta: ${vehicleReviewAlertLevel.text}`,
-                '',
-                vehicleReviewAlertLevel.call,
-              ].join('\n'),
+              veiculo: { nome: currentProperty.nome, identificador: currentProperty.identificador },
+              kmAtual: finalKilometers,
+              kmProximaRevisao: currentProperty.metadados.kmProximaRevisao,
             }
           }
         }

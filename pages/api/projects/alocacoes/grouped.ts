@@ -7,39 +7,39 @@ import connectToWarehouseDatabase from "@/utils/services/mongodb/warehouse";
 import { type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetProjectAllocationsGroupedInputSchema = z.object({
 	projectIds: z
 		.string({
-			invalid_type_error: "Lista de IDS de projetos inválida.",
-			required_error: "Lista de IDS de projetos inválida.",
+			error: zodTypeError({ required: "Lista de IDS de projetos inválida.", invalidType: "Lista de IDS de projetos inválida." }),
 		})
 		.optional()
 		.nullable()
-		.transform((val) => val?.split(",").filter((s) => s.trim().length > 0)),
+		.transform((val) => val?.split(",").filter((s) => s.trim().length > 0))
+		.optional(),
 	search: z
 		.string({
-			invalid_type_error: "Busca inválida.",
-			required_error: "Busca inválida.",
+			error: zodTypeError({ required: "Busca inválida.", invalidType: "Busca inválida." }),
 		})
 		.optional()
 		.nullable(),
 	ufs: z
 		.string({
-			invalid_type_error: "Lista de UFs inválida.",
-			required_error: "Lista de UFs inválida.",
+			error: zodTypeError({ required: "Lista de UFs inválida.", invalidType: "Lista de UFs inválida." }),
 		})
 		.optional()
 		.nullable()
-		.transform((val) => val?.split(",").filter((s) => s.trim().length > 0)),
+		.transform((val) => val?.split(",").filter((s) => s.trim().length > 0))
+		.optional(),
 	cities: z
 		.string({
-			invalid_type_error: "Lista de cidades inválida.",
-			required_error: "Lista de cidades inválida.",
+			error: zodTypeError({ required: "Lista de cidades inválida.", invalidType: "Lista de cidades inválida." }),
 		})
 		.optional()
 		.nullable()
-		.transform((val) => val?.split(",").filter((s) => s.trim().length > 0)),
+		.transform((val) => val?.split(",").filter((s) => s.trim().length > 0))
+		.optional(),
 });
 export type TGetProjectAllocationsGroupedInput = z.infer<typeof GetProjectAllocationsGroupedInputSchema>;
 

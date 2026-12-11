@@ -1,40 +1,34 @@
 import { z } from "zod";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 // Schema for annotation changes
 const AnotacaoAlteracaoSchema = z.object({
 	antes: z.string().optional(),
 	data: z.string({
-		required_error: "Data não informada",
-		invalid_type_error: "Tipo não válido para data",
+		error: zodTypeError({ required: "Data não informada", invalidType: "Tipo não válido para data" }),
 	}),
 	depois: z.string({
-		required_error: "Valor posterior não informado",
-		invalid_type_error: "Tipo não válido para valor posterior",
+		error: zodTypeError({ required: "Valor posterior não informado", invalidType: "Tipo não válido para valor posterior" }),
 	}),
 	usuario: z.string({
-		required_error: "Usuário não informado",
-		invalid_type_error: "Tipo não válido para usuário",
+		error: zodTypeError({ required: "Usuário não informado", invalidType: "Tipo não válido para usuário" }),
 	}),
 });
 
 // Schema for status changes
 const StatusAlteracaoSchema = z.object({
 	antes: z.string({
-		required_error: "Status anterior não informado",
-		invalid_type_error: "Tipo não válido para status anterior",
+		error: zodTypeError({ required: "Status anterior não informado", invalidType: "Tipo não válido para status anterior" }),
 	}),
 	data: z.string({
-		required_error: "Data não informada",
-		invalid_type_error: "Tipo não válido para data",
+		error: zodTypeError({ required: "Data não informada", invalidType: "Tipo não válido para data" }),
 	}),
 	depois: z.string({
-		required_error: "Status posterior não informado",
-		invalid_type_error: "Tipo não válido para status posterior",
+		error: zodTypeError({ required: "Status posterior não informado", invalidType: "Tipo não válido para status posterior" }),
 	}),
 	usuario: z.string({
-		required_error: "Usuário não informado",
-		invalid_type_error: "Tipo não válido para usuário",
+		error: zodTypeError({ required: "Usuário não informado", invalidType: "Tipo não válido para usuário" }),
 	}),
 });
 
@@ -47,8 +41,7 @@ const UltAlteracoesSchema = z.object({
 // Main support call schema
 export const SupportCallSchema = z.object({
 	abertura: z.string({
-		required_error: "Data de abertura não informada",
-		invalid_type_error: "Tipo não válido para data de abertura",
+		error: zodTypeError({ required: "Data de abertura não informada", invalidType: "Tipo não válido para data de abertura" }),
 	}),
 	anotacoes: z.string().optional(),
 	cidade: z.string().optional(),
@@ -66,17 +59,14 @@ export const SupportCallSchema = z.object({
 	osGerada: z.boolean().optional(),
 	plano: z.string().nullable().optional(),
 	responsavel: z.string({
-		required_error: "Responsável não informado",
-		invalid_type_error: "Tipo não válido para responsável",
+		error: zodTypeError({ required: "Responsável não informado", invalidType: "Tipo não válido para responsável" }),
 	}),
 	statusChamado: z.string({
-		required_error: "Status do chamado não informado",
-		invalid_type_error: "Tipo não válido para status do chamado",
+		error: zodTypeError({ required: "Status do chamado não informado", invalidType: "Tipo não válido para status do chamado" }),
 	}),
 	statusGarantia: z.string().optional(),
 	tipoChamado: z.string({
-		required_error: "Tipo do chamado não informado",
-		invalid_type_error: "Tipo não válido para tipo do chamado",
+		error: zodTypeError({ required: "Tipo do chamado não informado", invalidType: "Tipo não válido para tipo do chamado" }),
 	}),
 	responsavelUsuario: AuthorSchema.optional().nullable(),
 	ultAlteracoes: UltAlteracoesSchema.optional(),

@@ -5,22 +5,23 @@ import dayjs from "dayjs";
 import { useDebounce, useDebounceMemo } from "@/lib/hooks/debounce";
 import { z } from "zod";
 import type { TGetComissionDataOutput } from "@/app/api/comissoes/route";
+import { zodTypeError } from "@/lib/zod-errors";
 // import type { TComissionData, TComissionDataByProjectId, TComissionDataGeneral } from "@/pages/api/gestao/comissoes";
 
 export const ComissionDataGeneralQueryParamsInputSchema = z.object({
 	after: z
-		.string({ required_error: "Parâmetros de período inválidos.", invalid_type_error: "Parâmetros de período inválidos." })
+		.string({ error: zodTypeError({ required: "Parâmetros de período inválidos.", invalidType: "Parâmetros de período inválidos." }) })
 		.datetime({ message: "Parâmetros de período inválidos." }),
 	before: z
-		.string({ required_error: "Parâmetros de período inválidos.", invalid_type_error: "Parâmetros de período inválidos." })
+		.string({ error: zodTypeError({ required: "Parâmetros de período inválidos.", invalidType: "Parâmetros de período inválidos." }) })
 		.datetime({ message: "Parâmetros de período inválidos." }),
-	sellers: z.string({ invalid_type_error: "Tipo não válido para os vendedores." }).optional().nullable(),
-	insiders: z.string({ invalid_type_error: "Tipo não válido para os insiders." }).optional().nullable(),
-	serviceTypes: z.string({ invalid_type_error: "Tipo não válido para os tipos de serviço." }).optional().nullable(),
+	sellers: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os vendedores." }) }).optional().nullable(),
+	insiders: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os insiders." }) }).optional().nullable(),
+	serviceTypes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os tipos de serviço." }) }).optional().nullable(),
 });
 
 export const ComissionDataByProjectIdQueryParamsInputSchema = z.object({
-	projectId: z.string({ required_error: "ID do projeto é obrigatório.", invalid_type_error: "ID do projeto é obrigatório." }),
+	projectId: z.string({ error: zodTypeError({ required: "ID do projeto é obrigatório.", invalidType: "ID do projeto é obrigatório." }) }),
 });
 
 export const ComissionDataQueryParamsInputSchema = z.union([

@@ -7,6 +7,7 @@ import createHttpError from "http-errors";
 import { ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const CreateWhatsappTemplateInput = z.object({
 	template: WhatsappTemplateSchema.omit({
@@ -92,7 +93,7 @@ const createWhatsappTemplateApiHandler: NextApiHandler<TCreateWhatsappTemplateOu
 const GetWhatsappTemplatesInput = z.object({
 	id: z
 		.string({
-			invalid_type_error: "Tipo inválido para ID",
+			error: zodTypeError({ invalidType: "Tipo inválido para ID" }),
 		})
 		.optional()
 		.nullable(),
@@ -146,8 +147,7 @@ const UpdateWhatsappTemplateInput = z.object({
 	}).partial(),
 	id: z
 		.string({
-			invalid_type_error: "Tipo inválido para ID",
-			required_error: "ID não informado",
+			error: zodTypeError({ required: "ID não informado", invalidType: "Tipo inválido para ID" }),
 		})
 		.refine((v) => ObjectId.isValid(v), {
 			message: "ID inválido.",
@@ -190,8 +190,7 @@ const updateWhatsappTemplateApiHandler: NextApiHandler<TUpdateWhatsappTemplateOu
 const DeleteWhatsappTemplateInput = z.object({
 	id: z
 		.string({
-			invalid_type_error: "Tipo inválido para ID",
-			required_error: "ID não informado",
+			error: zodTypeError({ required: "ID não informado", invalidType: "Tipo inválido para ID" }),
 		})
 		.refine((v) => ObjectId.isValid(v), {
 			message: "ID inválido.",

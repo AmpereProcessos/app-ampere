@@ -54,7 +54,7 @@ export default async function handler(req, res) {
 			const collection = db.collection("notificacoes");
 			await collection.updateOne(
 				{
-					_id: ObjectId(req.body.id),
+					_id: new ObjectId(req.body.id),
 				},
 				{
 					$set: {

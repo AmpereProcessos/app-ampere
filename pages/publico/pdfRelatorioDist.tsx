@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import toast from "react-hot-toast";
 import { formatDecimalPlaces, formatLongString } from "@/utils/constants";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 type TDistributionEntryHolder = {
   installationTitle: string;
   energyTariff: number;
@@ -50,64 +51,49 @@ type TDistributionInstallationRecordGroupedByPeriod = {
 };
 const DistributionEntryXLSXSchema = z.object({
   Modalidade: z.string({
-    required_error: "Modalidade não encontrada.",
-    invalid_type_error: "Modalidade inválida.",
+    error: zodTypeError({ required: "Modalidade não encontrada.", invalidType: "Modalidade inválida." }),
   }),
   Instalação: z.string({
-    required_error: "Instalação não encontrada.",
-    invalid_type_error: "Instalação inválida.",
+    error: zodTypeError({ required: "Instalação não encontrada.", invalidType: "Instalação inválida." }),
   }),
   Período: z.string({
-    required_error: "Período não encontrado.",
-    invalid_type_error: "Período inválido.",
+    error: zodTypeError({ required: "Período não encontrado.", invalidType: "Período inválido." }),
   }),
   Quota: z.string({
-    required_error: "Quota não encontrada.",
-    invalid_type_error: "Quota inválida.",
+    error: zodTypeError({ required: "Quota não encontrada.", invalidType: "Quota inválida." }),
   }),
   "Posto Horário": z.string({
-    required_error: "Posto Horário não encontrado.",
-    invalid_type_error: "Posto Horário inválido.",
+    error: zodTypeError({ required: "Posto Horário não encontrado.", invalidType: "Posto Horário inválido." }),
   }),
   "Saldo Anterior": z.string({
-    required_error: "Saldo Anterior não encontrado.",
-    invalid_type_error: "Saldo Anterior inválido.",
+    error: zodTypeError({ required: "Saldo Anterior não encontrado.", invalidType: "Saldo Anterior inválido." }),
   }),
   "Saldo Expirado": z.string({
-    required_error: "Saldo Expirado não encontrado.",
-    invalid_type_error: "Saldo Expirado inválido.",
+    error: zodTypeError({ required: "Saldo Expirado não encontrado.", invalidType: "Saldo Expirado inválido." }),
   }),
   Consumo: z.string({
-    required_error: "Consumo não encontrado.",
-    invalid_type_error: "Consumo inválido.",
+    error: zodTypeError({ required: "Consumo não encontrado.", invalidType: "Consumo inválido." }),
   }),
   Geração: z.string({
-    required_error: "Geração não encontrada.",
-    invalid_type_error: "Geração inválida.",
+    error: zodTypeError({ required: "Geração não encontrada.", invalidType: "Geração inválida." }),
   }),
   Compensação: z.string({
-    required_error: "Compensação não encontrada.",
-    invalid_type_error: "Compensação inválida.",
+    error: zodTypeError({ required: "Compensação não encontrada.", invalidType: "Compensação inválida." }),
   }),
   Transferido: z.string({
-    required_error: "Transferido não encontrado.",
-    invalid_type_error: "Transferido inválido.",
+    error: zodTypeError({ required: "Transferido não encontrado.", invalidType: "Transferido inválido." }),
   }),
   Recebimento: z.string({
-    required_error: "Recebimento não encontrado.",
-    invalid_type_error: "Recebimento inválido.",
+    error: zodTypeError({ required: "Recebimento não encontrado.", invalidType: "Recebimento inválido." }),
   }),
   "Saldo Atual": z.string({
-    required_error: "Saldo Atual não encontrado.",
-    invalid_type_error: "Saldo Atual inválido.",
+    error: zodTypeError({ required: "Saldo Atual não encontrado.", invalidType: "Saldo Atual inválido." }),
   }),
   "Quantidade Saldo a Expirar": z.string({
-    required_error: "Quantidade Saldo a Expirar não encontrada.",
-    invalid_type_error: "Quantidade Saldo a Expirar inválida.",
+    error: zodTypeError({ required: "Quantidade Saldo a Expirar não encontrada.", invalidType: "Quantidade Saldo a Expirar inválida." }),
   }),
   "Período Saldo a Expirar": z.string({
-    required_error: "Período Saldo a Expirar não encontrado.",
-    invalid_type_error: "Período Saldo a Expirar inválido.",
+    error: zodTypeError({ required: "Período Saldo a Expirar não encontrado.", invalidType: "Período Saldo a Expirar inválido." }),
   }),
 });
 

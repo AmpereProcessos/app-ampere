@@ -6,15 +6,15 @@ import { type AnyBulkWriteOperation, ObjectId } from "mongodb";
 import { getValidCurrentSessionUncached } from "@/lib/authentication/session";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const dynamic = "force-dynamic";
 
 const BulkUpdateProjectsComissionSchema = z.array(
 	z.object({
-		projectId: z.string({ required_error: "ID do projeto é obrigatório.", invalid_type_error: "ID do projeto é obrigatório." }),
+		projectId: z.string({ error: zodTypeError({ required: "ID do projeto é obrigatório.", invalidType: "ID do projeto é obrigatório." }) }),
 		comissionableValue: z.number({
-			required_error: "Valor comissionável é obrigatório.",
-			invalid_type_error: "Valor comissionável é obrigatório.",
+			error: zodTypeError({ required: "Valor comissionável é obrigatório.", invalidType: "Valor comissionável é obrigatório." }),
 		}),
 		comissionableItems: z.array(z.enum(ComissionableItems as [TComissionableItemsEnum, ...TComissionableItemsEnum[]])),
 		comissioned: z.array(ProjectComissionedUserSchema),

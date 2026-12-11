@@ -7,19 +7,18 @@ import { getHoursDiff } from "@/utils/methods/dates";
 import { appRouterApiHandler, type UnwrapAppRouterNextResponse } from "@/utils/api-app-router";
 import { getValidCurrentSessionUncached } from "@/lib/authentication/session";
 import createHttpError from "http-errors";
+import { zodTypeError } from "@/lib/zod-errors";
 export const dynamic = "force-dynamic";
 
 const GetPosVendaCallsStatisticsQueryParamsSchema = z.object({
 	periodAfter: z
 		.string({
-			required_error: "Data de início é obrigatória",
-			invalid_type_error: "Data de início deve ser uma string",
+			error: zodTypeError({ required: "Data de início é obrigatória", invalidType: "Data de início deve ser uma string" }),
 		})
 		.datetime({ message: "Data de início deve ser uma data válida" }),
 	periodBefore: z
 		.string({
-			required_error: "Data de fim é obrigatória",
-			invalid_type_error: "Data de fim deve ser uma string",
+			error: zodTypeError({ required: "Data de fim é obrigatória", invalidType: "Data de fim deve ser uma string" }),
 		})
 		.datetime({ message: "Data de fim deve ser uma data válida" }),
 });

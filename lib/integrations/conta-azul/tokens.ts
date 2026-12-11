@@ -1,13 +1,14 @@
 import axios from "axios";
 import QueryString from "qs";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetContaAzulV2TokensReturnSchema = z.object({
-	id_token: z.string({ required_error: "ID token não informado.", invalid_type_error: "Tipo não válido para ID token." }),
-	access_token: z.string({ required_error: "Access token não informado.", invalid_type_error: "Tipo não válido para Access token." }),
-	refresh_token: z.string({ required_error: "Refresh token não informado.", invalid_type_error: "Tipo não válido para Refresh token." }),
-	expires_in: z.number({ required_error: "Expiração do token não informada.", invalid_type_error: "Tipo não válido para a expiração do token." }),
-	token_type: z.literal("Bearer", { required_error: "Tipo de token não informado.", invalid_type_error: "Tipo não válido para o tipo de token." }),
+	id_token: z.string({ error: zodTypeError({ required: "ID token não informado.", invalidType: "Tipo não válido para ID token." }) }),
+	access_token: z.string({ error: zodTypeError({ required: "Access token não informado.", invalidType: "Tipo não válido para Access token." }) }),
+	refresh_token: z.string({ error: zodTypeError({ required: "Refresh token não informado.", invalidType: "Tipo não válido para Refresh token." }) }),
+	expires_in: z.number({ error: zodTypeError({ required: "Expiração do token não informada.", invalidType: "Tipo não válido para a expiração do token." }) }),
+	token_type: z.literal("Bearer", { error: zodTypeError({ required: "Tipo de token não informado.", invalidType: "Tipo não válido para o tipo de token." }) }),
 });
 
 export async function getContaAzulV2Tokens(code: string) {
@@ -34,10 +35,10 @@ export async function getContaAzulV2Tokens(code: string) {
 }
 
 const RefreshContaAzulV2TokensReturnSchema = z.object({
-	access_token: z.string({ required_error: "Access token não informado.", invalid_type_error: "Tipo não válido para Access token." }),
-	expires_in: z.number({ required_error: "Expiração do token não informada.", invalid_type_error: "Tipo não válido para a expiração do token." }),
-	refresh_token: z.string({ required_error: "Refresh token não informado.", invalid_type_error: "Tipo não válido para Refresh token." }),
-	token_type: z.literal("Bearer", { required_error: "Tipo de token não informado.", invalid_type_error: "Tipo não válido para o tipo de token." }),
+	access_token: z.string({ error: zodTypeError({ required: "Access token não informado.", invalidType: "Tipo não válido para Access token." }) }),
+	expires_in: z.number({ error: zodTypeError({ required: "Expiração do token não informada.", invalidType: "Tipo não válido para a expiração do token." }) }),
+	refresh_token: z.string({ error: zodTypeError({ required: "Refresh token não informado.", invalidType: "Tipo não válido para Refresh token." }) }),
+	token_type: z.literal("Bearer", { error: zodTypeError({ required: "Tipo de token não informado.", invalidType: "Tipo não válido para o tipo de token." }) }),
 });
 
 export async function refreshContaAzulV2AccessToken(refreshToken: string) {

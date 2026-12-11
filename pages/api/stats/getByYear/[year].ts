@@ -10,6 +10,7 @@ import { z } from "zod";
 import createHttpError from "http-errors";
 import { TSaleGraphStat } from "@/utils/schemas/stats";
 import { getGenFactorByOrientation } from "@/utils/methods/shared";
+import { zodTypeError } from "@/lib/zod-errors";
 
 function getQueryByVisualization(session: TAuthSession) {
 	const visualization = session.user.visualizacao.tipo;
@@ -24,7 +25,7 @@ const getYearlyStats: NextApiHandler<GetResponse> = async (req, res) => {
 	const { year } = req.query;
 	if (!year) throw new createHttpError.BadRequest("Ano de referência não informado.");
 	const queryYear = z
-		.number({ required_error: "Ano de referência não informado.", invalid_type_error: "Tipo não válido para o ano de referência." })
+		.number({ error: zodTypeError({ required: "Ano de referência não informado.", invalidType: "Tipo não válido para o ano de referência." }) })
 		.parse(Number(year));
 
 	const session = await validateAuthenticationWithSession(req, res);

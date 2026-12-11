@@ -10,6 +10,7 @@ import createHttpError from "http-errors";
 import { type Collection, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type PartialTProject = Pick<
 	TProjectDTO,
@@ -31,10 +32,10 @@ type PartialTProject = Pick<
 >;
 
 const DatetimeStringSchema = z
-	.string({ required_error: "Parâmetro de data não fornecido.", invalid_type_error: "Tipo inválido para o parâmetro de data." })
+	.string({ error: zodTypeError({ required: "Parâmetro de data não fornecido.", invalidType: "Tipo inválido para o parâmetro de data." }) })
 	.datetime({ message: "Formato inválido para parâmetro de data." });
 
-const FieldStringSchema = z.string({ required_error: "Campo de filtro não fornecido.", invalid_type_error: "Tipo inválido para o campo de filtro." });
+const FieldStringSchema = z.string({ error: zodTypeError({ required: "Campo de filtro não fornecido.", invalidType: "Tipo inválido para o campo de filtro." }) });
 
 type FlatFinancialExportRow = {
 	NOME: string;
@@ -70,7 +71,7 @@ const getExport: NextApiHandler<FlatFinancialExportRow[]> = async (req, res) => 
 	const validatedBefore = DatetimeStringSchema.parse(before);
 	const validatedField = FieldStringSchema.parse(field);
 	const validatedProjectTypes = z
-		.string({ required_error: "Tipos de projetos não fornecidos.", invalid_type_error: "Tipo inválido para os tipos de projetos." })
+		.string({ error: zodTypeError({ required: "Tipos de projetos não fornecidos.", invalidType: "Tipo inválido para os tipos de projetos." }) })
 		.transform((value) => value.split(","))
 		.parse(projectTypes)
 		.filter((type) => type.trim().length > 0);

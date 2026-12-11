@@ -29,7 +29,7 @@ export default async function handler(req, res) {
 		const body = { ...req.body };
 		console.log(id, body);
 		delete body._id;
-		var newObj = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...body } });
+		var newObj = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...body } });
 		res.json(newObj);
 	}
 }

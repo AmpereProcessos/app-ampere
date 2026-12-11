@@ -1,18 +1,17 @@
 import z from "zod";
 import { formatPhoneAsWhatsappId } from "./utils";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const DefaultTemplatePayloadSchema = z.object({
 	toPhoneNumber: z.string({
-		required_error: "Número de telefone não informado.",
-		invalid_type_error: "Tipo não válido para número de telefone.",
+		error: zodTypeError({ required: "Número de telefone não informado.", invalidType: "Tipo não válido para número de telefone." }),
 	}),
 });
 
 const GenericInitiationParametersInputSchema = DefaultTemplatePayloadSchema.extend({
 	templateKey: z.enum(["GENERIC_INITIATION"]),
 	clientName: z.string({
-		required_error: "Nome do cliente não informado.",
-		invalid_type_error: "Tipo não válido para nome do cliente.",
+		error: zodTypeError({ required: "Nome do cliente não informado.", invalidType: "Tipo não válido para nome do cliente." }),
 	}),
 });
 export type GenericInitiationParametersInput = z.infer<typeof GenericInitiationParametersInputSchema>;

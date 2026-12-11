@@ -1,13 +1,15 @@
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const StagesInformationSchema = z.record(
+	z.string(),
 	z.object({
 		entrada: z
-			.string({ required_error: "Data de entrada no estágio não informada.", invalid_type_error: "Tipo não válido para data de entrada no estágio." })
+			.string({ error: zodTypeError({ required: "Data de entrada no estágio não informada.", invalidType: "Tipo não válido para data de entrada no estágio." }) })
 			.optional()
 			.nullable(),
 		saida: z
-			.string({ required_error: "Data de saída no estágio não informada.", invalid_type_error: "Tipo não válido para data de saída no estágio." })
+			.string({ error: zodTypeError({ required: "Data de saída no estágio não informada.", invalidType: "Tipo não válido para data de saída no estágio." }) })
 			.optional()
 			.nullable(),
 	}),
@@ -15,52 +17,43 @@ const StagesInformationSchema = z.record(
 
 export const GeneralFunnelReferenceSchema = z.object({
 	idParceiro: z.string({
-		required_error: "Referência ao parceiro não informada.",
-		invalid_type_error: "Tipo não válido para referência ao parceiro.",
+		error: zodTypeError({ required: "Referência ao parceiro não informada.", invalidType: "Tipo não válido para referência ao parceiro." }),
 	}),
 	idOportunidade: z.string({
-		required_error: "Referência a oportunidade não informada.",
-		invalid_type_error: "Tipo não válido para referência a oportunidade.",
+		error: zodTypeError({ required: "Referência a oportunidade não informada.", invalidType: "Tipo não válido para referência a oportunidade." }),
 	}),
 	idFunil: z.string({
-		required_error: "Referência a funil não informada.",
-		invalid_type_error: "Tipo não válido para referência a funil.",
+		error: zodTypeError({ required: "Referência a funil não informada.", invalidType: "Tipo não válido para referência a funil." }),
 	}),
 	idEstagioFunil: z.union([z.string(), z.number()], {
-		required_error: "Referência a estagio do funil não informada.",
-		invalid_type_error: "Tipo não válido para referência a estagio do funil.",
+		error: zodTypeError({ required: "Referência a estagio do funil não informada.", invalidType: "Tipo não válido para referência a estagio do funil." }),
 	}),
 	estagios: StagesInformationSchema,
 	dataInsercao: z
 		.string({
-			required_error: "Data de inserção não informada.",
-			invalid_type_error: "Tipo não válido para data de inserção.",
+			error: zodTypeError({ required: "Data de inserção não informada.", invalidType: "Tipo não válido para data de inserção." }),
 		})
 		.datetime({ message: "Formato de date inválido." }),
 });
 
 export const InsertFunnelReferenceSchema = z.object({
 	idParceiro: z.string({
-		required_error: "Referência ao parceiro não informada.",
-		invalid_type_error: "Tipo não válido para referência ao parceiro.",
+		error: zodTypeError({ required: "Referência ao parceiro não informada.", invalidType: "Tipo não válido para referência ao parceiro." }),
 	}),
 	idOportunidade: z.string({
-		required_error: "Referência a oportunidade não informada.",
-		invalid_type_error: "Tipo não válido para referência a oportunidade.",
+		error: zodTypeError({ required: "Referência a oportunidade não informada.", invalidType: "Tipo não válido para referência a oportunidade." }),
 	}),
 	idFunil: z
 		.string({
-			required_error: "Referência a funil não informada.",
-			invalid_type_error: "Tipo não válido para referência a funil.",
+			error: zodTypeError({ required: "Referência a funil não informada.", invalidType: "Tipo não válido para referência a funil." }),
 		})
 		.min(15, "Funil inválido."),
 	idEstagioFunil: z.union([z.string(), z.number()], {
-		required_error: "Referência a estagio do funil não informada.",
-		invalid_type_error: "Tipo não válido para referência a estagio do funil.",
+		error: zodTypeError({ required: "Referência a estagio do funil não informada.", invalidType: "Tipo não válido para referência a estagio do funil." }),
 	}),
 	estagios: StagesInformationSchema,
 	dataInsercao: z
-		.string({ required_error: "Data de inserção não informada.", invalid_type_error: "Tipo não válido para data de inserção." })
+		.string({ error: zodTypeError({ required: "Data de inserção não informada.", invalidType: "Tipo não válido para data de inserção." }) })
 		.datetime({ message: "Formato de date inválido." }),
 });
 

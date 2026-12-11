@@ -9,30 +9,30 @@ import z from "zod";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { apiHandler, validateAuthenticationWithSession } from "@/utils/api";
 import dayjs from "dayjs";
+import { zodTypeError } from "@/lib/zod-errors";
 const GetServiceOrdersItinerarySchema = z.object({
   search: z
     .string({
-      invalid_type_error: "Tipo não válido para busca.",
+      error: zodTypeError({ invalidType: "Tipo não válido para busca." }),
     })
     .optional()
     .nullable(),
   page: z
     .string({
-      required_error: "Página não informada.",
-      invalid_type_error: "Tipo não válido para página.",
+      error: zodTypeError({ required: "Página não informada.", invalidType: "Tipo não válido para página." }),
     })
     .transform((v) => Number(v)),
 
   responsibleIds: z
     .string({
-      invalid_type_error: "Tipo não válido para lista de nomes de responsáveis.",
+      error: zodTypeError({ invalidType: "Tipo não válido para lista de nomes de responsáveis." }),
     })
     .optional()
     .nullable()
     .transform((v) => (v ? v.split(",") : [])),
   pendingConclusionOnly: z
     .string({
-      invalid_type_error: "Tipo não válido para filtro de conclusão pendente.",
+      error: zodTypeError({ invalidType: "Tipo não válido para filtro de conclusão pendente." }),
     })
     .optional()
     .nullable()

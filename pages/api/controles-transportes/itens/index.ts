@@ -12,10 +12,11 @@ import createHttpError from "http-errors";
 import { type Collection, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const UpdateTransportControlItemInputSchema = z.object({
-	transportControlId: z.string({ required_error: "ID do controle de transporte não informado." }),
-	itemIndex: z.number({ required_error: "Índice do item não informado." }),
+	transportControlId: z.string({ error: zodTypeError({ required: "ID do controle de transporte não informado." }) }),
+	itemIndex: z.number({ error: zodTypeError({ required: "Índice do item não informado." }) }),
 	changes: TransportControlTransportItemSchema.partial(),
 });
 export type TUpdateTransportControlItemInput = z.infer<typeof UpdateTransportControlItemInputSchema>;

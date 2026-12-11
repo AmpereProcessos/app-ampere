@@ -1,25 +1,22 @@
 import { z } from "zod";
 import type { TProject, TProjectDTO } from "./projects";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ServiceOrderTagSchema = z.object({
   titulo: z.string({
-    required_error: "Título da tag de compra não informado.",
-    invalid_type_error: "Tipo não válido para o título da tag.",
+    error: zodTypeError({ required: "Título da tag de compra não informado.", invalidType: "Tipo não válido para o título da tag." }),
   }),
   cores: z.object({
     primaria: z.string({
-      required_error: "Código da cor da etiqueta não fornecido.",
-      invalid_type_error: "Tipo não válido para o código de cor da etiqueta.",
+      error: zodTypeError({ required: "Código da cor da etiqueta não fornecido.", invalidType: "Tipo não válido para o código de cor da etiqueta." }),
     }),
     secundaria: z.string({
-      required_error: "Código da cor secundária da etiqueta não fornecido.",
-      invalid_type_error: "Tipo não válido para o código de cor secundária da etiqueta.",
+      error: zodTypeError({ required: "Código da cor secundária da etiqueta não fornecido.", invalidType: "Tipo não válido para o código de cor secundária da etiqueta." }),
     }),
   }),
   dataInsercao: z.string({
-    required_error: "Data de inserção da tag não informada.",
-    invalid_type_error: "Tipo não válido para a data de inserção.",
+    error: zodTypeError({ required: "Data de inserção da tag não informada.", invalidType: "Tipo não válido para a data de inserção." }),
   }),
 });
 export type TServiceOrderTag = z.infer<typeof ServiceOrderTagSchema>;
@@ -42,22 +39,19 @@ export type TServiceOrderStatus = z.infer<typeof ServiceOrderStatusEnum>;
 export const ServiceOrderPendencies = z.object({
   diagramas: z
     .string({
-      required_error: "Conclusão da pendência de diagramas não informada.",
-      invalid_type_error: "Tipo não válido para a conclusão da pendência de diagramas.",
+      error: zodTypeError({ required: "Conclusão da pendência de diagramas não informada.", invalidType: "Tipo não válido para a conclusão da pendência de diagramas." }),
     })
     .optional()
     .nullable(),
   desenhos: z
     .string({
-      required_error: "Conclusão da pendência de desenhos não informada.",
-      invalid_type_error: "Tipo não válido para a conclusão da pendência de desenhos.",
+      error: zodTypeError({ required: "Conclusão da pendência de desenhos não informada.", invalidType: "Tipo não válido para a conclusão da pendência de desenhos." }),
     })
     .optional()
     .nullable(),
   mapasDeMicro: z
     .string({
-      required_error: "Conclusão da pendência de mapa de micro não informada.",
-      invalid_type_error: "Tipo não válido para a conclusão da pendência de mapa de micro.",
+      error: zodTypeError({ required: "Conclusão da pendência de mapa de micro não informada.", invalidType: "Tipo não válido para a conclusão da pendência de mapa de micro." }),
     })
     .optional()
     .nullable(),
@@ -74,73 +68,70 @@ const ServiceOrderCategories = z.enum([
 
 export const ServiceOrderSchema = z.object({
   descricao: z.string({
-    required_error: "Descrição do serviço não informada.",
-    invalid_type_error: "Tipo não válido para a descrição do serviço.",
+    error: zodTypeError({ required: "Descrição do serviço não informada.", invalidType: "Tipo não válido para a descrição do serviço." }),
   }),
   categoria: ServiceOrderCategories,
   status: ServiceOrderStatusEnum.optional().nullable(),
   pendencias: ServiceOrderPendencies.optional().nullable(),
   favorecido: z.object({
     nome: z.string({
-      required_error: "Nome do favorecido não informado.",
-      invalid_type_error: "Tipo não válido para o nome do favorecido.",
+      error: zodTypeError({ required: "Nome do favorecido não informado.", invalidType: "Tipo não válido para o nome do favorecido." }),
     }),
     contato: z.string({
-      required_error: "Contato do favorecido não informado.",
-      invalid_type_error: "Tipo não válido para o contato do favorecido.",
+      error: zodTypeError({ required: "Contato do favorecido não informado.", invalidType: "Tipo não válido para o contato do favorecido." }),
     }),
   }),
   idAnaliseTecnica: z
-    .string({ invalid_type_error: "Tipo não válido para o ID da análise técnica." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID da análise técnica." }) })
     .optional()
     .nullable(),
   projeto: z.object({
     id: z
-      .string({ invalid_type_error: "Tipo não válido para o ID do projeto." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do projeto." }) })
       .optional()
       .nullable(),
     identificador: z.union([z.string(), z.number()]).optional().nullable(),
     nome: z
-      .string({ invalid_type_error: "Tipo não válido para o nome do projeto." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome do projeto." }) })
       .optional()
       .nullable(),
     tipo: z
-      .string({ invalid_type_error: "Tipo não válido para o tipo do projeto." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o tipo do projeto." }) })
       .optional()
       .nullable(),
     // Important tracking fields
     vendedorNome: z
-      .string({ invalid_type_error: "Tipo não válido para o nome do vendedor." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome do vendedor." }) })
       .optional()
       .nullable(),
     contratoDataAssinatura: z
-      .string({ invalid_type_error: "Tipo não válido para a data de assinatura do contrato." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de assinatura do contrato." }) })
       .optional()
       .nullable(),
     compraDataPagamento: z
-      .string({ invalid_type_error: "Tipo não válido para a data de pagamento da compra." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de pagamento da compra." }) })
       .optional()
       .nullable(),
     compraEntregaDataPrevisao: z
       .string({
-        invalid_type_error: "Tipo não válido para a data de previsão de entrega da compra.",
+        error: zodTypeError({ invalidType: "Tipo não válido para a data de previsão de entrega da compra." }),
       })
       .optional()
       .nullable(),
     compraEntregaDataEfetivacao: z
       .string({
-        invalid_type_error: "Tipo não válido para a data de efetivação de entrega da compra.",
+        error: zodTypeError({ invalidType: "Tipo não válido para a data de efetivação de entrega da compra." }),
       })
       .optional()
       .nullable(),
     homologacaoAcessoDataResposta: z
       .string({
-        invalid_type_error: "Tipo não válido para a data de resposta da homologação de acesso.",
+        error: zodTypeError({ invalidType: "Tipo não válido para a data de resposta da homologação de acesso." }),
       })
       .optional()
       .nullable(),
     homologacaoVistoriaDataEfetivacao: z
-      .string({ invalid_type_error: "Tipo não válido para a data de efetivação da vistoria." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de efetivação da vistoria." }) })
       .optional()
       .nullable(),
   }),
@@ -148,18 +139,15 @@ export const ServiceOrderSchema = z.object({
     .array(
       z.object({
         id: z.string({
-          required_error: "ID da etiqueta inválido.",
-          invalid_type_error: "Tipo não válido para o ID da etiqueta.",
+          error: zodTypeError({ required: "ID da etiqueta inválido.", invalidType: "Tipo não válido para o ID da etiqueta." }),
         }),
-        titulo: z.string({ required_error: "Titulo não válido para etiqueta." }),
+        titulo: z.string({ error: zodTypeError({ required: "Titulo não válido para etiqueta." }) }),
         cores: z.object({
           primaria: z.string({
-            required_error: "Código da cor da etiqueta não fornecido.",
-            invalid_type_error: "Tipo não válido para o código de cor da etiqueta.",
+            error: zodTypeError({ required: "Código da cor da etiqueta não fornecido.", invalidType: "Tipo não válido para o código de cor da etiqueta." }),
           }),
           secundaria: z.string({
-            required_error: "Código da cor secundária da etiqueta não fornecido.",
-            invalid_type_error: "Tipo não válido para o código de cor secundária da etiqueta.",
+            error: zodTypeError({ required: "Código da cor secundária da etiqueta não fornecido.", invalidType: "Tipo não válido para o código de cor secundária da etiqueta." }),
           }),
         }),
       }),
@@ -167,125 +155,122 @@ export const ServiceOrderSchema = z.object({
     .optional()
     .nullable(),
   localizacao: z.object({
-    cep: z.string({ required_error: "CEP não foi informado." }),
-    uf: z.string({ required_error: "UF não foi informada." }),
-    cidade: z.string({ required_error: "Cidade não foi informada." }),
-    bairro: z.string({ required_error: "Bairro não foi informado." }),
-    endereco: z.string({ required_error: "Endereço não foi informado." }),
+    cep: z.string({ error: zodTypeError({ required: "CEP não foi informado." }) }),
+    uf: z.string({ error: zodTypeError({ required: "UF não foi informada." }) }),
+    cidade: z.string({ error: zodTypeError({ required: "Cidade não foi informada." }) }),
+    bairro: z.string({ error: zodTypeError({ required: "Bairro não foi informado." }) }),
+    endereco: z.string({ error: zodTypeError({ required: "Endereço não foi informado." }) }),
     numeroOuIdentificador: z
-      .string({ required_error: "Número ou identificador não foi informado." })
+      .string({ error: zodTypeError({ required: "Número ou identificador não foi informado." }) })
       .optional()
       .nullable(),
     latitude: z
-      .string({ invalid_type_error: "Tipo não válido para a latitude." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a latitude." }) })
       .optional()
       .nullable(),
     longitude: z
-      .string({ invalid_type_error: "Tipo não válido para a longitude." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a longitude." }) })
       .optional()
       .nullable(),
     complemento: z
-      .string({ invalid_type_error: "Tipo não válido para o complemento." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o complemento." }) })
       .optional()
       .nullable(),
   }),
   responsavel: z.object({
-    nome: z.string({ invalid_type_error: "Tipo não válido para o nome do responsável." }),
+    nome: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome do responsável." }) }),
     tipo: z.enum(["INTERNO", "EXTERNO"]),
   }),
   responsaveis: z.array(
     z.object({
-      id: z.string({ invalid_type_error: "Tipo não válido para o ID do responsável." }),
-      nome: z.string({ invalid_type_error: "Tipo não válido para o nome do responsável." }),
+      id: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do responsável." }) }),
+      nome: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome do responsável." }) }),
       avatar_url: z
-        .string({ invalid_type_error: "Tipo não válido para o avatar do responsável." })
+        .string({ error: zodTypeError({ invalidType: "Tipo não válido para o avatar do responsável." }) })
         .optional()
         .nullable(),
       telefone: z
-        .string({ invalid_type_error: "Tipo não válido para o telefone do responsável." })
+        .string({ error: zodTypeError({ invalidType: "Tipo não válido para o telefone do responsável." }) })
         .optional()
         .nullable(),
       email: z
-        .string({ invalid_type_error: "Tipo não válido para o email do responsável." })
+        .string({ error: zodTypeError({ invalidType: "Tipo não válido para o email do responsável." }) })
         .optional()
         .nullable(),
       dataValidacao: z
-        .string({ invalid_type_error: "Tipo não válido para a data de validação do responsável." })
+        .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de validação do responsável." }) })
         .optional()
         .nullable(),
     }),
   ),
   urgencia: z.enum(["NÃO DEFINIDO", "POUCO URGENTE", "URGENTE", "EMERGÊNCIA"], {
-    required_error: "Tipo de urgência não informado.",
-    invalid_type_error: "Tipo não válido para o tipo de urgência.",
+    error: zodTypeError({ required: "Tipo de urgência não informado.", invalidType: "Tipo não válido para o tipo de urgência." }),
   }),
   anotacoes: z
-    .string({ invalid_type_error: "Tipo não válido para as anotações." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para as anotações." }) })
     .optional()
     .nullable(),
   detalhes: z.object({
     amperagemPadrao: z
-      .string({ invalid_type_error: "Tipo não válido para a amperagem padrão." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a amperagem padrão." }) })
       .optional()
       .nullable(),
     configuracaoMonitoramento: z
-      .boolean({ invalid_type_error: "Tipo não válido para a configuração de monitoramento." })
+      .boolean({ error: zodTypeError({ invalidType: "Tipo não válido para a configuração de monitoramento." }) })
       .optional()
       .nullable(),
-    pontoAgua: z.string({ invalid_type_error: " Tipo não válido para o ponto de água." }),
+    pontoAgua: z.string({ error: zodTypeError({ invalidType: " Tipo não válido para o ponto de água." }) }),
     responsabilidadePadrao: z.enum(["NÃO SE APLICA", "AMPERE", "CLIENTE"]).optional().nullable(),
-    possuiTrafo: z.boolean({ required_error: "Trafo não informado." }).optional().nullable(),
+    possuiTrafo: z.boolean({ error: zodTypeError({ required: "Trafo não informado." }) }).optional().nullable(),
     senhaWifi: z
-      .string({ invalid_type_error: "Tipo não válido para a senha Wi-Fi." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a senha Wi-Fi." }) })
       .optional()
       .nullable(),
     tipoEstrutura: z
-      .string({ invalid_type_error: "Tipo não válido para o tipo de estrutura." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o tipo de estrutura." }) })
       .optional()
       .nullable(),
     tipoPadrao: z
-      .string({ invalid_type_error: "Tipo não válido para o tipo padrão." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o tipo padrão." }) })
       .optional()
       .nullable(),
     tipoSaidaPadrao: z
       .enum(["AEREO", "SUBTERRANEO", "N/A"], {
-        invalid_type_error: "Tipo não válido para o tipo de saída padrão.",
+        error: zodTypeError({ invalidType: "Tipo não válido para o tipo de saída padrão." }),
       })
       .optional()
       .nullable(),
     tipoTelha: z
-      .string({ invalid_type_error: "Tipo não válido para o tipo de telha." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o tipo de telha." }) })
       .optional()
       .nullable(),
     topologia: z
-      .string({ invalid_type_error: "Tipo não válido para a topologia." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para a topologia." }) })
       .optional()
       .nullable(), // corrigir para duas opções
   }),
   autor: AuthorSchema,
   cobranca: z.object({
     pagador: z
-      .string({ invalid_type_error: "Tipo não válido para o pagador." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o pagador." }) })
       .optional()
       .nullable(),
-    valor: z.number({ invalid_type_error: "Tipo não válido para o valor." }).optional().nullable(),
+    valor: z.number({ error: zodTypeError({ invalidType: "Tipo não válido para o valor." }) }).optional().nullable(),
   }),
   pagamento: z.object({
     recebedor: z
-      .string({ invalid_type_error: "Tipo não válido para o recebedor." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o recebedor." }) })
       .optional()
       .nullable(),
-    valor: z.string({ invalid_type_error: "Tipo não válido para o valor." }).optional().nullable(),
+    valor: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o valor." }) }).optional().nullable(),
   }),
   observacoes: z.array(
     z.object({
       topico: z.string({
-        required_error: "Tópico da observação não informado.",
-        invalid_type_error: "Tipo não válido para o tópico da observação.",
+        error: zodTypeError({ required: "Tópico da observação não informado.", invalidType: "Tipo não válido para o tópico da observação." }),
       }),
       descricao: z.string({
-        required_error: "Descrição da observação não informada.",
-        invalid_type_error: "Tipo não válido para a descrição da observação.",
+        error: zodTypeError({ required: "Descrição da observação não informada.", invalidType: "Tipo não válido para a descrição da observação." }),
       }),
     }),
   ),
@@ -312,11 +297,11 @@ export const ServiceOrderSchema = z.object({
   agendamento: z
     .object({
       inicio: z
-        .string({ invalid_type_error: "Data inválida para o início do agendamento." })
+        .string({ error: zodTypeError({ invalidType: "Data inválida para o início do agendamento." }) })
         .nullable()
         .optional(),
       fim: z
-        .string({ invalid_type_error: "Data inválida para o fim do agendamento." })
+        .string({ error: zodTypeError({ invalidType: "Data inválida para o fim do agendamento." }) })
         .nullable()
         .optional(),
     })
@@ -324,11 +309,11 @@ export const ServiceOrderSchema = z.object({
     .nullable(),
   periodo: z.object({
     inicio: z
-      .string({ invalid_type_error: "Tipo não válido para o início do período de execução." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o início do período de execução." }) })
       .optional()
       .nullable(),
     fim: z
-      .string({ invalid_type_error: "Tipo não válido para o fim do período de execução." })
+      .string({ error: zodTypeError({ invalidType: "Tipo não válido para o fim do período de execução." }) })
       .optional()
       .nullable(),
     historico: z
@@ -343,35 +328,34 @@ export const ServiceOrderSchema = z.object({
       .nullable(),
   }),
   calendarioId: z
-    .string({ invalid_type_error: "Tipo não válido para o ID do calendário." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do calendário." }) })
     .optional()
     .nullable(),
   googleCalendarId: z
-    .string({ invalid_type_error: "Tipo não válido para o ID do calendário no Google." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do calendário no Google." }) })
     .optional()
     .nullable(),
   googleCalendarEventId: z
-    .string({ invalid_type_error: "Tipo não válido para o ID do evento no Google." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do evento no Google." }) })
     .optional()
     .nullable(),
   // Field I will generally use for tracking the expected delivery date of the project (if applicable) purchase
   dataPrevisaoLiberacao: z
-    .string({ invalid_type_error: "Tipo não válido para a data previsão de liberação." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data previsão de liberação." }) })
     .optional()
     .nullable(),
   // Field I will generally use for tracking the efective delivery date of the project (if applicable) purchase
   dataLiberacao: z
-    .string({ invalid_type_error: "Tipo não válido para a data de liberação." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de liberação." }) })
     .optional()
     .nullable(),
   dataEfetivacao: z
-    .string({ invalid_type_error: "Tipo não válido para a data de efetivação." })
+    .string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de efetivação." }) })
     .datetime()
     .optional()
     .nullable(),
   dataInsercao: z.string({
-    required_error: "Data de inserção não informada.",
-    invalid_type_error: "Tipo não válido para a data de inserção.",
+    error: zodTypeError({ required: "Data de inserção não informada.", invalidType: "Tipo não válido para a data de inserção." }),
   }), // fix undefined
 });
 export const SERVICE_ORDERS_COLLECTION_NAME = "ordensDeServico";
@@ -454,8 +438,7 @@ const PersonalizedFieldFilters = z.enum(
     "projeto.homologacaoVistoriaDataEfetivacao",
   ],
   {
-    required_error: "Tipo não válido para o campo de filtro de período.",
-    invalid_type_error: "Tipo não válido para o campo de filtro de período.",
+    error: zodTypeError({ required: "Tipo não válido para o campo de filtro de período.", invalidType: "Tipo não válido para o campo de filtro de período." }),
   },
 );
 export const ServiceOrderProjectStateSchema = z.enum([
@@ -467,111 +450,90 @@ export type TServiceOrderProjectState = z.infer<typeof ServiceOrderProjectStateS
 export const PersonalizedFiltersSchema = z.object({
   projectStates: z.array(ServiceOrderProjectStateSchema).default([]),
   page: z.number({
-    required_error: "Página não informada.",
-    invalid_type_error: "Tipo não válido para a página.",
+    error: zodTypeError({ required: "Página não informada.", invalidType: "Tipo não válido para a página." }),
   }),
   name: z.string({
-    required_error: "Filtro de nome da ordem de serviço não informado.",
-    invalid_type_error: "Tipo não válido para o filtro de nome da ordem de serviço.",
+    error: zodTypeError({ required: "Filtro de nome da ordem de serviço não informado.", invalidType: "Tipo não válido para o filtro de nome da ordem de serviço." }),
   }),
   responsible: z.string({
-    required_error: "Filtro de responsável não informado.",
-    invalid_type_error: "Tipo não válido para o filtro de responsável.",
+    error: zodTypeError({ required: "Filtro de responsável não informado.", invalidType: "Tipo não válido para o filtro de responsável." }),
   }),
   tags: z.array(
     z.string({
-      required_error: "Tag de filtro não informada.",
-      invalid_type_error: "Tipo não válido para tag de filtro.",
+      error: zodTypeError({ required: "Tag de filtro não informada.", invalidType: "Tipo não válido para tag de filtro." }),
     }),
     {
-      required_error: "Lista de tags de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de tags de filtro.",
+      error: zodTypeError({ required: "Lista de tags de filtro não informada.", invalidType: "Tipo não válido para lista de tags de filtro." }),
     },
   ),
   state: z.array(
     z.string({
-      required_error: "Estado de filtro não informada.",
-      invalid_type_error: "Tipo não válido para estado de filtro.",
+      error: zodTypeError({ required: "Estado de filtro não informada.", invalidType: "Tipo não válido para estado de filtro." }),
     }),
     {
-      required_error: "Lista de estados de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de estados de filtro.",
+      error: zodTypeError({ required: "Lista de estados de filtro não informada.", invalidType: "Tipo não válido para lista de estados de filtro." }),
     },
   ),
   city: z.array(
     z.string({
-      required_error: "Cidade de filtro não informada.",
-      invalid_type_error: "Tipo não válido para cidade de filtro.",
+      error: zodTypeError({ required: "Cidade de filtro não informada.", invalidType: "Tipo não válido para cidade de filtro." }),
     }),
     {
-      required_error: "Lista de cidades de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de cidades de filtro.",
+      error: zodTypeError({ required: "Lista de cidades de filtro não informada.", invalidType: "Tipo não válido para lista de cidades de filtro." }),
     },
   ),
   category: z.array(
     z.string({
-      required_error: "Categoria de filtro não informada.",
-      invalid_type_error: "Tipo não válido para categoria de filtro.",
+      error: zodTypeError({ required: "Categoria de filtro não informada.", invalidType: "Tipo não válido para categoria de filtro." }),
     }),
     {
-      required_error: "Lista de categorias de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de categorias de filtro.",
+      error: zodTypeError({ required: "Lista de categorias de filtro não informada.", invalidType: "Tipo não válido para lista de categorias de filtro." }),
     },
   ),
   urgency: z.array(
     z.string({
-      required_error: "Urgência de filtro não informada.",
-      invalid_type_error: "Tipo não válido para urgência de filtro.",
+      error: zodTypeError({ required: "Urgência de filtro não informada.", invalidType: "Tipo não válido para urgência de filtro." }),
     }),
     {
-      required_error: "Lista de urgências de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de urgências de filtro.",
+      error: zodTypeError({ required: "Lista de urgências de filtro não informada.", invalidType: "Tipo não válido para lista de urgências de filtro." }),
     },
   ),
   status: z.array(
     z.string({
-      required_error: "Status de filtro não informado.",
-      invalid_type_error: "Tipo não válido para status de filtro.",
+      error: zodTypeError({ required: "Status de filtro não informado.", invalidType: "Tipo não válido para status de filtro." }),
     }),
     {
-      required_error: "Lista de status de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de status de filtro.",
+      error: zodTypeError({ required: "Lista de status de filtro não informada.", invalidType: "Tipo não válido para lista de status de filtro." }),
     },
   ),
   authors: z.array(
     z.string({
-      required_error: "Autor de filtro não informada.",
-      invalid_type_error: "Tipo não válido para Autor de filtro.",
+      error: zodTypeError({ required: "Autor de filtro não informada.", invalidType: "Tipo não válido para Autor de filtro." }),
     }),
     {
-      required_error: "Lista de autores de filtro não informada.",
-      invalid_type_error: "Tipo não válido para lista de autores de filtro.",
+      error: zodTypeError({ required: "Lista de autores de filtro não informada.", invalidType: "Tipo não válido para lista de autores de filtro." }),
     },
   ),
   topologies: z.array(
     z.string({
-      required_error: "Topologia de filtro não informada.",
-      invalid_type_error: "Tipo não válido para topologia de filtro.",
+      error: zodTypeError({ required: "Topologia de filtro não informada.", invalidType: "Tipo não válido para topologia de filtro." }),
     }),
   ),
   roofTypes: z.array(
     z.string({
-      required_error: "Tipo de telha de filtro não informada.",
-      invalid_type_error: "Tipo não válido para tipo de telha de filtro.",
+      error: zodTypeError({ required: "Tipo de telha de filtro não informada.", invalidType: "Tipo não válido para tipo de telha de filtro." }),
     }),
   ),
   period: z.object({
     after: z
       .string({
-        required_error: "Filtro de depois de não informado.",
-        invalid_type_error: "Tipo não válido para o filtro de depois de.",
+        error: zodTypeError({ required: "Filtro de depois de não informado.", invalidType: "Tipo não válido para o filtro de depois de." }),
       })
       .optional()
       .nullable(),
     before: z
       .string({
-        required_error: "Filtro de antes de não informado.",
-        invalid_type_error: "Tipo não válido para o filtro de antes de.",
+        error: zodTypeError({ required: "Filtro de antes de não informado.", invalidType: "Tipo não válido para o filtro de antes de." }),
       })
       .optional()
       .nullable(),
@@ -582,32 +544,25 @@ export const PersonalizedFiltersSchema = z.object({
     field: PersonalizedFieldFilters.optional().nullable(),
   }),
   projectEquipmentDelivered: z.boolean({
-    required_error: "Filtro de equipamentos entregues não informado.",
-    invalid_type_error: "Tipo não válido para filtro de equipamentos entregues.",
+    error: zodTypeError({ required: "Filtro de equipamentos entregues não informado.", invalidType: "Tipo não válido para filtro de equipamentos entregues." }),
   }),
   projectEquipmentNotDelivered: z.boolean({
-    required_error: "Filtro de equipamentos não entregues não informado.",
-    invalid_type_error: "Tipo não válido para filtro de equipamentos não entregues.",
+    error: zodTypeError({ required: "Filtro de equipamentos não entregues não informado.", invalidType: "Tipo não válido para filtro de equipamentos não entregues." }),
   }),
   projectHomologationApproved: z.boolean({
-    required_error: "Filtro de homologação aprovada não informado.",
-    invalid_type_error: "Tipo não válido para filtro de homologação aprovada.",
+    error: zodTypeError({ required: "Filtro de homologação aprovada não informado.", invalidType: "Tipo não válido para filtro de homologação aprovada." }),
   }),
   pending: z.boolean({
-    required_error: "Filtro de somente pendentes não informado.",
-    invalid_type_error: "Tipo não válido para filtro de somente pendentes.",
+    error: zodTypeError({ required: "Filtro de somente pendentes não informado.", invalidType: "Tipo não válido para filtro de somente pendentes." }),
   }),
   notReleased: z.boolean({
-    required_error: "Filtro de somente não liberados não informado.",
-    invalid_type_error: "Tipo não válido para filtro de somente não liberados.",
+    error: zodTypeError({ required: "Filtro de somente não liberados não informado.", invalidType: "Tipo não válido para filtro de somente não liberados." }),
   }),
   released: z.boolean({
-    required_error: "Filtro de somente liberados não informado.",
-    invalid_type_error: "Tipo não válido para filtro de somente liberados.",
+    error: zodTypeError({ required: "Filtro de somente liberados não informado.", invalidType: "Tipo não válido para filtro de somente liberados." }),
   }),
   missingObservations: z.boolean({
-    required_error: "Filtro de somente observações ausentes não informado.",
-    invalid_type_error: "Tipo não válido para filtro de somente observações ausentes.",
+    error: zodTypeError({ required: "Filtro de somente observações ausentes não informado.", invalidType: "Tipo não válido para filtro de somente observações ausentes." }),
   }),
 });
 export type TPersonalizedServiceOrderFilter = z.infer<typeof PersonalizedFiltersSchema>;

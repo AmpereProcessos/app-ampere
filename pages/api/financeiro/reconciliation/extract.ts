@@ -10,6 +10,7 @@ import createHttpError from "http-errors";
 import { randomUUID } from "node:crypto";
 import { type NextApiHandler, type NextApiRequest, type NextApiResponse } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const config = {
   api: {
@@ -24,8 +25,7 @@ export const config = {
 const ExtractReconciliationInputSchema = z.object({
   pdfUrl: z
     .string({
-      required_error: "URL do PDF não informada.",
-      invalid_type_error: "Tipo inválido para a URL do PDF.",
+      error: zodTypeError({ required: "URL do PDF não informada.", invalidType: "Tipo inválido para a URL do PDF." }),
     })
     .url({ message: "URL do PDF inválida." }),
 });

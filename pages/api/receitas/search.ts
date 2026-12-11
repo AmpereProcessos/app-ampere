@@ -6,9 +6,10 @@ import createHttpError from "http-errors";
 import { Collection, Filter } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const QuerySchema = z.object({
-	page: z.string({ required_error: "Parâmetro de páginação não informado." }),
+	page: z.string({ error: zodTypeError({ required: "Parâmetro de páginação não informado." }) }),
 });
 
 export type TRevenuesByFiltersResult = {

@@ -63,7 +63,7 @@ export default async function handler(req, res) {
 async function getSingleApportionment({ id, collection }) {
 	try {
 		return await collection.findOne({
-			_id: ObjectId(id),
+			_id: new ObjectId(id),
 		});
 	} catch (error) {
 		throw error;
@@ -95,7 +95,7 @@ async function insertApportionment({ collection, data }) {
 }
 async function updateApportionment({ id, collection, data }) {
 	try {
-		const updateResponse = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...data } });
+		const updateResponse = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...data } });
 		return updateResponse;
 	} catch (error) {
 		throw error;

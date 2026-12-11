@@ -1,16 +1,15 @@
 import { ObjectId } from "mongodb";
 import z from "zod";
 import { TUserEntity, TUserDTO } from "./user.schema";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const LocationSchema = z.object({
 	cep: z.string().optional().nullable(),
 	uf: z.string({
-		required_error: "UF de localização não informada.",
-		invalid_type_error: "Tipo não válido para a UF de localização.",
+		error: zodTypeError({ required: "UF de localização não informada.", invalidType: "Tipo não válido para a UF de localização." }),
 	}),
 	cidade: z.string({
-		required_error: "Cidade de localização não informada.",
-		invalid_type_error: "Tipo não válido para a cidade de localização.",
+		error: zodTypeError({ required: "Cidade de localização não informada.", invalidType: "Tipo não válido para a cidade de localização." }),
 	}),
 	bairro: z.string().optional().nullable(),
 	endereco: z.string().optional().nullable(),
@@ -19,28 +18,27 @@ const LocationSchema = z.object({
 	// distancia: z.number().optional().nullable(),
 });
 const SignaturePlanSchema = z.object({
-	id: z.string({ required_error: "ID do plano não informado.", invalid_type_error: "Tipo não válido para o ID do plano." }),
-	nome: z.string({ required_error: "Nome do plano não informado.", invalid_type_error: "Tipo não válido para o nome do plano." }),
+	id: z.string({ error: zodTypeError({ required: "ID do plano não informado.", invalidType: "Tipo não válido para o ID do plano." }) }),
+	nome: z.string({ error: zodTypeError({ required: "Nome do plano não informado.", invalidType: "Tipo não válido para o nome do plano." }) }),
 	dataVencimento: z
-		.string({ required_error: "Data de vencimento do plano não informada.", invalid_type_error: "Tipo não válido para data de vencimento do plano." })
+		.string({ error: zodTypeError({ required: "Data de vencimento do plano não informada.", invalidType: "Tipo não válido para data de vencimento do plano." }) })
 		.datetime()
 		.optional()
 		.nullable(),
 	dataCobranca: z
 		.string({
-			required_error: "Data de cobrança não fornecida.",
-			invalid_type_error: "Tipo não válido para data de cobrança do plano.",
+			error: zodTypeError({ required: "Data de cobrança não fornecida.", invalidType: "Tipo não válido para data de cobrança do plano." }),
 		})
 		.optional()
 		.nullable(),
 });
 const PartnerMediaSchema = z.object(
 	{
-		instagram: z.string({ required_error: "Instagram não fornecido.", invalid_type_error: "Tipo não válido para Instagram." }),
-		website: z.string({ required_error: "Link do website não fornecido.", invalid_type_error: "Tipo não válido para link do website." }),
-		facebook: z.string({ required_error: "Facebook não fornecido.", invalid_type_error: "Tipo não válido para Facebook." }),
+		instagram: z.string({ error: zodTypeError({ required: "Instagram não fornecido.", invalidType: "Tipo não válido para Instagram." }) }),
+		website: z.string({ error: zodTypeError({ required: "Link do website não fornecido.", invalidType: "Tipo não válido para link do website." }) }),
+		facebook: z.string({ error: zodTypeError({ required: "Facebook não fornecido.", invalidType: "Tipo não válido para Facebook." }) }),
 	},
-	{ required_error: "Informações de mídias sociais não fornecidas.", invalid_type_error: "Tipo não válido para informações de mídias sociais." },
+	{ error: zodTypeError({ required: "Informações de mídias sociais não fornecidas.", invalidType: "Tipo não válido para informações de mídias sociais." }) },
 );
 const GeneralPartnerSchema = z.object({
 	nome: z.string(),
@@ -53,7 +51,7 @@ const GeneralPartnerSchema = z.object({
 		telefoneSecundario: z.string().optional().nullable(),
 		email: z.string(),
 	}),
-	slogan: z.string({ required_error: "Slogan da empresa não fornecido.", invalid_type_error: "Tipo não válido para slogan da empresa." }),
+	slogan: z.string({ error: zodTypeError({ required: "Slogan da empresa não fornecido.", invalidType: "Tipo não válido para slogan da empresa." }) }),
 	midias: PartnerMediaSchema,
 	localizacao: LocationSchema,
 	dataInsercao: z.string().datetime(),
@@ -61,73 +59,64 @@ const GeneralPartnerSchema = z.object({
 
 export const InsertPartnerSchema = z.object({
 	nome: z
-		.string({ required_error: "Nome necessário para criação do parceiro.", invalid_type_error: "Tipo não válido para o nome do parceiro." })
+		.string({ error: zodTypeError({ required: "Nome necessário para criação do parceiro.", invalidType: "Tipo não válido para o nome do parceiro." }) })
 		.min(2, "Preencha um nome de ao menos 2 letras para o parceiro."),
 	ativo: z.boolean({
-		required_error: "Status de ativação do parceiro não informada.",
-		invalid_type_error: "Tipo não válido para o status de ativação do produto.",
+		error: zodTypeError({ required: "Status de ativação do parceiro não informada.", invalidType: "Tipo não válido para o status de ativação do produto." }),
 	}),
 	cpfCnpj: z
 		.string({
-			required_error: "CPF ou CNPJ necessário para criação do parceiro.",
-			invalid_type_error: "Tipo não válido para o CPF ou CNPJ do parceiro.",
+			error: zodTypeError({ required: "CPF ou CNPJ necessário para criação do parceiro.", invalidType: "Tipo não válido para o CPF ou CNPJ do parceiro." }),
 		})
 		.min(14, "Preencha um CPF ou CNPJ válido."),
 	logo_url: z.string().optional().nullable(),
 	descricao: z.string({
-		required_error: "Descrição de apresentação do parceiro não informada.",
-		invalid_type_error: "Tipo não válido para a descrição de apresentação do parceiro.",
+		error: zodTypeError({ required: "Descrição de apresentação do parceiro não informada.", invalidType: "Tipo não válido para a descrição de apresentação do parceiro." }),
 	}),
 	contatos: z.object({
 		telefonePrimario: z
 			.string({
-				required_error: "Telefone primário necessário para criação do parceiro.",
-				invalid_type_error: "Tipo não válido para o telefone primário,",
+				error: zodTypeError({ required: "Telefone primário necessário para criação do parceiro.", invalidType: "Tipo não válido para o telefone primário," }),
 			})
 			.min(14, "Preencha um telefone válido."),
 		telefoneSecundario: z.string().optional().nullable(),
 		email: z.string({
-			required_error: "Email necessário para criação do parceiro.",
-			invalid_type_error: "Tipo não válido para o email do parceiro.",
+			error: zodTypeError({ required: "Email necessário para criação do parceiro.", invalidType: "Tipo não válido para o email do parceiro." }),
 		}),
 	}),
-	slogan: z.string({ required_error: "Slogan da empresa não fornecido.", invalid_type_error: "Tipo não válido para slogan da empresa." }),
+	slogan: z.string({ error: zodTypeError({ required: "Slogan da empresa não fornecido.", invalidType: "Tipo não válido para slogan da empresa." }) }),
 	midias: PartnerMediaSchema,
 	localizacao: LocationSchema,
 	dataInsercao: z
-		.string({ required_error: "Data de inserção não informada.", invalid_type_error: "Tipo não válido para data de inserção." })
+		.string({ error: zodTypeError({ required: "Data de inserção não informada.", invalidType: "Tipo não válido para data de inserção." }) })
 		.datetime({ message: "Tipo inválido para a data de inserção." }),
 });
 
 export const UpdateOwnPartnerSchema = z.object({
 	nome: z
-		.string({ required_error: "Nome necessário para criação do parceiro.", invalid_type_error: "Tipo não válido para o nome do parceiro." })
+		.string({ error: zodTypeError({ required: "Nome necessário para criação do parceiro.", invalidType: "Tipo não válido para o nome do parceiro." }) })
 		.min(2, "Preencha um nome de ao menos 2 letras para o parceiro."),
 	cpfCnpj: z
 		.string({
-			required_error: "CPF ou CNPJ necessário para criação do parceiro.",
-			invalid_type_error: "Tipo não válido para o CPF ou CNPJ do parceiro.",
+			error: zodTypeError({ required: "CPF ou CNPJ necessário para criação do parceiro.", invalidType: "Tipo não válido para o CPF ou CNPJ do parceiro." }),
 		})
 		.min(14, "Preencha um CPF ou CNPJ válido."),
 	logo_url: z.string().optional().nullable(),
 	descricao: z.string({
-		required_error: "Descrição de apresentação do parceiro não informada.",
-		invalid_type_error: "Tipo não válido para a descrição de apresentação do parceiro.",
+		error: zodTypeError({ required: "Descrição de apresentação do parceiro não informada.", invalidType: "Tipo não válido para a descrição de apresentação do parceiro." }),
 	}),
 	contatos: z.object({
 		telefonePrimario: z
 			.string({
-				required_error: "Telefone primário necessário para criação do parceiro.",
-				invalid_type_error: "Tipo não válido para o telefone primário,",
+				error: zodTypeError({ required: "Telefone primário necessário para criação do parceiro.", invalidType: "Tipo não válido para o telefone primário," }),
 			})
 			.min(14, "Preencha um telefone válido."),
 		telefoneSecundario: z.string().optional().nullable(),
 		email: z.string({
-			required_error: "Email necessário para criação do parceiro.",
-			invalid_type_error: "Tipo não válido para o email do parceiro.",
+			error: zodTypeError({ required: "Email necessário para criação do parceiro.", invalidType: "Tipo não válido para o email do parceiro." }),
 		}),
 	}),
-	slogan: z.string({ required_error: "Slogan da empresa não fornecido.", invalid_type_error: "Tipo não válido para slogan da empresa." }),
+	slogan: z.string({ error: zodTypeError({ required: "Slogan da empresa não fornecido.", invalidType: "Tipo não válido para slogan da empresa." }) }),
 	midias: PartnerMediaSchema,
 	localizacao: LocationSchema,
 });
@@ -143,7 +132,7 @@ const PartnerEntitySchema = z.object({
 		telefoneSecundario: z.string().optional().nullable(),
 		email: z.string(),
 	}),
-	slogan: z.string({ required_error: "Slogan da empresa não fornecido.", invalid_type_error: "Tipo não válido para slogan da empresa." }),
+	slogan: z.string({ error: zodTypeError({ required: "Slogan da empresa não fornecido.", invalidType: "Tipo não válido para slogan da empresa." }) }),
 	midias: PartnerMediaSchema,
 	localizacao: LocationSchema,
 	dataInsercao: z.string(),

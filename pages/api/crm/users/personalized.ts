@@ -8,6 +8,7 @@ import technicalAnalysis from "../technical-analysis";
 import { TUser, TUserDTOSimplified } from "@/utils/schemas/crm/users.schema";
 import { apiHandler, validateAuthenticationWithSession } from "@/utils/api";
 import connectToCRMDatabase from "@/utils/services/mongodb/crm/main";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type GetResponse = {
 	data: WithId<TUserDTOSimplified>[];
@@ -27,7 +28,7 @@ const getUsersPersonalized: NextApiHandler<GetResponse> = async (req, res) => {
 	const session = await validateAuthenticationWithSession(req, res);
 
 	const type = z
-		.enum(PersonalizedQueryTypes, { invalid_type_error: "Tipo inválido para tipo de usuários.", required_error: "Tipo de usuários não definido." })
+		.enum(PersonalizedQueryTypes, { error: zodTypeError({ required: "Tipo de usuários não definido.", invalidType: "Tipo inválido para tipo de usuários." }) })
 		.parse(req.query.type);
 
 	const db = await connectToCRMDatabase();

@@ -1,43 +1,39 @@
 import { z } from "zod";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 // Engineering Calls schema
 export const EngineeringCallsSchema = z.object({
 	abertura: z.string({
-		required_error: "Data de abertura não informada.",
-		invalid_type_error: "Tipo não válido para data de abertura",
+		error: zodTypeError({ required: "Data de abertura não informada.", invalidType: "Tipo não válido para data de abertura" }),
 	}),
 	anotacoes: z
 		.string({
-			invalid_type_error: "Tipo não válido para anotações",
+			error: zodTypeError({ invalidType: "Tipo não válido para anotações" }),
 		})
 		.optional(),
 	fechamento: z
 		.string({
-			invalid_type_error: "Tipo não válido para data de fechamento",
+			error: zodTypeError({ invalidType: "Tipo não válido para data de fechamento" }),
 		})
 		.optional(),
 	observacoes: z.string({
-		required_error: "Observações não informadas.",
-		invalid_type_error: "Tipo não válido para observações",
+		error: zodTypeError({ required: "Observações não informadas.", invalidType: "Tipo não válido para observações" }),
 	}),
 	projeto: z.string({
-		required_error: "Projeto não informado.",
-		invalid_type_error: "Tipo não válido para projeto",
+		error: zodTypeError({ required: "Projeto não informado.", invalidType: "Tipo não válido para projeto" }),
 	}),
 	responsavel: z.string({
-		required_error: "Responsável não informado.",
-		invalid_type_error: "Tipo não válido para responsável",
+		error: zodTypeError({ required: "Responsável não informado.", invalidType: "Tipo não válido para responsável" }),
 	}),
 	status: z
 		.string({
-			invalid_type_error: "Tipo não válido para status",
+			error: zodTypeError({ invalidType: "Tipo não válido para status" }),
 		})
 		.optional(),
 	responsavelUsuario: AuthorSchema.optional().nullable(),
 	tipoDoChamado: z.string({
-		required_error: "Tipo do chamado não informado.",
-		invalid_type_error: "Tipo não válido para tipo do chamado",
+		error: zodTypeError({ required: "Tipo do chamado não informado.", invalidType: "Tipo não válido para tipo do chamado" }),
 	}),
 });
 

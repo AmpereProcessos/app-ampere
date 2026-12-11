@@ -2,22 +2,22 @@ import { ObjectId } from "mongodb";
 import { z } from "zod";
 import type { TProject, TProjectDTO } from "./projects";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const RevenueReceiptItemSchema = z.object({
-	titulo: z.string({ required_error: "Titulo do recebimento não informado.", invalid_type_error: "Tipo não válido para o titulo do recebimento." }),
+	titulo: z.string({ error: zodTypeError({ required: "Titulo do recebimento não informado.", invalidType: "Tipo não válido para o titulo do recebimento." }) }),
 	valor: z
-		.number({ required_error: "Valor do recebimento não informado.", invalid_type_error: "Tipo não válido para o valor do recebimento." })
+		.number({ error: zodTypeError({ required: "Valor do recebimento não informado.", invalidType: "Tipo não válido para o valor do recebimento." }) })
 		.optional()
 		.nullable(),
 	porcentagem: z.number({
-		required_error: "Porcentagem do recebimento não informada.",
-		invalid_type_error: "Tipo não válido para a porcentagem do recebimento.",
+		error: zodTypeError({ required: "Porcentagem do recebimento não informada.", invalidType: "Tipo não válido para a porcentagem do recebimento." }),
 	}),
 	dataPrevisaoRecebimento: z
-		.string({ required_error: "Previsão de recebimento não informada", invalid_type_error: "Tipo não válido para a previsão de recebimento." })
+		.string({ error: zodTypeError({ required: "Previsão de recebimento não informada", invalidType: "Tipo não válido para a previsão de recebimento." }) })
 		.datetime({ message: "Tipo não válido para a previsão de recebimento." }),
 	dataRecebimento: z
-		.string({ invalid_type_error: "Tipo não válido para a previsão de recebimento." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para a previsão de recebimento." }) })
 		.datetime({ message: "Tipo não válido para a previsão de recebimento." })
 		.optional()
 		.nullable(),
@@ -25,52 +25,50 @@ export const RevenueReceiptItemSchema = z.object({
 
 export const GeneralRevenueSchema = z.object({
 	nome: z
-		.string({ required_error: "Nome da receita não informada.", invalid_type_error: "Tipo não o nome da receita." })
+		.string({ error: zodTypeError({ required: "Nome da receita não informada.", invalidType: "Tipo não o nome da receita." }) })
 		.min(5, "Preencha um nome de ao menos 5 caracteres."),
-	tipo: z.string({ required_error: "Tipo da receita não informada.", invalid_type_error: "Tipo não válido para o tipo da receita." }),
+	tipo: z.string({ error: zodTypeError({ required: "Tipo da receita não informada.", invalidType: "Tipo não válido para o tipo da receita." }) }),
 	autor: AuthorSchema,
 	projeto: z.object({
-		id: z.string({ required_error: "ID do projeto não informado.", invalid_type_error: "Tipo não válido para o ID do projeto." }).optional().nullable(),
+		id: z.string({ error: zodTypeError({ required: "ID do projeto não informado.", invalidType: "Tipo não válido para o ID do projeto." }) }).optional().nullable(),
 		nome: z
-			.string({ required_error: "Nome do projeto não informado.", invalid_type_error: "Tipo não válido para o nome do projeto." })
+			.string({ error: zodTypeError({ required: "Nome do projeto não informado.", invalidType: "Tipo não válido para o nome do projeto." }) })
 			.optional()
 			.nullable(),
 		identificador: z
 			.union([
 				z.string({
-					required_error: "Identificador do projeto não informado.",
-					invalid_type_error: "Tipo não válido para o identificador do projeto.",
+					error: zodTypeError({ required: "Identificador do projeto não informado.", invalidType: "Tipo não válido para o identificador do projeto." }),
 				}),
 				z.number({
-					required_error: "Identificador do projeto não informado.",
-					invalid_type_error: "Tipo não válido para o identificador do projeto.",
+					error: zodTypeError({ required: "Identificador do projeto não informado.", invalidType: "Tipo não válido para o identificador do projeto." }),
 				}),
 			])
 			.optional()
 			.nullable(),
 	}),
-	total: z.number({ required_error: "Total da receita não informado." }).min(0, "Valor de receita inválido."),
-	metodo: z.string({ required_error: "Método de recebimento não informado.", invalid_type_error: "Tipo não válido para o método de recebimento." }),
+	total: z.number({ error: zodTypeError({ required: "Total da receita não informado." }) }).min(0, "Valor de receita inválido."),
+	metodo: z.string({ error: zodTypeError({ required: "Método de recebimento não informado.", invalidType: "Tipo não válido para o método de recebimento." }) }),
 	efetivacao: z.object({
 		efetivado: z
-			.boolean({ required_error: "Status de efetivação não informado.", invalid_type_error: "Tipo não válido para o status de efetivação." })
+			.boolean({ error: zodTypeError({ required: "Status de efetivação não informado.", invalidType: "Tipo não válido para o status de efetivação." }) })
 			.optional()
 			.nullable(),
 		data: z
-			.string({ required_error: "Data de efetivação não informada.", invalid_type_error: "Tipo não válido para a data de efetivação." })
+			.string({ error: zodTypeError({ required: "Data de efetivação não informada.", invalidType: "Tipo não válido para a data de efetivação." }) })
 			.datetime()
 			.optional()
 			.nullable(),
 	}),
 	fracionamento: z.array(RevenueReceiptItemSchema),
-	idContaAzulVenda: z.string({ invalid_type_error: "Tipo não válido para ID de referência da venda em Conta Azul." }).optional().nullable(),
-	idContaAzulCliente: z.string({ invalid_type_error: "Tipo não válido para ID de referência da cliente em Conta Azul." }).optional().nullable(),
+	idContaAzulVenda: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para ID de referência da venda em Conta Azul." }) }).optional().nullable(),
+	idContaAzulCliente: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para ID de referência da cliente em Conta Azul." }) }).optional().nullable(),
 	idContaAzulEventoFinanceiro: z
-		.string({ invalid_type_error: "Tipo não válido para ID de referência do evento financeiro em Conta Azul." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para ID de referência do evento financeiro em Conta Azul." }) })
 		.optional()
 		.nullable(),
 	dataUltimaAtualizacaoContaAzul: z
-		.string({ invalid_type_error: "Tipo não válido para data da última sincronização com a Conta Azul." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para data da última sincronização com a Conta Azul." }) })
 		.datetime({
 			message: "Data da última sincronização com a Conta Azul inválida.",
 		})
@@ -78,12 +76,12 @@ export const GeneralRevenueSchema = z.object({
 		.nullable(),
 	dataEfetivacao: z
 		.string({
-			invalid_type_error: "Tipo não válido para a data de efetivação/conclusão da receita.",
+			error: zodTypeError({ invalidType: "Tipo não válido para a data de efetivação/conclusão da receita." }),
 		})
 		.optional()
 		.nullable(),
 	dataInsercao: z
-		.string({ required_error: "Data de inserção não informada.", invalid_type_error: "Tipo não válido para a data de inserção." })
+		.string({ error: zodTypeError({ required: "Data de inserção não informada.", invalidType: "Tipo não válido para a data de inserção." }) })
 		.datetime(),
 });
 
@@ -119,20 +117,17 @@ export const RevenueSimplifiedProjection = {
 	dataInsercao: 1,
 };
 export const RevenueQueryFilters = z.object({
-	search: z.string({ required_error: "Filtro de pesquisa não informado.", invalid_type_error: "Tipo não válido para o filtro de pesquisa." }),
+	search: z.string({ error: zodTypeError({ required: "Filtro de pesquisa não informado.", invalidType: "Tipo não válido para o filtro de pesquisa." }) }),
 	status: z.array(
 		z.enum(["RECEBIDO", "RECEBIDO PARCIAL", "PENDENTE"], {
-			required_error: "Status de filtro não informado.",
-			invalid_type_error: "Tipo não válido para status de filtro.",
+			error: zodTypeError({ required: "Status de filtro não informado.", invalidType: "Tipo não válido para status de filtro." }),
 		}),
 		{
-			required_error: "Lista de status de filtro não informada.",
-			invalid_type_error: "Tipo não válido para a lista de status de filtro.",
+			error: zodTypeError({ required: "Lista de status de filtro não informada.", invalidType: "Tipo não válido para a lista de status de filtro." }),
 		},
 	),
-	types: z.array(z.string({ invalid_type_error: "Tipo não válido para o tipo da receita." }), {
-		required_error: "Lista de tipos da receita não informada.",
-		invalid_type_error: "Tipo não válido para lista de tipos da receita.",
+	types: z.array(z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o tipo da receita." }) }), {
+		error: zodTypeError({ required: "Lista de tipos da receita não informada.", invalidType: "Tipo não válido para lista de tipos da receita." }),
 	}),
 });
 export type TRevenueQueryFilters = z.infer<typeof RevenueQueryFilters>;

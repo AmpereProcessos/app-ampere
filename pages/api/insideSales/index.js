@@ -52,7 +52,7 @@ export default async function handler(req, res) {
 		console.log(changes);
 		var newObj = await collection.updateOne(
 			{
-				_id: ObjectId(id),
+				_id: new ObjectId(id),
 			},
 			{
 				$set: { ...changes },
@@ -67,7 +67,7 @@ export default async function handler(req, res) {
 			const collection = db.collection("leads");
 			const id = req.query.id;
 			console.log(id);
-			var newObj = await collection.deleteOne({ _id: ObjectId(id) });
+			var newObj = await collection.deleteOne({ _id: new ObjectId(id) });
 			res.json(newObj);
 		} catch (error) {
 			res.status(500).send(error);

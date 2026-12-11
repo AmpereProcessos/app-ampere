@@ -6,6 +6,7 @@ import createHttpError from "http-errors";
 import { Collection, Db, ObjectId } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type PutResponse = {
 	data: string;
@@ -15,28 +16,23 @@ type PutResponse = {
 const UpdateSchema = z.object({
 	satisfaction: z.object({
 		venda: z.number({
-			required_error: "Nota de satisfação com o processo de venda não informado.",
-			invalid_type_error: "Tipo não válido para a nota de satisfação com o processo de venda.",
+			error: zodTypeError({ required: "Nota de satisfação com o processo de venda não informado.", invalidType: "Tipo não válido para a nota de satisfação com o processo de venda." }),
 		}),
 		entrega: z.number({
-			required_error: "Nota de satisfação com o processo de entrega não informado.",
-			invalid_type_error: "Tipo não válido para a nota de satisfação com o processo de entrega.",
+			error: zodTypeError({ required: "Nota de satisfação com o processo de entrega não informado.", invalidType: "Tipo não válido para a nota de satisfação com o processo de entrega." }),
 		}),
 		execucao: z.number({
-			required_error: "Nota de satisfação com o processo de montagem/execução não informado.",
-			invalid_type_error: "Tipo não válido para a nota de satisfação com o processo de montagem/execução.",
+			error: zodTypeError({ required: "Nota de satisfação com o processo de montagem/execução não informado.", invalidType: "Tipo não válido para a nota de satisfação com o processo de montagem/execução." }),
 		}),
 		posVenda: z.number({
-			required_error: "Nota de satisfação com o processo de pós-venda não informado.",
-			invalid_type_error: "Tipo não válido para a nota de satisfação com o processo de pós-venda.",
+			error: zodTypeError({ required: "Nota de satisfação com o processo de pós-venda não informado.", invalidType: "Tipo não válido para a nota de satisfação com o processo de pós-venda." }),
 		}),
 	}),
 	indications: z.array(
 		z.object({
-			nome: z.string({ required_error: "Nome do indicado não informado.", invalid_type_error: "Tipo não válido para o nome do indicado." }),
+			nome: z.string({ error: zodTypeError({ required: "Nome do indicado não informado.", invalidType: "Tipo não válido para o nome do indicado." }) }),
 			telefone: z.string({
-				required_error: "Telefone do indicado não informado.",
-				invalid_type_error: "Tipo não válido para o telefone do indicado.",
+				error: zodTypeError({ required: "Telefone do indicado não informado.", invalidType: "Tipo não válido para o telefone do indicado." }),
 			}),
 		}),
 	),

@@ -71,7 +71,7 @@ export default async function handler(req, res) {
 		let id = req.query.id;
 		let ano = req.body.year;
 		let novasMetas = req.body.goalArr;
-		var newObj = await collection.updateOne({ _id: ObjectId(id) }, { $set: { [ano]: novasMetas } });
+		var newObj = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { [ano]: novasMetas } });
 
 		res.json(newObj);
 	}

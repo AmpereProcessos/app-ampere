@@ -8,7 +8,7 @@ export default async function handler(req, res) {
 			let id = req.query.id;
 			const db = await connectToSolicitacoesDatabase(process.env.DB_KEY);
 			const collection = db.collection("analisesTecnicas");
-			var arr = await collection.find({ _id: ObjectId(id) }).toArray();
+			var arr = await collection.find({ _id: new ObjectId(id) }).toArray();
 			res.json(arr[0]);
 		} catch (error) {
 			res.status(500).send({ success: false, msg: error });
@@ -20,13 +20,13 @@ export default async function handler(req, res) {
 			if (!ObjectId.isValid(id)) throw new createHttpError.BadRequest("ID inválido.");
 			const db = await connectToSolicitacoesDatabase(process.env.DB_KEY);
 			const collection = db.collection("analisesTecnicas");
-			const anaysis = await collection.findOne({ _id: ObjectId(id) }, { projection: { ...toProject } });
+			const anaysis = await collection.findOne({ _id: new ObjectId(id) }, { projection: { ...toProject } });
 			if (!anaysis) throw new createHttpError.NotFound("Análise técnica não encontrada.");
 			// var arr = await collection
 			//   .aggregate([
 			//     {
 			//       $match: {
-			//         _id: ObjectId(id),
+			//         _id: new ObjectId(id),
 			//       },
 			//     },
 			//     {

@@ -5,6 +5,7 @@ import axios from "axios";
 import { Collection } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const DISCOUNT = 0.18;
 const BASE_PUBLIC_ILUMINATION_PRICE = 20;
@@ -70,23 +71,19 @@ type PostResponse = {
 };
 
 const SimulationSchema = z.object({
-	userName: z.string({ required_error: "Oops, preencha por favor um nome válido.", invalid_type_error: "Tipo inválido para nome." }),
-	userEmail: z.string({ required_error: "Oops, preencha por favor um email válido." }).email({ message: "Oops, preencha por favor um email válido." }),
+	userName: z.string({ error: zodTypeError({ required: "Oops, preencha por favor um nome válido.", invalidType: "Tipo inválido para nome." }) }),
+	userEmail: z.string({ error: zodTypeError({ required: "Oops, preencha por favor um email válido." }) }).email({ message: "Oops, preencha por favor um email válido." }),
 	expense: z.number({
-		required_error: "Oops, preencha por favor a despesa de energia atual.",
-		invalid_type_error: "Oops, preencha por favor um email válido.",
+		error: zodTypeError({ required: "Oops, preencha por favor a despesa de energia atual.", invalidType: "Oops, preencha por favor um email válido." }),
 	}),
 	distributor: z.string({
-		required_error: "Oops, preencha por favor a distribuidora de energia.",
-		invalid_type_error: "Oops, preencha por favor a distribuidora de energia.",
+		error: zodTypeError({ required: "Oops, preencha por favor a distribuidora de energia.", invalidType: "Oops, preencha por favor a distribuidora de energia." }),
 	}),
 	tariff: z.number({
-		required_error: "Oops, preencha por favor a tarifa de energia.",
-		invalid_type_error: "Oops, preencha por favor a tarifa de energia.",
+		error: zodTypeError({ required: "Oops, preencha por favor a tarifa de energia.", invalidType: "Oops, preencha por favor a tarifa de energia." }),
 	}),
 	connection: z.string({
-		required_error: "Oops, preencha por favor o seu tipo de conexão.",
-		invalid_type_error: "Oops, preencha por favor o seu tipo de conexão.",
+		error: zodTypeError({ required: "Oops, preencha por favor o seu tipo de conexão.", invalidType: "Oops, preencha por favor o seu tipo de conexão." }),
 	}),
 });
 export type TSimulation = z.infer<typeof SimulationSchema>;

@@ -11,12 +11,12 @@ import dayjs from "dayjs";
 import { type Collection, type Db } from "mongodb";
 import { type NextApiHandler, type NextApiRequest, type NextApiResponse } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetFinancialAccountGraphInputSchema = z.object({
   contaFinanceiraId: z
     .string({
-      required_error: "ID da conta financeira não informado.",
-      invalid_type_error: "Tipo inválido para ID da conta financeira.",
+      error: zodTypeError({ required: "ID da conta financeira não informado.", invalidType: "Tipo inválido para ID da conta financeira." }),
     })
     .min(1, "ID da conta financeira não informado."),
   startDate: z.string().datetime({ message: "Formato de data inválido." }).optional().nullable(),

@@ -8,6 +8,7 @@ import createHttpError from "http-errors";
 import { type Collection, type Db, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type GetResponse = {
 	data: TMaterial | TMaterial[];
@@ -125,53 +126,52 @@ type PatchResponse = {
 
 const MaterialEntranceInputSchema = z.object({
 	idNF: z.string({
-		required_error: "O ID da nota fiscal é obrigatório.",
-		invalid_type_error: "O ID da nota fiscal deve ser uma string.",
+		error: zodTypeError({ required: "O ID da nota fiscal é obrigatório.", invalidType: "O ID da nota fiscal deve ser uma string." }),
 	}),
 	destinatario: z.object({
 		nome: z
 			.string({
-				invalid_type_error: "Tipo não válido para o nome do destinatário.",
+				error: zodTypeError({ invalidType: "Tipo não válido para o nome do destinatário." }),
 			})
 			.optional(),
 		cpfCnpj: z
 			.string({
-				invalid_type_error: "Tipo não válido para o CNPJ do destinatário.",
+				error: zodTypeError({ invalidType: "Tipo não válido para o CNPJ do destinatário." }),
 			})
 			.optional(),
 		localizacao: z.object({
 			cep: z
 				.string({
-					invalid_type_error: "Tipo não válido para o CEP do destinatário.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o CEP do destinatário." }),
 				})
 				.optional()
 				.nullable(),
 			uf: z
 				.string({
-					invalid_type_error: "Tipo não válido para a UF do destinatário.",
+					error: zodTypeError({ invalidType: "Tipo não válido para a UF do destinatário." }),
 				})
 				.optional()
 				.nullable(),
 			cidade: z
 				.string({
-					invalid_type_error: "Tipo não válido para a cidade do destinatário.",
+					error: zodTypeError({ invalidType: "Tipo não válido para a cidade do destinatário." }),
 				})
 				.optional()
 				.nullable(),
 			bairro: z
 				.string({
-					invalid_type_error: "Tipo não válido para o bairro do destinatário.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o bairro do destinatário." }),
 				})
 				.optional()
 				.nullable(),
 			endereco: z
 				.string({
-					invalid_type_error: "Tipo não válido para o endereço do destinatário.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o endereço do destinatário." }),
 				})
 				.optional(),
 			numeroOuIdentificador: z
 				.string({
-					invalid_type_error: "Tipo não válido para o número ou identificador do destinatário.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o número ou identificador do destinatário." }),
 				})
 				.optional(),
 		}),
@@ -179,47 +179,47 @@ const MaterialEntranceInputSchema = z.object({
 	emissor: z.object({
 		nome: z
 			.string({
-				invalid_type_error: "Tipo não válido para o nome do emissor.",
+				error: zodTypeError({ invalidType: "Tipo não válido para o nome do emissor." }),
 			})
 			.optional(),
 		cpfCnpj: z
 			.string({
-				invalid_type_error: "Tipo não válido para o CNPJ do emissor.",
+				error: zodTypeError({ invalidType: "Tipo não válido para o CNPJ do emissor." }),
 			})
 			.optional(),
 		localizacao: z.object({
 			cep: z
 				.string({
-					invalid_type_error: "Tipo não válido para o CEP do emissor.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o CEP do emissor." }),
 				})
 				.optional()
 				.nullable(),
 			uf: z
 				.string({
-					invalid_type_error: "Tipo não válido para a UF do emissor.",
+					error: zodTypeError({ invalidType: "Tipo não válido para a UF do emissor." }),
 				})
 				.optional()
 				.nullable(),
 			cidade: z
 				.string({
-					invalid_type_error: "Tipo não válido para a cidade do emissor.",
+					error: zodTypeError({ invalidType: "Tipo não válido para a cidade do emissor." }),
 				})
 				.optional()
 				.nullable(),
 			bairro: z
 				.string({
-					invalid_type_error: "Tipo não válido para o bairro do emissor.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o bairro do emissor." }),
 				})
 				.optional()
 				.nullable(),
 			endereco: z
 				.string({
-					invalid_type_error: "Tipo não válido para o endereço do emissor.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o endereço do emissor." }),
 				})
 				.optional(),
 			numeroOuIdentificador: z
 				.string({
-					invalid_type_error: "Tipo não válido para o número ou identificador do emissor.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o número ou identificador do emissor." }),
 				})
 				.optional(),
 		}),
@@ -227,69 +227,56 @@ const MaterialEntranceInputSchema = z.object({
 	itens: z.array(
 		z.object({
 			index: z.string({
-				required_error: "Index do item não informado.",
-				invalid_type_error: "Tipo não válido para o Index do item.",
+				error: zodTypeError({ required: "Index do item não informado.", invalidType: "Tipo não válido para o Index do item." }),
 			}),
 			ncm: z
 				.string({
-					invalid_type_error: "Tipo não válido para o NCM.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o NCM." }),
 				})
 				.optional()
 				.nullable(),
 			nome: z.string({
-				required_error: "Nome do item não informado.",
-				invalid_type_error: "Tipo não válido para o nome do item.",
+				error: zodTypeError({ required: "Nome do item não informado.", invalidType: "Tipo não válido para o nome do item." }),
 			}),
 			quantidade: z.number({
-				required_error: "Quantidade do item não informada.",
-				invalid_type_error: "Tipo não válido para a quantidade do item.",
+				error: zodTypeError({ required: "Quantidade do item não informada.", invalidType: "Tipo não válido para a quantidade do item." }),
 			}),
 			unidade: z.string({
-				required_error: "Unidade do item não informada.",
-				invalid_type_error: "Tipo não válido para unidade do item.",
+				error: zodTypeError({ required: "Unidade do item não informada.", invalidType: "Tipo não válido para unidade do item." }),
 			}),
 			valorUnitario: z.number({
-				required_error: "Valor unitário do item não informado.",
-				invalid_type_error: "Tipo não válido para valor unitário do item.",
+				error: zodTypeError({ required: "Valor unitário do item não informado.", invalidType: "Tipo não válido para valor unitário do item." }),
 			}),
 			valorTotal: z.number({
-				required_error: "Valor total do item não informado.",
-				invalid_type_error: "Tipo não válido para valor total do item.",
+				error: zodTypeError({ required: "Valor total do item não informado.", invalidType: "Tipo não válido para valor total do item." }),
 			}),
 			material: z
 				.object({
 					id: z.string({
-						required_error: "ID do material vinculado não informado.",
-						invalid_type_error: "Tipo não válido para o ID do material informado.",
+						error: zodTypeError({ required: "ID do material vinculado não informado.", invalidType: "Tipo não válido para o ID do material informado." }),
 					}),
 					nome: z.string({
-						required_error: "Nome do material não informado.",
-						invalid_type_error: "Tipo não válido para o nome do material.",
+						error: zodTypeError({ required: "Nome do material não informado.", invalidType: "Tipo não válido para o nome do material." }),
 					}),
 					unidade: z.string({
-						required_error: "Unidade do material não informada.",
-						invalid_type_error: "Tipo não válido para a unidade do material.",
+						error: zodTypeError({ required: "Unidade do material não informada.", invalidType: "Tipo não válido para a unidade do material." }),
 					}),
 					quantidadeAtual: z.number({
-						required_error: "Quantidade atual do material não informada.",
-						invalid_type_error: "Tipo não válido para a quantidade atual do material.",
+						error: zodTypeError({ required: "Quantidade atual do material não informada.", invalidType: "Tipo não válido para a quantidade atual do material." }),
 					}),
 					valorUnitarioAtual: z.number({
-						required_error: "Valor unitário atual do material não informado.",
-						invalid_type_error: "Tipo não válido para o valor unitário atual do material.",
+						error: zodTypeError({ required: "Valor unitário atual do material não informado.", invalidType: "Tipo não válido para o valor unitário atual do material." }),
 					}),
 				})
 				.optional()
 				.nullable(),
 		}),
 		{
-			required_error: "Lista de itens não informada.",
-			invalid_type_error: "Tipo não válido para lista de itens.",
+			error: zodTypeError({ required: "Lista de itens não informada.", invalidType: "Tipo não válido para lista de itens." }),
 		},
 	),
 	valorTotal: z.number({
-		required_error: "Valor total da nota não informado.",
-		invalid_type_error: "Tipo não válido para o valor total da nota.",
+		error: zodTypeError({ required: "Valor total da nota não informado.", invalidType: "Tipo não válido para o valor total da nota." }),
 	}),
 });
 export type TMaterialEntranceInput = z.infer<typeof MaterialEntranceInputSchema>;

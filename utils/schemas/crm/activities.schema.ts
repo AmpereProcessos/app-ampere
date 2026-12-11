@@ -1,14 +1,13 @@
 import { ObjectId } from "mongodb";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const ResponsibleSchema = z.object({
 	id: z.string({
-		required_error: "ID do responsável da ativade não informado.",
-		invalid_type_error: "Tipo não válido para id do responsável da ativade.",
+		error: zodTypeError({ required: "ID do responsável da ativade não informado.", invalidType: "Tipo não válido para id do responsável da ativade." }),
 	}),
 	nome: z.string({
-		required_error: "Nome do responsável da ativade não informado.",
-		invalid_type_error: "Tipo não válido para nome do responsável da ativade.",
+		error: zodTypeError({ required: "Nome do responsável da ativade não informado.", invalidType: "Tipo não válido para nome do responsável da ativade." }),
 	}),
 	avatar_url: z.string().optional().nullable(),
 });
@@ -53,82 +52,74 @@ const GeneralActivitySchema = z.object({
 
 export const InsertActivitySchema = z.object({
 	idParceiro: z.string({
-		required_error: "Referência de parceiro não informada.",
-		invalid_type_error: "Tipo não válido para referência de parceiro.",
+		error: zodTypeError({ required: "Referência de parceiro não informada.", invalidType: "Tipo não válido para referência de parceiro." }),
 	}),
-	titulo: z.string({ required_error: "Título da atividade não informado.", invalid_type_error: "Tipo não válido para o título da atividade." }), // resume of the activity
+	titulo: z.string({ error: zodTypeError({ required: "Título da atividade não informado.", invalidType: "Tipo não válido para o título da atividade." }) }), // resume of the activity
 	descricao: z.string({
-		required_error: "Descrição da atividade não informada.",
-		invalid_type_error: "Tipo não válido para a descrição da atividade.",
+		error: zodTypeError({ required: "Descrição da atividade não informada.", invalidType: "Tipo não válido para a descrição da atividade." }),
 	}), // description of what to be done
 	responsaveis: z.array(ResponsibleSchema).min(1, "Adicione ao menos um responsável à atividade."),
 	oportunidade: z.object({
-		id: z.string({ invalid_type_error: "Tipo não válido para a referência de oportunidade." }).optional().nullable(),
-		nome: z.string({ invalid_type_error: "Tipo não válido para o nome da oportunidade referência." }).optional().nullable(),
+		id: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para a referência de oportunidade." }) }).optional().nullable(),
+		nome: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome da oportunidade referência." }) }).optional().nullable(),
 	}),
 	projeto: z
 		.object({
-			id: z.string({ invalid_type_error: "Tipo não válido para a referência de oportunidade." }).optional().nullable(),
-			nome: z.string({ invalid_type_error: "Tipo não válido para o nome da oportunidade referência." }).optional().nullable(),
+			id: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para a referência de oportunidade." }) }).optional().nullable(),
+			nome: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome da oportunidade referência." }) }).optional().nullable(),
 		})
 		.optional()
 		.nullable(),
-	idHomologacao: z.string({ invalid_type_error: "Tipo não válido para o ID de referência homologação." }).optional().nullable(),
-	idAnaliseTecnica: z.string({ invalid_type_error: "Tipo não válido para o ID de referência de análise técnica." }).optional().nullable(),
-	idCompra: z.string({ invalid_type_error: "Tipo não válido para o ID de referência de compra." }).optional().nullable(),
+	idHomologacao: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de referência homologação." }) }).optional().nullable(),
+	idAnaliseTecnica: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de referência de análise técnica." }) }).optional().nullable(),
+	idCompra: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de referência de compra." }) }).optional().nullable(),
 	subatividades: z.array(
 		z.object({
 			titulo: z.string({
-				required_error: "Título da subatividade não informado.",
-				invalid_type_error: "Tipo não válido para o título da subatividade.",
+				error: zodTypeError({ required: "Título da subatividade não informado.", invalidType: "Tipo não válido para o título da subatividade." }),
 			}),
 			descricao: z.string({
-				required_error: "Descrição da subatividade não informada.",
-				invalid_type_error: "Tipo não válido para a descrição da subatividade.",
+				error: zodTypeError({ required: "Descrição da subatividade não informada.", invalidType: "Tipo não válido para a descrição da subatividade." }),
 			}),
 			dataVencimento: z
-				.string({ invalid_type_error: "Tipo não válido para a data de vencimento da subatividade." })
+				.string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de vencimento da subatividade." }) })
 				.datetime({ message: "Formato inválido para a data de vencimento da subatividade." })
 				.optional()
 				.nullable(),
 			dataConclusao: z
-				.string({ invalid_type_error: "Tipo não válido para a data de conclusão da subatividade." })
+				.string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de conclusão da subatividade." }) })
 				.datetime({ message: "Formato inválido para a data de conclusão da subatividade." })
 				.optional()
 				.nullable(),
 			responsavel: ResponsibleSchema.optional().nullable(),
 			dataInsercao: z
 				.string({
-					required_error: "Data de inserção da subatividade não informada.",
-					invalid_type_error: "Tipo não válido para a data de inserção da subatividade.",
+					error: zodTypeError({ required: "Data de inserção da subatividade não informada.", invalidType: "Tipo não válido para a data de inserção da subatividade." }),
 				})
 				.datetime({ message: "Formato inválido para a data de inserção da subatividade." }),
 		}),
 	),
 	dataVencimento: z
-		.string({ invalid_type_error: "Tipo não válido para a data de vencimento da atividade." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de vencimento da atividade." }) })
 		.datetime({ message: "Formato inválido para a data de vencimento da atividade." })
 		.optional()
 		.nullable(),
 	dataConclusao: z
-		.string({ invalid_type_error: "Tipo não válido para a data de conclusão da atividade." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para a data de conclusão da atividade." }) })
 		.datetime({ message: "Formato inválido para a data de conclusão da atividade." })
 		.optional()
 		.nullable(),
 	dataInsercao: z
 		.string({
-			required_error: "Data de inserção da atividade não informada.",
-			invalid_type_error: "Tipo não válido para a data de inserção da atividade.",
+			error: zodTypeError({ required: "Data de inserção da atividade não informada.", invalidType: "Tipo não válido para a data de inserção da atividade." }),
 		})
 		.datetime({ message: "Formato inválido para a data de inserção da atividade." }),
 	autor: z.object({
 		id: z.string({
-			required_error: "ID do criador da ativade não informado.",
-			invalid_type_error: "Tipo não válido para id do criador da ativade.",
+			error: zodTypeError({ required: "ID do criador da ativade não informado.", invalidType: "Tipo não válido para id do criador da ativade." }),
 		}),
 		nome: z.string({
-			required_error: "Nome do criador da ativade não informado.",
-			invalid_type_error: "Tipo não válido para nome do criador da ativade.",
+			error: zodTypeError({ required: "Nome do criador da ativade não informado.", invalidType: "Tipo não válido para nome do criador da ativade." }),
 		}),
 		avatar_url: z.string().optional().nullable(),
 	}),

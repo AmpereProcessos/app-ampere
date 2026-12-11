@@ -149,9 +149,9 @@ const putHandler: NextApiHandler<TUpdateLaborCostConfigurationOutput> = async (r
   }
   const dataAtualizacao = new Date().toISOString()
   const result = await configurations.findOneAndUpdate({ _id: configurationId }, { $set: { ...input, dataAtualizacao } }, { returnDocument: 'after' })
-  if (!result.value) throw new createHttpError.NotFound('Configuração não encontrada.')
+  if (!result) throw new createHttpError.NotFound('Configuração não encontrada.')
   return res.status(200).json({
-    data: { ...result.value, _id: result.value._id.toString() },
+    data: { ...result, _id: result._id.toString() },
     message: 'Configuração de custo atualizada com sucesso.',
   })
 }

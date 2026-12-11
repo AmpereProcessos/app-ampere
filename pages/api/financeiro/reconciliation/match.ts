@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import { type Collection, type Db, type Filter, type WithId } from "mongodb";
 import { type NextApiHandler, type NextApiRequest, type NextApiResponse } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const config = {
   api: {
@@ -25,20 +26,17 @@ export const config = {
 
 const MatchReconciliationInputSchema = z.object({
   contaFinanceiraId: z.string({
-    required_error: "ID da conta financeira não informado.",
-    invalid_type_error: "Tipo inválido para o ID da conta financeira.",
+    error: zodTypeError({ required: "ID da conta financeira não informado.", invalidType: "Tipo inválido para o ID da conta financeira." }),
   }),
   periodo: z.object({
     inicio: z
       .string({
-        required_error: "Data de início do período não informada.",
-        invalid_type_error: "Tipo inválido para a data de início do período.",
+        error: zodTypeError({ required: "Data de início do período não informada.", invalidType: "Tipo inválido para a data de início do período." }),
       })
       .datetime({ message: "Tipo inválido para a data de início do período." }),
     fim: z
       .string({
-        required_error: "Data de fim do período não informada.",
-        invalid_type_error: "Tipo inválido para a data de fim do período.",
+        error: zodTypeError({ required: "Data de fim do período não informada.", invalidType: "Tipo inválido para a data de fim do período." }),
       })
       .datetime({ message: "Tipo inválido para a data de fim do período." }),
   }),

@@ -8,6 +8,7 @@ import type { TProject, TProjectDTO } from "@/utils/schemas/projects";
 import type { TOpportunity } from "@/utils/schemas/crm/opportunity.schema";
 import type { TProposal } from "@/utils/schemas/crm/proposal.schema";
 import { getContractValue } from "@/utils/methods/util/projects";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export type TComercialAnalyticalItem = {
   id: TProjectDTO["_id"];
@@ -42,16 +43,13 @@ export type TComercialAnalyticalItem = {
 
 const QuerySchema = z.object({
   after: z.string({
-    required_error: "Parâmetro de data não informado.",
-    invalid_type_error: "Tipo não válido para parâmetro de data.",
+    error: zodTypeError({ required: "Parâmetro de data não informado.", invalidType: "Tipo não válido para parâmetro de data." }),
   }),
   before: z.string({
-    required_error: "Parâmetro de data não informado.",
-    invalid_type_error: "Tipo não válido para parâmetro de data.",
+    error: zodTypeError({ required: "Parâmetro de data não informado.", invalidType: "Tipo não válido para parâmetro de data." }),
   }),
   field: z.string({
-    required_error: "Campo de filtro não informado.",
-    invalid_type_error: "Tipo não válido para o campo de filtro.",
+    error: zodTypeError({ required: "Campo de filtro não informado.", invalidType: "Tipo não válido para o campo de filtro." }),
   }),
 });
 type GetResponse = {
@@ -60,32 +58,27 @@ type GetResponse = {
 
 const GetComercialAnalyticsDataInputSchema = z.object({
   search: z.string({
-    required_error: "Parâmetro de busca não informado.",
-    invalid_type_error: "Tipo não válido para parâmetro de busca.",
+    error: zodTypeError({ required: "Parâmetro de busca não informado.", invalidType: "Tipo não válido para parâmetro de busca." }),
   }),
   periodField: z.enum(["contrato.dataAssinatura", "contrato.dataSolicitacao"]),
   periodAfter: z
     .string({
-      required_error: "Parâmetro de data não informado.",
-      invalid_type_error: "Tipo não válido para parâmetro de data.",
+      error: zodTypeError({ required: "Parâmetro de data não informado.", invalidType: "Tipo não válido para parâmetro de data." }),
     })
     .datetime({ message: "Formato inválido para parâmetro de data." }),
   periodBefore: z
     .string({
-      required_error: "Parâmetro de data não informado.",
-      invalid_type_error: "Tipo não válido para parâmetro de data.",
+      error: zodTypeError({ required: "Parâmetro de data não informado.", invalidType: "Tipo não válido para parâmetro de data." }),
     })
     .datetime({ message: "Formato inválido para parâmetro de data." }),
   sellerIds: z
     .string({
-      required_error: "Parâmetro de IDs de vendedores não informado.",
-      invalid_type_error: "Tipo não válido para parâmetro de IDs de vendedores.",
+      error: zodTypeError({ required: "Parâmetro de IDs de vendedores não informado.", invalidType: "Tipo não válido para parâmetro de IDs de vendedores." }),
     })
     .transform((val) => val.split(",").filter((v) => !!v)),
   pendingVinculation: z
     .string({
-      required_error: "Parâmetro de vinculação pendente não informado.",
-      invalid_type_error: "Tipo não válido para parâmetro de vinculação pendente.",
+      error: zodTypeError({ required: "Parâmetro de vinculação pendente não informado.", invalidType: "Tipo não válido para parâmetro de vinculação pendente." }),
     })
     .transform((val) => val === "true"),
 });

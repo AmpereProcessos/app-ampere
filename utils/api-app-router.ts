@@ -16,7 +16,7 @@ export function errorHandler(err: unknown): NextResponseType {
 		return NextResponse.json({ error: { message: err.message } }, { status: err.statusCode });
 	}
 	if (err instanceof ZodError) {
-		return NextResponse.json({ error: { message: err.errors[0].message } }, { status: 400 });
+		return NextResponse.json({ error: { message: err.issues[0].message } }, { status: 400 });
 	}
 	return NextResponse.json(
 		{

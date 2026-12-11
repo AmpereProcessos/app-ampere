@@ -287,7 +287,7 @@ export async function getServerSideProps({ query }) {
   const db = await connectToDatabase(process.env.DB_KEY);
   const collection = db.collection("leads");
   let os = await collection.findOne({
-    _id: ObjectId(id),
+    _id: new ObjectId(id),
   });
 
   function getInstallmentsValue(financedValue, rate, monthNumber) {

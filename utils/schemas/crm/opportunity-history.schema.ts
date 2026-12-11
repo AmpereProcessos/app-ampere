@@ -1,93 +1,79 @@
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const OpportunityInteractionTypesEnum = z.enum(["MENSAGEM", "EMAIL", "REUNIÃO", "VISITA", "ORÇAMENTOS/PROPOSTAS"], {
-	required_error: "Tipo de interação não informado.",
-	invalid_type_error: "Tipo não válido para o tipo de interação.",
+	error: zodTypeError({ required: "Tipo de interação não informado.", invalidType: "Tipo não válido para o tipo de interação." }),
 });
 export type TOpportunityInteractionTypeEnum = z.infer<typeof OpportunityInteractionTypesEnum>;
 export const GeneralOpportunityInteraction = z.object({
 	oportunidade: z.object({
-		id: z.string({ required_error: "ID da oportunidade não vinculado.", invalid_type_error: "Tipo não válido para o ID da oportunidade." }),
-		nome: z.string({ required_error: "Nome da oportunidade não vinculado.", invalid_type_error: "Tipo não válido para o nome da oportunidade." }),
+		id: z.string({ error: zodTypeError({ required: "ID da oportunidade não vinculado.", invalidType: "Tipo não válido para o ID da oportunidade." }) }),
+		nome: z.string({ error: zodTypeError({ required: "Nome da oportunidade não vinculado.", invalidType: "Tipo não válido para o nome da oportunidade." }) }),
 		identificador: z.string({
-			required_error: "Identificador da oportunidade não vinculado.",
-			invalid_type_error: "Tipo não válido para o identificador da oportunidade.",
+			error: zodTypeError({ required: "Identificador da oportunidade não vinculado.", invalidType: "Tipo não válido para o identificador da oportunidade." }),
 		}),
 	}),
 	idParceiro: z.string({
-		required_error: "Referência a parceiro não informado.",
-		invalid_type_error: "Tipo não válido para a referência de parceiro.",
+		error: zodTypeError({ required: "Referência a parceiro não informado.", invalidType: "Tipo não válido para a referência de parceiro." }),
 	}),
 	tipoInteracao: OpportunityInteractionTypesEnum,
 	idProposta: z
 		.string({
-			invalid_type_error: "Tipo não válido para a referência a proposta.",
+			error: zodTypeError({ invalidType: "Tipo não válido para a referência a proposta." }),
 		})
 		.optional()
 		.nullable(),
 	categoria: z.literal("INTERAÇÃO", {
-		required_error: "Categoria não informada.",
-		invalid_type_error: "Tipo não válido para a categoria da interação.",
+		error: zodTypeError({ required: "Categoria não informada.", invalidType: "Tipo não válido para a categoria da interação." }),
 	}),
 	conteudo: z.string({
-		required_error: "Conteúdo não informado.",
-		invalid_type_error: "Tipo não válido para o conteúdo.",
+		error: zodTypeError({ required: "Conteúdo não informado.", invalidType: "Tipo não válido para o conteúdo." }),
 	}),
 	autor: z.object({
 		id: z.string({
-			required_error: "ID do criador da interação não informado.",
-			invalid_type_error: "Tipo não válido para id do criador da interação.",
+			error: zodTypeError({ required: "ID do criador da interação não informado.", invalidType: "Tipo não válido para id do criador da interação." }),
 		}),
 		nome: z.string({
-			required_error: "Nome do criador da interação não informado.",
-			invalid_type_error: "Tipo não válido para nome do criador da interação.",
+			error: zodTypeError({ required: "Nome do criador da interação não informado.", invalidType: "Tipo não válido para nome do criador da interação." }),
 		}),
 		avatar_url: z.string().optional().nullable(),
 	}),
 	dataInsercao: z
 		.string({
-			required_error: "Data de inserção não informado.",
-			invalid_type_error: "Tipo não válido para a data de inserção.",
+			error: zodTypeError({ required: "Data de inserção não informado.", invalidType: "Tipo não válido para a data de inserção." }),
 		})
 		.datetime({ message: "Tipo não válido para a data de inserção." }),
 });
 export type TOpportunityInteraction = z.infer<typeof GeneralOpportunityInteraction>;
 const GeneralOpportunityAnnotation = z.object({
 	oportunidade: z.object({
-		id: z.string({ required_error: "ID da oportunidade não vinculado.", invalid_type_error: "Tipo não válido para o ID da oportunidade." }),
-		nome: z.string({ required_error: "Nome da oportunidade não vinculado.", invalid_type_error: "Tipo não válido para o nome da oportunidade." }),
+		id: z.string({ error: zodTypeError({ required: "ID da oportunidade não vinculado.", invalidType: "Tipo não válido para o ID da oportunidade." }) }),
+		nome: z.string({ error: zodTypeError({ required: "Nome da oportunidade não vinculado.", invalidType: "Tipo não válido para o nome da oportunidade." }) }),
 		identificador: z.string({
-			required_error: "Identificador da oportunidade não vinculado.",
-			invalid_type_error: "Tipo não válido para o identificador da oportunidade.",
+			error: zodTypeError({ required: "Identificador da oportunidade não vinculado.", invalidType: "Tipo não válido para o identificador da oportunidade." }),
 		}),
 	}),
 	idParceiro: z.string({
-		required_error: "Referência a parceiro não informado.",
-		invalid_type_error: "Tipo não válido para a referência de parceiro.",
+		error: zodTypeError({ required: "Referência a parceiro não informado.", invalidType: "Tipo não válido para a referência de parceiro." }),
 	}),
 	categoria: z.literal("ANOTAÇÃO", {
-		required_error: "Categoria da anotação não vinculado.",
-		invalid_type_error: "Tipo não válido para o categoria da anotação.",
+		error: zodTypeError({ required: "Categoria da anotação não vinculado.", invalidType: "Tipo não válido para o categoria da anotação." }),
 	}),
 	conteudo: z.string({
-		required_error: "Conteúdo não informada.",
-		invalid_type_error: "Tipo não válido para o conteúdo.",
+		error: zodTypeError({ required: "Conteúdo não informada.", invalidType: "Tipo não válido para o conteúdo." }),
 	}),
 	autor: z.object({
 		id: z.string({
-			required_error: "ID do criador da anotação não informado.",
-			invalid_type_error: "Tipo não válido para id do criador da anotação.",
+			error: zodTypeError({ required: "ID do criador da anotação não informado.", invalidType: "Tipo não válido para id do criador da anotação." }),
 		}),
 		nome: z.string({
-			required_error: "Nome do criador da anotação não informado.",
-			invalid_type_error: "Tipo não válido para nome do criador da anotação.",
+			error: zodTypeError({ required: "Nome do criador da anotação não informado.", invalidType: "Tipo não válido para nome do criador da anotação." }),
 		}),
 		avatar_url: z.string().optional().nullable(),
 	}),
 	dataInsercao: z
 		.string({
-			required_error: "Data de inserção não informado.",
-			invalid_type_error: "Tipo não válido para a data de inserção.",
+			error: zodTypeError({ required: "Data de inserção não informado.", invalidType: "Tipo não válido para a data de inserção." }),
 		})
 		.datetime({ message: "Tipo não válido para a data de inserção." }),
 });

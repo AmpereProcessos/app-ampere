@@ -13,6 +13,7 @@ import createHttpError from "http-errors";
 import { type Db, ObjectId } from "mongodb";
 import { type NextApiHandler, NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const DeletionTypesEnumSchema = z.enum(["hard-delete", "soft-delete", "merge"]);
 export type TDeletionTypesEnum = z.infer<typeof DeletionTypesEnumSchema>;
@@ -20,8 +21,7 @@ export type TDeletionTypesEnum = z.infer<typeof DeletionTypesEnumSchema>;
 const GetMaterialDeletionDataSchema = z.object({
 	id: z
 		.string({
-			required_error: "ID do material não informado.",
-			invalid_type_error: "Tipo não válido para o ID do material.",
+			error: zodTypeError({ required: "ID do material não informado.", invalidType: "Tipo não válido para o ID do material." }),
 		})
 		.refine((v) => ObjectId.isValid(v), {
 			message: "ID do material inválido.",
@@ -61,16 +61,16 @@ async function getMaterialDeletionData(input: z.infer<typeof GetMaterialDeletion
 	}
 
 	const references = {
-		purchases: await purchasesCollection.count({
+		purchases: await purchasesCollection.countDocuments({
 			"composicao.materialId": id,
 		}),
-		warehouseFormularies: await warehouseFormulariesCollection.count({
+		warehouseFormularies: await warehouseFormulariesCollection.countDocuments({
 			"materiais.id": id,
 		}),
-		technicalAnalysis: await crmTechnicalAnalyses.count({
+		technicalAnalysis: await crmTechnicalAnalyses.countDocuments({
 			"suprimentos.itens.idMaterial": id,
 		}),
-		projects: await projectsCollection.count({
+		projects: await projectsCollection.countDocuments({
 			"alocacoes.idMaterial": id,
 		}),
 	};
@@ -111,39 +111,35 @@ const DeleteMaterialInputSchema = z.discriminatedUnion("type", [
 	z.object({
 		id: z
 			.string({
-				required_error: "ID do material não informado.",
-				invalid_type_error: "Tipo não válido para o ID do material.",
+				error: zodTypeError({ required: "ID do material não informado.", invalidType: "Tipo não válido para o ID do material." }),
 			})
 			.refine((v) => ObjectId.isValid(v), {
 				message: "ID do material inválido.",
 			}),
-		type: z.literal(DeletionTypesEnumSchema.Values["hard-delete"]),
+		type: z.literal(DeletionTypesEnumSchema.enum["hard-delete"]),
 	}),
 	z.object({
 		id: z
 			.string({
-				required_error: "ID do material não informado.",
-				invalid_type_error: "Tipo não válido para o ID do material.",
+				error: zodTypeError({ required: "ID do material não informado.", invalidType: "Tipo não válido para o ID do material." }),
 			})
 			.refine((v) => ObjectId.isValid(v), {
 				message: "ID do material inválido.",
 			}),
-		type: z.literal(DeletionTypesEnumSchema.Values["soft-delete"]),
+		type: z.literal(DeletionTypesEnumSchema.enum["soft-delete"]),
 	}),
 	z.object({
 		id: z
 			.string({
-				required_error: "ID do material não informado.",
-				invalid_type_error: "Tipo não válido para o ID do material.",
+				error: zodTypeError({ required: "ID do material não informado.", invalidType: "Tipo não válido para o ID do material." }),
 			})
 			.refine((v) => ObjectId.isValid(v), {
 				message: "ID do material inválido.",
 			}),
-		type: z.literal(DeletionTypesEnumSchema.Values.merge),
+		type: z.literal(DeletionTypesEnumSchema.enum.merge),
 		mergeIntoId: z
 			.string({
-				required_error: "ID do material para mesclagem não informado.",
-				invalid_type_error: "Tipo não válido para o ID do material para mesclagem.",
+				error: zodTypeError({ required: "ID do material para mesclagem não informado.", invalidType: "Tipo não válido para o ID do material para mesclagem." }),
 			})
 			.refine((v) => ObjectId.isValid(v), {
 				message: "ID do material para mesclagem inválido.",
@@ -169,16 +165,16 @@ async function deleteMaterial(payload: TDeleteMaterialInput) {
 	const dbSession = dbClient.startSession();
 
 	const references = {
-		purchases: await purchasesCollection.count({
+		purchases: await purchasesCollection.countDocuments({
 			"composicao.materialId": payload.id,
 		}),
-		warehouseFormularies: await warehouseFormulariesCollection.count({
+		warehouseFormularies: await warehouseFormulariesCollection.countDocuments({
 			"materiais.id": payload.id,
 		}),
-		technicalAnalysis: await crmTechnicalAnalyses.count({
+		technicalAnalysis: await crmTechnicalAnalyses.countDocuments({
 			"suprimentos.itens.idMaterial": payload.id,
 		}),
-		projects: await projectsCollection.count({
+		projects: await projectsCollection.countDocuments({
 			"alocacoes.idMaterial": payload.id,
 		}),
 	};

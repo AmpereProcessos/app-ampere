@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 	const collection = db.collection("suporte");
 	let call = await collection
 		.find({
-			_id: ObjectId(req.query.id),
+			_id: new ObjectId(req.query.id),
 		})
 		.toArray();
 	return res.json(call[0]);

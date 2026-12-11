@@ -23,7 +23,7 @@ export function errorHandler(err: unknown, res: NextResponse<ErrorResponse>) {
 		return res.status(err.statusCode).json({ error: { message: err.message } }) as NextResponse<ErrorResponse>;
 	} else if (err instanceof ZodError) {
 		// Lidar com erros vindo de uma validação Zod
-		return res.status(400).json({ error: { message: err.errors[0].message } }) as NextResponse<ErrorResponse>;
+		return res.status(400).json({ error: { message: err.issues[0].message } }) as NextResponse<ErrorResponse>;
 	} else {
 		// Lidar com erros desconhecidos
 		return res.status(500).json({

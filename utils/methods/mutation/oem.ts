@@ -1,6 +1,5 @@
 import { TProjectDTO } from "@/utils/schemas/projects";
 import { QueryClient } from "@tanstack/react-query";
-import { formatDateAsLocale } from "../formatting";
 import { sendEmail } from "../email";
 import { updateProject } from "./clients";
 
@@ -20,14 +19,12 @@ export async function handleOeMUpdate({ previousData, newData, changes, queryCli
 	const newMaintenanceDate = newData.manutencaoPreventiva.data;
 
 	if (hasOeMPlan && !!newMaintenanceDate && previousMaintenanceDate != newMaintenanceDate) {
-		const emailMessage = {
-			emailTo: "contasareceber@ampereenergias.com.br", // amperecontasareceber@gmail.com
-			subject: "EXECUÇÃO DE MANUTENÇÃO",
-			message: `Olá, passando para te informar que o cliente ${
-				newData.nomeDoContrato
-			} teve uma manutenção executada pela nossa equipe no dia ${formatDateAsLocale(newData.manutencaoPreventiva.data)}. Desde já agradeço, Volts.`,
-		};
-		await sendEmail(emailMessage);
+		await sendEmail({
+			kind: "MANUTENCAO_EXECUTADA",
+			nomeContrato: newData.nomeDoContrato,
+			dataManutencao: newMaintenanceDate,
+			plano: previousData.oem.plano,
+		});
 	}
 	// Update project
 	await updateProject({ id: projectId, changes: changes });

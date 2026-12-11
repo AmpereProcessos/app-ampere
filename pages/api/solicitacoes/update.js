@@ -11,9 +11,10 @@ export default async function handler(req, res) {
 		const { operation } = req.body;
 		var newObj = await collection.findOneAndUpdate(
 			{
-				_id: ObjectId(id),
+				_id: new ObjectId(id),
 			},
 			{ ...operation },
+			{ includeResultMetadata: true },
 		);
 		res.json(newObj);
 	}

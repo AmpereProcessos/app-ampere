@@ -8,6 +8,7 @@ import dayjs from "dayjs";
 import { type Collection, type Db, type WithId } from "mongodb";
 import { type NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 type TGeneralFinancesStatsReduced = {
   totalPendingTransactions: { inflow: number; outflow: number };
@@ -29,14 +30,12 @@ type TAccountsChartDoc = WithId<TAccountsChart>;
 const GetFinancesOverallStatsInputSchema = z.object({
   periodAfter: z
     .string({
-      required_error: "Período não informado.",
-      invalid_type_error: "Tipo inválido para período.",
+      error: zodTypeError({ required: "Período não informado.", invalidType: "Tipo inválido para período." }),
     })
     .datetime({ message: "Tipo inválido para período." }),
   periodBefore: z
     .string({
-      required_error: "Período não informado.",
-      invalid_type_error: "Tipo inválido para período.",
+      error: zodTypeError({ required: "Período não informado.", invalidType: "Tipo inválido para período." }),
     })
     .datetime({ message: "Tipo inválido para período." }),
 });

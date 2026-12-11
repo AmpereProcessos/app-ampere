@@ -14,10 +14,11 @@ import createHttpError from "http-errors";
 import { type Filter, ObjectId, WithId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetTransportControlsInputSchema = z.object({
-	page: z.string({ required_error: "Página não informada." }).transform((s) => Number(s)),
-	search: z.string({ required_error: "Busca não informada." }).optional().nullable(),
+	page: z.string({ error: zodTypeError({ required: "Página não informada." }) }).transform((s) => Number(s)),
+	search: z.string({ error: zodTypeError({ required: "Busca não informada." }) }).optional().nullable(),
 });
 export type TGetTransportControlsInput = z.infer<typeof GetTransportControlsInputSchema>;
 
@@ -180,7 +181,7 @@ const createTransportControlRoute: NextApiHandler<TCreateTransportControlOutput>
 };
 
 const UpdateTransportControlInputSchema = z.object({
-	transportControlId: z.string({ required_error: "ID do controle de transporte não informado." }),
+	transportControlId: z.string({ error: zodTypeError({ required: "ID do controle de transporte não informado." }) }),
 	changes: TransportControlSchema.partial(),
 });
 export type TUpdateTransportControlInput = z.infer<typeof UpdateTransportControlInputSchema>;

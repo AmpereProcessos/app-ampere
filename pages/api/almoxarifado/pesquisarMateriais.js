@@ -31,7 +31,7 @@ export default async function handler(req, res) {
 			.aggregate([
 				{
 					$match: {
-						_id: { $in: arrOfIds.map((id) => ObjectId(id)) },
+						_id: { $in: arrOfIds.map((id) => new ObjectId(id)) },
 					},
 				},
 				{

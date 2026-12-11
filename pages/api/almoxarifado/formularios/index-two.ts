@@ -13,37 +13,38 @@ import createHttpError from "http-errors";
 import { type AnyBulkWriteOperation, type ClientSession, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetWarehouseFormulariesSchema = z.object({
 	id: z
 		.string({
-			invalid_type_error: "Tipo inválido para o ID do formulário.",
+			error: zodTypeError({ invalidType: "Tipo inválido para o ID do formulário." }),
 		})
 		.optional()
 		.nullable(),
 	projectId: z
 		.string({
-			invalid_type_error: "Tipo inválido para o ID do projeto.",
+			error: zodTypeError({ invalidType: "Tipo inválido para o ID do projeto." }),
 		})
 		.optional()
 		.nullable(),
 	page: z
 		.string({
-			invalid_type_error: "Tipo inválido para a página.",
+			error: zodTypeError({ invalidType: "Tipo inválido para a página." }),
 		})
 		.optional()
 		.nullable()
 		.transform((val) => (val ? Number(val) : 1)),
 	search: z
 		.string({
-			invalid_type_error: "Tipo inválido para a busca.",
+			error: zodTypeError({ invalidType: "Tipo inválido para a busca." }),
 		})
 		.optional()
 		.nullable(),
 	periodType: z.enum(["dataInsercao", "dataEfetivacao"]).optional().nullable(),
 	periodAfter: z
 		.string({
-			invalid_type_error: "Tipo inválido para o período após.",
+			error: zodTypeError({ invalidType: "Tipo inválido para o período após." }),
 		})
 		.datetime({
 			message: "Formato inválido para o período após.",
@@ -52,7 +53,7 @@ const GetWarehouseFormulariesSchema = z.object({
 		.nullable(),
 	periodBefore: z
 		.string({
-			invalid_type_error: "Tipo inválido para o período antes.",
+			error: zodTypeError({ invalidType: "Tipo inválido para o período antes." }),
 		})
 		.datetime({
 			message: "Formato inválido para o período antes.",
@@ -61,14 +62,14 @@ const GetWarehouseFormulariesSchema = z.object({
 		.nullable(),
 	pendingOnly: z
 		.string({
-			invalid_type_error: "Tipo inválido para o flag de formulários pendentes.",
+			error: zodTypeError({ invalidType: "Tipo inválido para o flag de formulários pendentes." }),
 		})
 		.optional()
 		.nullable()
 		.transform((val) => val === "true"),
 	draftsOnly: z
 		.string({
-			invalid_type_error: "Tipo inválido para o flag de formulários rascunhos.",
+			error: zodTypeError({ invalidType: "Tipo inválido para o flag de formulários rascunhos." }),
 		})
 		.optional()
 		.nullable()
@@ -320,7 +321,7 @@ const createWarehouseFormularyHandler: NextApiHandler<TCreateWarehouseFormularyO
 };
 
 const UpdateWarehouseFormulary = z.object({
-	warehouseFormularyId: z.string({ invalid_type_error: "Tipo inválido para o ID do formulário." }),
+	warehouseFormularyId: z.string({ error: zodTypeError({ invalidType: "Tipo inválido para o ID do formulário." }) }),
 	warehouseFormulary: TransactionalWarehouseFormularySchema,
 });
 export type TUpdateWarehouseFormularyInput = z.infer<typeof UpdateWarehouseFormulary>;
@@ -693,7 +694,7 @@ const updateWarehouseFormularyHandler: NextApiHandler<TUpdateWarehouseFormularyO
 };
 
 const DeleteWarehouseFormulary = z.object({
-	warehouseFormularyId: z.string({ invalid_type_error: "Tipo inválido para o ID do formulário." }),
+	warehouseFormularyId: z.string({ error: zodTypeError({ invalidType: "Tipo inválido para o ID do formulário." }) }),
 });
 export type TDeleteWarehouseFormularyInput = z.infer<typeof DeleteWarehouseFormulary>;
 async function deleteWarehouseFormulary({ input, session }: { input: TDeleteWarehouseFormularyInput; session: TAuthSession }) {

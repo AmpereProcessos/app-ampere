@@ -29,7 +29,7 @@ export default async function handler(req, res) {
 		const { id, seller } = req.query;
 		var dbResp;
 		if (id) {
-			dbResp = await collection.find({ _id: ObjectId(id) }).toArray();
+			dbResp = await collection.find({ _id: new ObjectId(id) }).toArray();
 		} else if (seller) {
 			dbResp = await collection.find({ vendedor: seller }).toArray();
 		} else {

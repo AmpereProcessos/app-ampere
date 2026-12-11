@@ -8,6 +8,7 @@ import createHttpError from "http-errors";
 import { Collection, Filter, ObjectId } from "mongodb";
 import { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const getReceiptsRoute: NextApiHandler<{ data: TReceiptUnwindSimplifiedDTO[] }> = async (req, res) => {
 	const session = await validateAuthenticationWithSession(req, res);
@@ -27,12 +28,10 @@ export const getReceiptsRoute: NextApiHandler<{ data: TReceiptUnwindSimplifiedDT
 
 const UpdateReceiptPayloadSchema = z.object({
 	receiptIndex: z.number({
-		required_error: "Índice do recebimento não informado.",
-		invalid_type_error: "Tipo não válido para o índice do recebimento.",
+		error: zodTypeError({ required: "Índice do recebimento não informado.", invalidType: "Tipo não válido para o índice do recebimento." }),
 	}),
 	receiptRevenueId: z.string({
-		required_error: "ID da receita não informado.",
-		invalid_type_error: "Tipo não válido para o ID da receita.",
+		error: zodTypeError({ required: "ID da receita não informado.", invalidType: "Tipo não válido para o ID da receita." }),
 	}),
 	receiptChanges: RevenueReceiptItemSchema,
 });

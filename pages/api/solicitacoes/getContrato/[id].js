@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 		let id = req.query.id;
 		const db = await connectToSolicitacoesDatabase(process.env.DB_KEY);
 		const collection = db.collection("contrato");
-		var obj = await collection.find({ _id: ObjectId(id) }).toArray();
+		var obj = await collection.find({ _id: new ObjectId(id) }).toArray();
 		res.json(obj);
 	}
 }

@@ -2,6 +2,7 @@ import { TAuthSession } from "@/lib/authentication/types";
 import { useCallback, useState } from "react";
 import { z } from "zod";
 import { AccountingEntriesSchema, FinancialTransactionSchema } from "../schemas/finances";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const AccountingEntryStateSchema = z.object({
   entry: AccountingEntriesSchema,
@@ -9,15 +10,13 @@ const AccountingEntryStateSchema = z.object({
     FinancialTransactionSchema.omit({ lancamentoContabil: true, autor: true }).extend({
       id: z
         .string({
-          required_error: "ID da transação financeira não informado.",
-          invalid_type_error: "Tipo inválido para o ID da transação financeira.",
+          error: zodTypeError({ required: "ID da transação financeira não informado.", invalidType: "Tipo inválido para o ID da transação financeira." }),
         })
         .optional()
         .nullable(),
       deletar: z
         .boolean({
-          required_error: "Deletar não informado.",
-          invalid_type_error: "Tipo inválido para o deletar.",
+          error: zodTypeError({ required: "Deletar não informado.", invalidType: "Tipo inválido para o deletar." }),
         })
         .optional()
         .nullable(),

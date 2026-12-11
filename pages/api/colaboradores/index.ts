@@ -8,36 +8,37 @@ import createHttpError from "http-errors";
 import { type Collection, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetEmployeesInputSchema = z.object({
   id: z
     .string({
-      invalid_type_error: "Tipo não válido para ID.",
+      error: zodTypeError({ invalidType: "Tipo não válido para ID." }),
     })
     .optional(),
   search: z
     .string({
-      invalid_type_error: "Tipo não válido para filtro de pesquisa.",
+      error: zodTypeError({ invalidType: "Tipo não válido para filtro de pesquisa." }),
     })
     .optional()
     .nullable(),
   activeOnly: z
     .string({
-      invalid_type_error: "Tipo não válido para filtro de usuários ativos.",
+      error: zodTypeError({ invalidType: "Tipo não válido para filtro de usuários ativos." }),
     })
     .optional()
     .nullable()
     .transform((val) => val === "true"),
   accessActiveOnly: z
     .string({
-      invalid_type_error: "Tipo não válido para filtro de usuários com acesso ativo.",
+      error: zodTypeError({ invalidType: "Tipo não válido para filtro de usuários com acesso ativo." }),
     })
     .optional()
     .nullable()
     .transform((val) => val === "true"),
   simplified: z
     .string({
-      invalid_type_error: "Tipo não válido para filtro de simplificado.",
+      error: zodTypeError({ invalidType: "Tipo não válido para filtro de simplificado." }),
     })
     .optional()
     .nullable()
@@ -221,7 +222,7 @@ const createColaboratorHandler: NextApiHandler<TCreateColaboratorOutput> = async
 
 const EditColaboratorInputSchema = z.object({
   id: z.string({
-    invalid_type_error: "Tipo não válido para ID.",
+    error: zodTypeError({ invalidType: "Tipo não válido para ID." }),
   }),
   changes: InsertUserSchema.partial(),
 });

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import z from "zod";
 import { CertificationReferenceSchema, CertificationSchema } from "../schemas/certifications";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const CertificationState = z.object({
 	certification: CertificationSchema.omit({
@@ -16,15 +17,13 @@ const CertificationState = z.object({
 			}),
 			_id: z
 				.string({
-					required_error: "ID da referência da certificação não informado.",
-					invalid_type_error: "Tipo não válido para o ID da referência da certificação.",
+					error: zodTypeError({ required: "ID da referência da certificação não informado.", invalidType: "Tipo não válido para o ID da referência da certificação." }),
 				})
 				.optional()
 				.nullable(),
 			deletar: z
 				.boolean({
-					required_error: "Deletar a referência da certificação não informado.",
-					invalid_type_error: "Tipo não válido para a deletar a referência da certificação.",
+					error: zodTypeError({ required: "Deletar a referência da certificação não informado.", invalidType: "Tipo não válido para a deletar a referência da certificação." }),
 				})
 				.optional()
 				.nullable(),

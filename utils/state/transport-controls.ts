@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import z from "zod";
 import { TransportControlCostItemSchema, TransportControlSchema, TransportControlTransportItemSchema } from "../schemas/transport-controls";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const TransportControlStateSchema = z.object({
 	transportControl: TransportControlSchema.extend({
@@ -9,32 +10,28 @@ const TransportControlStateSchema = z.object({
 				anexos: z.array(
 					z.object({
 						idArquivoReferencia: z.string({
-							required_error: "ID do arquivo de referência é obrigatório",
+							error: zodTypeError({ required: "ID do arquivo de referência é obrigatório" }),
 						}),
 						titulo: z.string({
-							required_error: "Título é obrigatório",
-							invalid_type_error: "Título deve ser uma string",
+							error: zodTypeError({ required: "Título é obrigatório", invalidType: "Título deve ser uma string" }),
 						}),
 						identificador: z
 							.string({
-								invalid_type_error: "Identificador deve ser uma string",
+								error: zodTypeError({ invalidType: "Identificador deve ser uma string" }),
 							})
 							.optional()
 							.nullable()
 							.describe("Identificador de configuração do anexo."),
 						url: z
 							.string({
-								required_error: "URL é obrigatória",
-								invalid_type_error: "URL deve ser uma string",
+								error: zodTypeError({ required: "URL é obrigatória", invalidType: "URL deve ser uma string" }),
 							})
 							.describe("URL do anexo."),
 						formato: z.string({
-							required_error: "Formato é obrigatório",
-							invalid_type_error: "Formato deve ser uma string",
+							error: zodTypeError({ required: "Formato é obrigatório", invalidType: "Formato deve ser uma string" }),
 						}),
 						tamanho: z.number({
-							required_error: "Tamanho é obrigatório",
-							invalid_type_error: "Tamanho deve ser um número",
+							error: zodTypeError({ required: "Tamanho é obrigatório", invalidType: "Tamanho deve ser um número" }),
 						}),
 						arquivo: z.instanceof(File).optional().nullable(),
 						previewUrl: z.string().optional().nullable(),
@@ -47,23 +44,19 @@ const TransportControlStateSchema = z.object({
 				anexos: z.array(
 					z.object({
 						idArquivoReferencia: z.string({
-							required_error: "ID do arquivo de referência é obrigatório",
+							error: zodTypeError({ required: "ID do arquivo de referência é obrigatório" }),
 						}),
 						titulo: z.string({
-							required_error: "Título é obrigatório",
-							invalid_type_error: "Título deve ser uma string",
+							error: zodTypeError({ required: "Título é obrigatório", invalidType: "Título deve ser uma string" }),
 						}),
 						url: z.string({
-							required_error: "URL é obrigatória",
-							invalid_type_error: "URL deve ser uma string",
+							error: zodTypeError({ required: "URL é obrigatória", invalidType: "URL deve ser uma string" }),
 						}),
 						formato: z.string({
-							required_error: "Formato é obrigatório",
-							invalid_type_error: "Formato deve ser uma string",
+							error: zodTypeError({ required: "Formato é obrigatório", invalidType: "Formato deve ser uma string" }),
 						}),
 						tamanho: z.number({
-							required_error: "Tamanho é obrigatório",
-							invalid_type_error: "Tamanho deve ser um número",
+							error: zodTypeError({ required: "Tamanho é obrigatório", invalidType: "Tamanho deve ser um número" }),
 						}),
 						arquivo: z.instanceof(File).optional().nullable(),
 						previewUrl: z.string().optional().nullable(),

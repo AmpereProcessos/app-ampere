@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AuthorSchema } from "./user.schema";
 import { ObjectId } from "mongodb";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GeneralSaleGoalSchema = z.object({
 	periodo: z.string(),
@@ -19,35 +20,34 @@ const GeneralSaleGoalSchema = z.object({
 });
 
 export const InsertSaleGoalSchema = z.object({
-	periodo: z.string({ required_error: "Período de meta não informado.", invalid_type_error: "Tipo não válido para período de meta." }),
+	periodo: z.string({ error: zodTypeError({ required: "Período de meta não informado.", invalidType: "Tipo não válido para período de meta." }) }),
 	idParceiro: z.string({
-		required_error: "Referência a parceiro não informado.",
-		invalid_type_error: "Tipo não válido para a referência de parceiro.",
+		error: zodTypeError({ required: "Referência a parceiro não informado.", invalidType: "Tipo não válido para a referência de parceiro." }),
 	}),
 	usuario: AuthorSchema,
 	metas: z.object({
 		projetosCriados: z
-			.number({ required_error: "Meta de projetos criados não informada.", invalid_type_error: "Tipo não válido para meta de projetos criados." })
+			.number({ error: zodTypeError({ required: "Meta de projetos criados não informada.", invalidType: "Tipo não válido para meta de projetos criados." }) })
 			.optional()
 			.nullable(),
 		potenciaVendida: z
-			.number({ required_error: "Meta de potência vendida não informada.", invalid_type_error: "Tipo não válido para meta de potência vendida." })
+			.number({ error: zodTypeError({ required: "Meta de potência vendida não informada.", invalidType: "Tipo não válido para meta de potência vendida." }) })
 			.optional()
 			.nullable(),
 		valorVendido: z
-			.number({ required_error: "Meta de valor vendido não informada.", invalid_type_error: "Tipo não válido para meta de valor vendido." })
+			.number({ error: zodTypeError({ required: "Meta de valor vendido não informada.", invalidType: "Tipo não válido para meta de valor vendido." }) })
 			.optional()
 			.nullable(),
 		projetosVendidos: z
-			.number({ required_error: "Meta de projetos vendidos não informada.", invalid_type_error: "Tipo não válido para meta de projetos vendidos." })
+			.number({ error: zodTypeError({ required: "Meta de projetos vendidos não informada.", invalidType: "Tipo não válido para meta de projetos vendidos." }) })
 			.optional()
 			.nullable(),
 		projetosEnviados: z
-			.number({ required_error: "Meta de projetos enviados não informada.", invalid_type_error: "Tipo não válido para meta de projetos enviados." })
+			.number({ error: zodTypeError({ required: "Meta de projetos enviados não informada.", invalidType: "Tipo não válido para meta de projetos enviados." }) })
 			.optional()
 			.nullable(),
 		conversao: z
-			.number({ required_error: "Meta de conversão não informada.", invalid_type_error: "Tipo não válido para meta de conversão." })
+			.number({ error: zodTypeError({ required: "Meta de conversão não informada.", invalidType: "Tipo não válido para meta de conversão." }) })
 			.optional()
 			.nullable(),
 	}),

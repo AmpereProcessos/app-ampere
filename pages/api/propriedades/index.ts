@@ -11,21 +11,22 @@ import createHttpError from "http-errors";
 import { type Collection, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const PropertiesQueryParamsInputSchema = z.object({
 	// general properties filter
 	includeOpenUsages: z
-		.string({ invalid_type_error: "Tipo não válido para o includeOpenUsages." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o includeOpenUsages." }) })
 		.optional()
 		.nullable()
 		.transform((val) => val === "true"),
 	// singular property filter
-	id: z.string({ invalid_type_error: "Tipo não válido para o ID." }).optional().nullable(),
+	id: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID." }) }).optional().nullable(),
 	// multiple properties filter
-	search: z.string({ invalid_type_error: "Tipo não válido para o search." }).optional().nullable(),
+	search: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o search." }) }).optional().nullable(),
 	status: z.enum(["all", "active-only", "inactive-only"]).optional().nullable(),
 	metadataTypes: z
-		.string({ invalid_type_error: "Tipo não válido para o metadataType." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para o metadataType." }) })
 		.optional()
 		.nullable()
 		.transform((val) => z.array(PropertyMetadataVehicleSchema.shape.tipo).parse(val ? val.split(",") : [])),

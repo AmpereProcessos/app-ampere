@@ -141,7 +141,7 @@ export default async function handler(req, res) {
 		try {
 			const { id } = req.query;
 			if (id) {
-				let material = await collection.findOne({ _id: ObjectId(id) });
+				let material = await collection.findOne({ _id: new ObjectId(id) });
 				res.status(200).json(material);
 			} else {
 				let materials = await collection.find({}).sort({ nome: 1 }).toArray();
@@ -224,7 +224,7 @@ export default async function handler(req, res) {
 			});
 			await collection.updateOne(
 				{
-					_id: ObjectId(id),
+					_id: new ObjectId(id),
 				},
 				{
 					$set: { ...changes },
@@ -260,7 +260,7 @@ export default async function handler(req, res) {
 			const currentStateMaterials = await getCurrentMaterials(collection);
 			const dbResponse = await collection.updateOne(
 				{
-					_id: ObjectId(id),
+					_id: new ObjectId(id),
 				},
 				{
 					$set: {

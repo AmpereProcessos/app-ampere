@@ -1,18 +1,19 @@
-import admin from "firebase-admin";
+import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { getStorage } from "firebase-admin/storage";
 import { firebaseServiceAccount } from "../../constants";
 
+const SDK_APP_NAME = "SDK";
+
 export default async function getBucket() {
-	var sdkApp = admin.apps.find((app) => app.name == "SDK");
-	if (!sdkApp) {
-		sdkApp = admin.initializeApp(
+	const sdkApp =
+		getApps().find((app) => app.name === SDK_APP_NAME) ??
+		initializeApp(
 			{
-				credential: admin.credential.cert(firebaseServiceAccount),
+				credential: cert(firebaseServiceAccount),
 				storageBucket: "sistemaampere.appspot.com",
 			},
-			"SDK",
+			SDK_APP_NAME,
 		);
-	}
 
-	const bucket = sdkApp.storage().bucket();
-	return bucket;
+	return getStorage(sdkApp).bucket();
 }

@@ -12,6 +12,7 @@ import createHttpError from 'http-errors'
 import type { Collection, Db, Filter } from 'mongodb'
 import type { NextApiHandler } from 'next'
 import { z } from 'zod'
+import { zodTypeError } from '@/lib/zod-errors'
 
 export type TServiceOrdersByFiltersResult = {
   serviceOrders: TServiceOrderSimplifiedDTO[]
@@ -24,7 +25,7 @@ type PostResponse = {
 }
 
 const QuerySchema = z.object({
-  page: z.string({ required_error: 'Parâmetro de páginação não informado.' }),
+  page: z.string({ error: zodTypeError({ required: 'Parâmetro de páginação não informado.' }) }),
 })
 const getServiceOrdersByPersonalizedFilters: NextApiHandler<PostResponse> = async (req, res) => {
   const PAGE_SIZE = 200

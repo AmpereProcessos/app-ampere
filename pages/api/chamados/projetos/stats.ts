@@ -6,18 +6,19 @@ import dayjs from "dayjs";
 import { Db } from "mongodb";
 import { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const EngineeringCallsStatsInputSchema = z.object({
 	periodAfter: z
 		.string({
-			required_error: "Data de início é obrigatória",
+			error: zodTypeError({ required: "Data de início é obrigatória" }),
 		})
 		.datetime({
 			message: "Data de início inválida",
 		}),
 	periodBefore: z
 		.string({
-			required_error: "Data de fim é obrigatória",
+			error: zodTypeError({ required: "Data de fim é obrigatória" }),
 		})
 		.datetime({
 			message: "Data de fim inválida",

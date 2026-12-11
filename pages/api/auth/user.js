@@ -39,7 +39,7 @@ export default async function handler(req, res) {
 		const changes = req.body.changes;
 		delete changes._id;
 		console.log(id, changes);
-		let item = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...changes } });
+		let item = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...changes } });
 		res.json("Informações do usuário alteradas.");
 	}
 }

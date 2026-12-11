@@ -6,20 +6,18 @@ import connectToDatabase from "@/utils/services/mongodb/projects";
 import dayjs from "dayjs";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetSalesRankingQueryParams = z.object({
 	type: z.enum(["current-month", "current-semester", "current-year"], {
-		required_error: "Tipo de ranking é obrigatório",
-		invalid_type_error: "Tipo de ranking inválido",
+		error: zodTypeError({ required: "Tipo de ranking é obrigatório", invalidType: "Tipo de ranking inválido" }),
 	}),
 	rankBy: z.enum(["sales-total-qty", "sales-total-value", "sales-total-power"], {
-		required_error: "Tipo de ranking é obrigatório",
-		invalid_type_error: "Tipo de ranking inválido",
+		error: zodTypeError({ required: "Tipo de ranking é obrigatório", invalidType: "Tipo de ranking inválido" }),
 	}),
 	projectTypes: z
 		.string({
-			required_error: "Tipos de projetos são obrigatórios",
-			invalid_type_error: "Tipos de projetos inválidos",
+			error: zodTypeError({ required: "Tipos de projetos são obrigatórios", invalidType: "Tipos de projetos inválidos" }),
 		})
 		.transform((value) => value.split(",")),
 });

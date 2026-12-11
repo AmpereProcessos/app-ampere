@@ -3,13 +3,14 @@ import type { TProperty, TPropertyTemporaryUsage } from "@/utils/schemas/propert
 import connectToAdministrationDatabase from "@/utils/services/mongodb/administration";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const StatsQueryParamsInputSchema = z.object({
 	after: z.string({
-		invalid_type_error: "Tipo não válido para o after.",
+		error: zodTypeError({ invalidType: "Tipo não válido para o after." }),
 	}),
 	before: z.string({
-		invalid_type_error: "Tipo não válido para o before.",
+		error: zodTypeError({ invalidType: "Tipo não válido para o before." }),
 	}),
 });
 

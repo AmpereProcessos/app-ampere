@@ -26,14 +26,7 @@ export async function handleEngineeringUpdate({ previousData, newData, changes, 
 	const newAccessGrantingStatus = newData.homologacao.status;
 
 	if (!!newMeterChangeDate && previousMeterChangeDate !== newMeterChangeDate) {
-		const emailMessage = {
-			emailTo: "contasareceber@ampereenergias.com.br", // amperecontasareceber@gmail.com
-			subject: "TROCA DE MEDIDOR",
-			message: `Olá, passando para te informar que o cliente ${newData.nomeDoContrato} teve a troca do medidor notificada no dia ${formatDateAsLocale(
-				newMeterChangeDate,
-			)}. Desde já agradeço, Volts.`,
-		};
-		await sendEmail(emailMessage);
+		await sendEmail({ kind: "TROCA_MEDIDOR", nomeContrato: newData.nomeDoContrato, dataTroca: newMeterChangeDate });
 	}
 	if (!!newDocumentLiberationDate && previousDocumentLiberationDate !== newDocumentLiberationDate) {
 		const notification: TCreateNotificationInput = {

@@ -1,18 +1,17 @@
 import z from "zod";
 import { AuthorSchema } from "./users";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const WhatsappTemplateHeaderSchema = z.object({
 	tipo: z.enum(["text", "image", "video", "document"], {
-		required_error: "Tipo de cabeçalho não informado.",
-		invalid_type_error: "Tipo inválido para cabeçalho.",
+		error: zodTypeError({ required: "Tipo de cabeçalho não informado.", invalidType: "Tipo inválido para cabeçalho." }),
 	}),
 	conteudo: z.string({
-		required_error: "Conteúdo do cabeçalho não informado.",
-		invalid_type_error: "Tipo inválido para conteúdo do cabeçalho.",
+		error: zodTypeError({ required: "Conteúdo do cabeçalho não informado.", invalidType: "Tipo inválido para conteúdo do cabeçalho." }),
 	}),
 	exemplo: z
 		.string({
-			invalid_type_error: "Tipo inválido para exemplo do cabeçalho.",
+			error: zodTypeError({ invalidType: "Tipo inválido para exemplo do cabeçalho." }),
 		})
 		.optional()
 		.nullable(),
@@ -20,40 +19,34 @@ export const WhatsappTemplateHeaderSchema = z.object({
 
 export const WhatsappTemplateBodyParameterSchema = z.object({
 	nome: z.string({
-		required_error: "Nome do parâmetro não informado.",
-		invalid_type_error: "Tipo inválido para nome do parâmetro.",
+		error: zodTypeError({ required: "Nome do parâmetro não informado.", invalidType: "Tipo inválido para nome do parâmetro." }),
 	}),
 	exemplo: z.string({
-		required_error: "Exemplo do parâmetro não informado.",
-		invalid_type_error: "Tipo inválido para exemplo do parâmetro.",
+		error: zodTypeError({ required: "Exemplo do parâmetro não informado.", invalidType: "Tipo inválido para exemplo do parâmetro." }),
 	}),
 });
 
 export const WhatsappTemplateBodySchema = z.object({
 	conteudo: z.string({
-		required_error: "Conteúdo do corpo não informado.",
-		invalid_type_error: "Tipo inválido para conteúdo do corpo.",
+		error: zodTypeError({ required: "Conteúdo do corpo não informado.", invalidType: "Tipo inválido para conteúdo do corpo." }),
 	}),
 	parametros: z.array(WhatsappTemplateBodyParameterSchema, {
-		invalid_type_error: "Tipo inválido para parâmetros do corpo.",
+		error: zodTypeError({ invalidType: "Tipo inválido para parâmetros do corpo." }),
 	}),
 });
 
 export const WhatsappTemplateFooterSchema = z.object({
 	conteudo: z.string({
-		required_error: "Conteúdo do rodapé não informado.",
-		invalid_type_error: "Tipo inválido para conteúdo do rodapé.",
+		error: zodTypeError({ required: "Conteúdo do rodapé não informado.", invalidType: "Tipo inválido para conteúdo do rodapé." }),
 	}),
 });
 
 export const WhatsappTemplateButtonSchema = z.object({
 	tipo: z.enum(["quick_reply", "url", "phone_number"], {
-		required_error: "Tipo de botão não informado.",
-		invalid_type_error: "Tipo inválido para botão.",
+		error: zodTypeError({ required: "Tipo de botão não informado.", invalidType: "Tipo inválido para botão." }),
 	}),
 	texto: z.string({
-		required_error: "Texto do botão não informado.",
-		invalid_type_error: "Tipo inválido para texto do botão.",
+		error: zodTypeError({ required: "Texto do botão não informado.", invalidType: "Tipo inválido para texto do botão." }),
 	}),
 	dados: z
 		.object({
@@ -70,7 +63,7 @@ export const WhatsappTemplateComponentsSchema = z.object({
 	rodape: WhatsappTemplateFooterSchema.optional().nullable(),
 	botoes: z
 		.array(WhatsappTemplateButtonSchema, {
-			invalid_type_error: "Tipo inválido para botões.",
+			error: zodTypeError({ invalidType: "Tipo inválido para botões." }),
 		})
 		.optional()
 		.nullable(),
@@ -79,56 +72,53 @@ export const WhatsappTemplateComponentsSchema = z.object({
 export const WhatsappTemplateSchema = z.object({
 	nome: z
 		.string({
-			required_error: "Nome do template não informado.",
-			invalid_type_error: "Tipo inválido para nome do template.",
+			error: zodTypeError({ required: "Nome do template não informado.", invalidType: "Tipo inválido para nome do template." }),
 		})
 		.regex(/^[a-z0-9_]+$/, {
 			message: "Nome do template deve conter apenas letras minúsculas, números e underscores.",
 		})
 		.max(512, { message: "Nome do template deve ter no máximo 512 caracteres." }),
 	categoria: z.enum(["authentication", "marketing", "utility"], {
-		required_error: "Categoria não informada.",
-		invalid_type_error: "Tipo inválido para categoria.",
+		error: zodTypeError({ required: "Categoria não informada.", invalidType: "Tipo inválido para categoria." }),
 	}),
 	idioma: z
 		.string({
-			required_error: "Idioma não informado.",
-			invalid_type_error: "Tipo inválido para idioma.",
+			error: zodTypeError({ required: "Idioma não informado.", invalidType: "Tipo inválido para idioma." }),
 		})
 		.default("pt_BR"),
 	formatoParametros: z
 		.enum(["named", "positional"], {
-			invalid_type_error: "Tipo inválido para formato de parâmetros.",
+			error: zodTypeError({ invalidType: "Tipo inválido para formato de parâmetros." }),
 		})
 		.default("positional"),
 	componentes: WhatsappTemplateComponentsSchema,
 	status: z
 		.enum(["RASCUNHO", "PENDENTE", "APROVADO", "REJEITADO", "PAUSADO", "DESABILITADO"], {
-			invalid_type_error: "Tipo inválido para status.",
+			error: zodTypeError({ invalidType: "Tipo inválido para status." }),
 		})
 		.default("RASCUNHO"),
 	whatsappTemplateId: z
 		.string({
-			invalid_type_error: "Tipo inválido para ID do template no WhatsApp.",
+			error: zodTypeError({ invalidType: "Tipo inválido para ID do template no WhatsApp." }),
 		})
 		.optional()
 		.nullable(),
 	qualidade: z
 		.enum(["PENDENTE", "ALTA", "MEDIA", "BAIXA"], {
-			invalid_type_error: "Tipo inválido para qualidade.",
+			error: zodTypeError({ invalidType: "Tipo inválido para qualidade." }),
 		})
 		.optional()
 		.nullable(),
 	motivoRejeicao: z
 		.string({
-			invalid_type_error: "Tipo inválido para motivo de rejeição.",
+			error: zodTypeError({ invalidType: "Tipo inválido para motivo de rejeição." }),
 		})
 		.optional()
 		.nullable(),
 	autor: AuthorSchema,
 	dataInsercao: z
 		.string({
-			invalid_type_error: "Tipo inválido para data de inserção.",
+			error: zodTypeError({ invalidType: "Tipo inválido para data de inserção." }),
 		})
 		.datetime({ message: "Formato inválido para data de inserção." }),
 });

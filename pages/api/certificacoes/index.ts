@@ -8,17 +8,18 @@ import createHttpError from "http-errors";
 import { type Collection, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetCertificationsInputSchema = z.object({
 	search: z
 		.string({
-			invalid_type_error: "Tipo não válido para filtro de pesquisa.",
+			error: zodTypeError({ invalidType: "Tipo não válido para filtro de pesquisa." }),
 		})
 		.optional()
 		.nullable(),
 	id: z
 		.string({
-			invalid_type_error: "Tipo não válido para ID.",
+			error: zodTypeError({ invalidType: "Tipo não válido para ID." }),
 		})
 		.optional()
 		.nullable(),
@@ -166,8 +167,7 @@ const createCertificationHandler: NextApiHandler<TCreateCertificationOutput> = a
 
 const UpdateCertificationInputSchema = z.object({
 	certificationId: z.string({
-		invalid_type_error: "Tipo não válido para ID da certificação.",
-		required_error: "ID da certificação não informado.",
+		error: zodTypeError({ required: "ID da certificação não informado.", invalidType: "Tipo não válido para ID da certificação." }),
 	}),
 	certification: CertificationSchema.omit({
 		autor: true,
@@ -182,15 +182,13 @@ const UpdateCertificationInputSchema = z.object({
 			}),
 			_id: z
 				.string({
-					invalid_type_error: "Tipo não válido para ID da referência da certificação.",
-					required_error: "ID da referência da certificação não informado.",
+					error: zodTypeError({ required: "ID da referência da certificação não informado.", invalidType: "Tipo não válido para ID da referência da certificação." }),
 				})
 				.optional()
 				.nullable(),
 			deletar: z
 				.boolean({
-					required_error: "Deletar a referência da certificação não informado.",
-					invalid_type_error: "Tipo não válido para a deletar a referência da certificação.",
+					error: zodTypeError({ required: "Deletar a referência da certificação não informado.", invalidType: "Tipo não válido para a deletar a referência da certificação." }),
 				})
 				.optional()
 				.nullable(),

@@ -10,22 +10,23 @@ import createHttpError from "http-errors";
 import { type Collection, type Filter, ObjectId, type WithId } from "mongodb";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const dynamic = "force-dynamic";
 
 const GeneralQueryParamsSchema = z.object({
 	after: z
-		.string({ required_error: "Parâmetros de período inválidos.", invalid_type_error: "Parâmetros de período inválidos." })
+		.string({ error: zodTypeError({ required: "Parâmetros de período inválidos.", invalidType: "Parâmetros de período inválidos." }) })
 		.datetime({ message: "Parâmetros de período inválidos." }),
 	before: z
-		.string({ required_error: "Parâmetros de período inválidos.", invalid_type_error: "Parâmetros de período inválidos." })
+		.string({ error: zodTypeError({ required: "Parâmetros de período inválidos.", invalidType: "Parâmetros de período inválidos." }) })
 		.datetime({ message: "Parâmetros de período inválidos." }),
-	sellers: z.string({ invalid_type_error: "Tipo não válido para os vendedores." }).optional().nullable(),
-	serviceTypes: z.string({ invalid_type_error: "Tipo não válido para os tipos de serviço." }).optional().nullable(),
+	sellers: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os vendedores." }) }).optional().nullable(),
+	serviceTypes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para os tipos de serviço." }) }).optional().nullable(),
 });
 
 const ProjectIdQueryParamsSchema = z.object({
-	projectId: z.string({ required_error: "ID do projeto é obrigatório.", invalid_type_error: "ID do projeto é obrigatório." }),
+	projectId: z.string({ error: zodTypeError({ required: "ID do projeto é obrigatório.", invalidType: "ID do projeto é obrigatório." }) }),
 });
 
 const GetComissionDataQueryParamsSchema = z.union([GeneralQueryParamsSchema, ProjectIdQueryParamsSchema]);

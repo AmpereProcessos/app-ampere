@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 const TechnicalAnalysisMeasurementTypeEnumSchema = z.enum([
 	// Físicas
 	"COMPRIMENTO",
@@ -29,86 +30,72 @@ export type TTechnicalAnalysisResultAvaliationLabelEnum = z.infer<typeof Technic
 
 export const TechnicalAnalysisMetadataSolarSchema = z.object({
 	potenciaTotalModulos: z.number({
-		required_error: "Potência total dos módulos não informada.",
-		invalid_type_error: "Tipo não válido para a potência total dos módulos.",
+		error: zodTypeError({ required: "Potência total dos módulos não informada.", invalidType: "Tipo não válido para a potência total dos módulos." }),
 	}),
 	potenciaTotalInversores: z.number({
-		required_error: "Potência total dos inversores não informada.",
-		invalid_type_error: "Tipo não válido para a potência total dos inversores.",
+		error: zodTypeError({ required: "Potência total dos inversores não informada.", invalidType: "Tipo não válido para a potência total dos inversores." }),
 	}),
 	modulos: z.array(
 		z.object({
 			ativoFisicoId: z.string({
-				required_error: "ID do ativo físico não informado.",
-				invalid_type_error: "Tipo não válido para o ID do ativo físico.",
+				error: zodTypeError({ required: "ID do ativo físico não informado.", invalidType: "Tipo não válido para o ID do ativo físico." }),
 			}),
 			quantidade: z.number({
-				required_error: "Quantidade de módulos não informada.",
-				invalid_type_error: "Tipo não válido para a quantidade de módulos.",
+				error: zodTypeError({ required: "Quantidade de módulos não informada.", invalidType: "Tipo não válido para a quantidade de módulos." }),
 			}),
 			fabricante: z.string({
-				required_error: "Fabricante não informado.",
-				invalid_type_error: "Tipo não válido para o fabricante.",
+				error: zodTypeError({ required: "Fabricante não informado.", invalidType: "Tipo não válido para o fabricante." }),
 			}),
 			modelo: z.string({
-				required_error: "Modelo não informado.",
-				invalid_type_error: "Tipo não válido para o modelo.",
+				error: zodTypeError({ required: "Modelo não informado.", invalidType: "Tipo não válido para o modelo." }),
 			}),
 			potencia: z.number({
-				required_error: "Potência do módulo não informada.",
-				invalid_type_error: "Tipo não válido para a potência do módulo.",
+				error: zodTypeError({ required: "Potência do módulo não informada.", invalidType: "Tipo não válido para a potência do módulo." }),
 			}),
 			orientacao: z.string({
-				required_error: "Orientação não informada.",
-				invalid_type_error: "Tipo não válido para a orientação.",
+				error: zodTypeError({ required: "Orientação não informada.", invalidType: "Tipo não válido para a orientação." }),
 			}),
 		}),
 	),
 	analiseAnual: z.array(
 		z.object({
-			mes: z.number({ required_error: "Mês não informado.", invalid_type_error: "Tipo não válido para o mês." }),
+			mes: z.number({ error: zodTypeError({ required: "Mês não informado.", invalidType: "Tipo não válido para o mês." }) }),
 			fator: z.number({
-				required_error: "Fator de geração do mês não informado.",
-				invalid_type_error: "Tipo não válido para o fator de geração do mês.",
+				error: zodTypeError({ required: "Fator de geração do mês não informado.", invalidType: "Tipo não válido para o fator de geração do mês." }),
 			}),
-			geracao: z.number({ required_error: "Geração do mês não informada.", invalid_type_error: "Tipo não válido para a geração do mês." }),
+			geracao: z.number({ error: zodTypeError({ required: "Geração do mês não informada.", invalidType: "Tipo não válido para a geração do mês." }) }),
 			geracaoIdeal: z
 				.number({
-					required_error: "Geração ideal do mês não informada.",
-					invalid_type_error: "Tipo não válido para a geração ideal do mês.",
+					error: zodTypeError({ required: "Geração ideal do mês não informada.", invalidType: "Tipo não válido para a geração ideal do mês." }),
 				})
 				.optional()
 				.nullable(),
-			consumo: z.number({ required_error: "Consumo do mês não informado.", invalid_type_error: "Tipo não válido para o consumo do mês." }),
+			consumo: z.number({ error: zodTypeError({ required: "Consumo do mês não informado.", invalidType: "Tipo não válido para o consumo do mês." }) }),
 		}),
 	),
 	arquivos: z.object({
 		desenhoTelhado: z.object({
 			url: z
 				.string({
-					required_error: "URL do desenho do telhado não informada.",
-					invalid_type_error: "Tipo não válido para a URL do desenho do telhado.",
+					error: zodTypeError({ required: "URL do desenho do telhado não informada.", invalidType: "Tipo não válido para a URL do desenho do telhado." }),
 				})
 				.optional()
 				.nullable(),
 			idArquivoReferencia: z
 				.string({
-					required_error: "ID do arquivo de referência do desenho do telhado não informado.",
-					invalid_type_error: "Tipo não válido para o ID do arquivo de referência do desenho do telhado.",
+					error: zodTypeError({ required: "ID do arquivo de referência do desenho do telhado não informado.", invalidType: "Tipo não válido para o ID do arquivo de referência do desenho do telhado." }),
 				})
 				.optional()
 				.nullable(),
 			tamanho: z
 				.number({
-					required_error: "Tamanho do arquivo não informado.",
-					invalid_type_error: "Tipo não válido para o tamanho do arquivo.",
+					error: zodTypeError({ required: "Tamanho do arquivo não informado.", invalidType: "Tipo não válido para o tamanho do arquivo." }),
 				})
 				.optional()
 				.nullable(),
 			formato: z
 				.string({
-					required_error: "Formato do arquivo não informado.",
-					invalid_type_error: "Tipo não válido para o formato do arquivo.",
+					error: zodTypeError({ required: "Formato do arquivo não informado.", invalidType: "Tipo não válido para o formato do arquivo." }),
 				})
 				.optional()
 				.nullable(),
@@ -116,29 +103,25 @@ export const TechnicalAnalysisMetadataSolarSchema = z.object({
 		diagramaUnifilar: z.object({
 			url: z
 				.string({
-					required_error: "URL do diagrama unifilar não informada.",
-					invalid_type_error: "Tipo não válido para a URL do diagrama unifilar.",
+					error: zodTypeError({ required: "URL do diagrama unifilar não informada.", invalidType: "Tipo não válido para a URL do diagrama unifilar." }),
 				})
 				.optional()
 				.nullable(),
 			idArquivoReferencia: z
 				.string({
-					required_error: "ID do arquivo de referência do diagrama unifilar não informado.",
-					invalid_type_error: "Tipo não válido para o ID do arquivo de referência do diagrama unifilar.",
+					error: zodTypeError({ required: "ID do arquivo de referência do diagrama unifilar não informado.", invalidType: "Tipo não válido para o ID do arquivo de referência do diagrama unifilar." }),
 				})
 				.optional()
 				.nullable(),
 			tamanho: z
 				.number({
-					required_error: "Tamanho do arquivo não informado.",
-					invalid_type_error: "Tipo não válido para o tamanho do arquivo.",
+					error: zodTypeError({ required: "Tamanho do arquivo não informado.", invalidType: "Tipo não válido para o tamanho do arquivo." }),
 				})
 				.optional()
 				.nullable(),
 			formato: z
 				.string({
-					required_error: "Formato do arquivo não informado.",
-					invalid_type_error: "Tipo não válido para o formato do arquivo.",
+					error: zodTypeError({ required: "Formato do arquivo não informado.", invalidType: "Tipo não válido para o formato do arquivo." }),
 				})
 				.optional()
 				.nullable(),
@@ -153,257 +136,210 @@ export type TTechnicalAnalysisMetadata = z.infer<typeof TechnicalAnalysisMetadat
 
 const TechnicalAnalysisSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	clienteId: z.string({
-		required_error: "ID de referência do cliente não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do cliente.",
+		error: zodTypeError({ required: "ID de referência do cliente não informado.", invalidType: "Tipo não válido para o ID de referência do cliente." }),
 	}),
-	propostaVendaId: z.string({ invalid_type_error: "Tipo não válido para o ID de referência da proposta." }).optional().nullable(),
-	vendaId: z.string({ invalid_type_error: "Tipo não válido para o ID de referência da venda." }).optional().nullable(),
-	projetoId: z.string({ invalid_type_error: "Tipo não válido para o ID de referência do projeto." }).optional().nullable(),
+	propostaVendaId: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de referência da proposta." }) }).optional().nullable(),
+	vendaId: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de referência da venda." }) }).optional().nullable(),
+	projetoId: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de referência do projeto." }) }).optional().nullable(),
 	indexador: z.number({
-		required_error: "Indexador não informado.",
-		invalid_type_error: "Tipo não válido para o indexador.",
+		error: zodTypeError({ required: "Indexador não informado.", invalidType: "Tipo não válido para o indexador." }),
 	}),
 	titulo: z.string({
-		required_error: "Título não informado.",
-		invalid_type_error: "Tipo não válido para o título.",
+		error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para o título." }),
 	}),
-	anotacoes: z.string({ invalid_type_error: "Tipo não válido para anotações." }).optional().nullable(),
+	anotacoes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para anotações." }) }).optional().nullable(),
 	status: z.string({
-		required_error: "Status não informado.",
-		invalid_type_error: "Tipo não válido para o status.",
+		error: zodTypeError({ required: "Status não informado.", invalidType: "Tipo não válido para o status." }),
 	}),
-	localizacaoCep: z.string({ invalid_type_error: "Tipo não válido para CEP." }).optional().nullable(),
-	localizacaoUf: z.string({ invalid_type_error: "Tipo não válido para UF." }).optional().nullable(),
-	localizacaoCidade: z.string({ invalid_type_error: "Tipo não válido para cidade." }).optional().nullable(),
-	localizacaoBairro: z.string({ invalid_type_error: "Tipo não válido para bairro." }).optional().nullable(),
-	localizacaoLogradouro: z.string({ invalid_type_error: "Tipo não válido para logradouro." }).optional().nullable(),
-	localizacaoNumero: z.string({ invalid_type_error: "Tipo não válido para número." }).optional().nullable(),
-	localizacaoComplemento: z.string({ invalid_type_error: "Tipo não válido para complemento." }).optional().nullable(),
-	localizacaoLatitude: z.string({ invalid_type_error: "Tipo não válido para latitude." }).optional().nullable(),
-	localizacaoLongitude: z.string({ invalid_type_error: "Tipo não válido para longitude." }).optional().nullable(),
-	dataPrevisaoEfetivacao: z.date({ invalid_type_error: "Tipo não válido para data de efetivação." }).optional().nullable(),
-	dataEfetivacao: z.date({ invalid_type_error: "Tipo não válido para data de efetivação." }).optional().nullable(),
-	dataInsercao: z.date({ invalid_type_error: "Tipo não válido para data de inserção." }).optional(),
+	localizacaoCep: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para CEP." }) }).optional().nullable(),
+	localizacaoUf: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para UF." }) }).optional().nullable(),
+	localizacaoCidade: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para cidade." }) }).optional().nullable(),
+	localizacaoBairro: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para bairro." }) }).optional().nullable(),
+	localizacaoLogradouro: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para logradouro." }) }).optional().nullable(),
+	localizacaoNumero: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para número." }) }).optional().nullable(),
+	localizacaoComplemento: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para complemento." }) }).optional().nullable(),
+	localizacaoLatitude: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para latitude." }) }).optional().nullable(),
+	localizacaoLongitude: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para longitude." }) }).optional().nullable(),
+	dataPrevisaoEfetivacao: z.date({ error: zodTypeError({ invalidType: "Tipo não válido para data de efetivação." }) }).optional().nullable(),
+	dataEfetivacao: z.date({ error: zodTypeError({ invalidType: "Tipo não válido para data de efetivação." }) }).optional().nullable(),
+	dataInsercao: z.date({ error: zodTypeError({ invalidType: "Tipo não válido para data de inserção." }) }).optional(),
 	metadados: TechnicalAnalysisMetadataSchema.optional().nullable(),
 	autorId: z.string({
-		required_error: "ID de referência do autor não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do autor.",
+		error: zodTypeError({ required: "ID de referência do autor não informado.", invalidType: "Tipo não válido para o ID de referência do autor." }),
 	}),
 });
 
 const TechnicalAnalysisExternalReferenceSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	titulo: z.string({
-		required_error: "Título não informado.",
-		invalid_type_error: "Tipo não válido para o título.",
+		error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para o título." }),
 	}),
 	url: z.string({
-		required_error: "URL não informada.",
-		invalid_type_error: "Tipo não válido para a URL.",
+		error: zodTypeError({ required: "URL não informada.", invalidType: "Tipo não válido para a URL." }),
 	}),
 	autorId: z.string({
-		required_error: "ID de referência do autor não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do autor.",
+		error: zodTypeError({ required: "ID de referência do autor não informado.", invalidType: "Tipo não válido para o ID de referência do autor." }),
 	}),
 });
 
 const TechnicalAnalysisAnalystSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	usuarioId: z.string({
-		required_error: "ID de referência do usuário não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do usuário.",
+		error: zodTypeError({ required: "ID de referência do usuário não informado.", invalidType: "Tipo não válido para o ID de referência do usuário." }),
 	}),
 });
 
 const TechnicalAnalysisConditionMetadataSchema = z.object({
-	tipo: z.string({ required_error: "Tipo de metadados não informado." }).optional().nullable(),
+	tipo: z.string({ error: zodTypeError({ required: "Tipo de metadados não informado." }) }).optional().nullable(),
 	dados: z.array(
 		z.object({
-			titulo: z.string({ required_error: "Título do metadado não informado.", invalid_type_error: "Tipo não válido para o título do metadado." }),
+			titulo: z.string({ error: zodTypeError({ required: "Título do metadado não informado.", invalidType: "Tipo não válido para o título do metadado." }) }),
 			identificador: z.string({
-				required_error: "Identificador do metadado não informado.",
-				invalid_type_error: "Tipo não válido para o identificador do metadado.",
+				error: zodTypeError({ required: "Identificador do metadado não informado.", invalidType: "Tipo não válido para o identificador do metadado." }),
 			}),
-			valor: z.string({ required_error: "Valor do metadado não informado.", invalid_type_error: "Tipo não válido para o valor do metadado." }),
+			valor: z.string({ error: zodTypeError({ required: "Valor do metadado não informado.", invalidType: "Tipo não válido para o valor do metadado." }) }),
 		}),
 	),
 });
 export type TTechnicalAnalysisConditionMetadata = z.infer<typeof TechnicalAnalysisConditionMetadataSchema>;
 const TechnicalAnalysisConditionSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	titulo: z.string({
-		required_error: "Título não informado.",
-		invalid_type_error: "Tipo não válido para o título.",
+		error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para o título." }),
 	}),
-	observacoes: z.string({ invalid_type_error: "Tipo não válido para observações." }).optional().nullable(),
+	observacoes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para observações." }) }).optional().nullable(),
 	metadata: TechnicalAnalysisConditionMetadataSchema,
 });
 
 const TechnicalAnalysisMeasurementSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	tipo: TechnicalAnalysisMeasurementTypeEnumSchema,
 	titulo: z.string({
-		required_error: "Título não informado.",
-		invalid_type_error: "Tipo não válido para o título.",
+		error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para o título." }),
 	}),
 	identificador: z.string({
-		required_error: "Identificador não informado.",
-		invalid_type_error: "Tipo não válido para o identificador.",
+		error: zodTypeError({ required: "Identificador não informado.", invalidType: "Tipo não válido para o identificador." }),
 	}),
 	valor: z.string({
-		required_error: "Valor não informado.",
-		invalid_type_error: "Tipo não válido para o valor.",
+		error: zodTypeError({ required: "Valor não informado.", invalidType: "Tipo não válido para o valor." }),
 	}),
 	unidade: z.string({
-		required_error: "Unidade não informada.",
-		invalid_type_error: "Tipo não válido para a unidade.",
+		error: zodTypeError({ required: "Unidade não informada.", invalidType: "Tipo não válido para a unidade." }),
 	}),
-	observacoes: z.string({ invalid_type_error: "Tipo não válido para observações." }).optional().nullable(),
+	observacoes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para observações." }) }).optional().nullable(),
 });
 
 const TechnicalAnalysisLocationSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	titulo: z.string({
-		required_error: "Título não informado.",
-		invalid_type_error: "Tipo não válido para o título.",
+		error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para o título." }),
 	}),
 	identificador: z.string({
-		required_error: "Identificador não informado.",
-		invalid_type_error: "Tipo não válido para o identificador.",
+		error: zodTypeError({ required: "Identificador não informado.", invalidType: "Tipo não válido para o identificador." }),
 	}),
 	local: z.string({
-		required_error: "Local não informado.",
-		invalid_type_error: "Tipo não válido para o local.",
+		error: zodTypeError({ required: "Local não informado.", invalidType: "Tipo não válido para o local." }),
 	}),
-	coordenadasLatitude: z.string({ invalid_type_error: "Tipo não válido para latitude." }).optional().nullable(),
-	coordenadasLongitude: z.string({ invalid_type_error: "Tipo não válido para longitude." }).optional().nullable(),
+	coordenadasLatitude: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para latitude." }) }).optional().nullable(),
+	coordenadasLongitude: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para longitude." }) }).optional().nullable(),
 });
 
 const TechnicalAnalysisResultCostSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
-	propostaVendaItemPrecoId: z.string({ invalid_type_error: "Tipo não válido para o ID do item preço da proposta de venda." }).optional().nullable(),
+	propostaVendaItemPrecoId: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do item preço da proposta de venda." }) }).optional().nullable(),
 	nome: z.string({
-		required_error: "Título não informado.",
-		invalid_type_error: "Tipo não válido para o título.",
+		error: zodTypeError({ required: "Título não informado.", invalidType: "Tipo não válido para o título." }),
 	}),
 	custo: z.number({
-		required_error: "Valor do custo não informado.",
-		invalid_type_error: "Tipo não válido para o valor do custo.",
+		error: zodTypeError({ required: "Valor do custo não informado.", invalidType: "Tipo não válido para o valor do custo." }),
 	}),
-	observacoes: z.string({ invalid_type_error: "Tipo não válido para observações." }).optional().nullable(),
+	observacoes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para observações." }) }).optional().nullable(),
 });
 
 const TechnicalAnalysisResultResourceSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
-	ativoFisicoId: z.string({ invalid_type_error: "Tipo não válido para o ID do ativo físico." }),
+	ativoFisicoId: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do ativo físico." }) }),
 	quantidade: z.number({
-		required_error: "Quantidade não informada.",
-		invalid_type_error: "Tipo não válido para a quantidade.",
+		error: zodTypeError({ required: "Quantidade não informada.", invalidType: "Tipo não válido para a quantidade." }),
 	}),
-	observacoes: z.string({ invalid_type_error: "Tipo não válido para observações." }).optional().nullable(),
-	dataInsercao: z.date({ invalid_type_error: "Tipo não válido para a data de inserção." }).optional(),
+	observacoes: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para observações." }) }).optional().nullable(),
+	dataInsercao: z.date({ error: zodTypeError({ invalidType: "Tipo não válido para a data de inserção." }) }).optional(),
 });
 
 const TechnicalAnalysisResultConclusionSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	titulo: z.string({
-		required_error: "Nome do custo não informado.",
-		invalid_type_error: "Tipo não válido para o nome do custo.",
+		error: zodTypeError({ required: "Nome do custo não informado.", invalidType: "Tipo não válido para o nome do custo." }),
 	}),
 	conteudo: z.string({
-		required_error: "Conteúdo não informado.",
-		invalid_type_error: "Tipo não válido para o conteúdo.",
+		error: zodTypeError({ required: "Conteúdo não informado.", invalidType: "Tipo não válido para o conteúdo." }),
 	}),
 	visibilidadeTecnica: z.boolean({
-		required_error: "Visibilidade técnica não informada.",
-		invalid_type_error: "Tipo não válido para a visibilidade técnica.",
+		error: zodTypeError({ required: "Visibilidade técnica não informada.", invalidType: "Tipo não válido para a visibilidade técnica." }),
 	}),
 	visibilidadePublica: z.boolean({
-		required_error: "Visibilidade pública não informada.",
-		invalid_type_error: "Tipo não válido para a visibilidade pública.",
+		error: zodTypeError({ required: "Visibilidade pública não informada.", invalidType: "Tipo não válido para a visibilidade pública." }),
 	}),
 	autorId: z.string({
-		required_error: "ID de referência do autor não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do autor.",
+		error: zodTypeError({ required: "ID de referência do autor não informado.", invalidType: "Tipo não válido para o ID de referência do autor." }),
 	}),
 });
 
 const TechnicalAnalysisResultAvaliationSchema = z.object({
 	parceiroId: z.string({
-		required_error: "ID de referência do parceiro não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência do parceiro.",
+		error: zodTypeError({ required: "ID de referência do parceiro não informado.", invalidType: "Tipo não válido para o ID de referência do parceiro." }),
 	}),
 	analiseTecnicaId: z.string({
-		required_error: "ID de referência da análise técnica não informado.",
-		invalid_type_error: "Tipo não válido para o ID de referência da análise técnica.",
+		error: zodTypeError({ required: "ID de referência da análise técnica não informado.", invalidType: "Tipo não válido para o ID de referência da análise técnica." }),
 	}),
 	item: z.string({
-		required_error: "Item não informado.",
-		invalid_type_error: "Tipo não válido para o item.",
+		error: zodTypeError({ required: "Item não informado.", invalidType: "Tipo não válido para o item." }),
 	}),
 	valor: z.string({
-		required_error: "Valor não informado.",
-		invalid_type_error: "Tipo não válido para o valor.",
+		error: zodTypeError({ required: "Valor não informado.", invalidType: "Tipo não válido para o valor." }),
 	}),
 	rotulo: TechnicalAnalysisResultAvaliationLabelEnumSchema,
 });

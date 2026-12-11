@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ObjectId } from "mongodb";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ModuleSchema = z.object({
 	id: z.union([z.string(), z.number()]),
@@ -61,7 +62,7 @@ export const GeneralSolarSystemProposeSchema = z.object({
 		fornecedor: z.string(),
 		preco: z.number(),
 	}),
-	precificacao: z.record(PricingItemSchema),
+	precificacao: z.record(z.string(), PricingItemSchema),
 	linkArquivo: z.string().optional().nullable(),
 	potenciaPico: z.number().optional().nullable(),
 	valorProposta: z.number().optional().nullable(),
@@ -73,97 +74,80 @@ export const GeneralSolarSystemProposeSchema = z.object({
 	dataInsercao: z.string().datetime(),
 });
 export const InsertSolarSystemProposeSchema = z.object({
-	nome: z.string({ required_error: "Nome da proposta não fornecido.", invalid_type_error: "Tipo não válido para o nome da proposta." }),
+	nome: z.string({ error: zodTypeError({ required: "Nome da proposta não fornecido.", invalidType: "Tipo não válido para o nome da proposta." }) }),
 	template: z.string({
-		required_error: "Template não fornecido.",
-		invalid_type_error: "Tipo não válido para template da proposta.",
+		error: zodTypeError({ required: "Template não fornecido.", invalidType: "Tipo não válido para template da proposta." }),
 	}),
 	projeto: z.object({
 		nome: z.string({
-			required_error: "Nome de referência do projeto não fornecido.",
-			invalid_type_error: "Tipo não válido para o nome de referência de projeto.",
+			error: zodTypeError({ required: "Nome de referência do projeto não fornecido.", invalidType: "Tipo não válido para o nome de referência de projeto." }),
 		}),
 		id: z.string({
-			required_error: "ID de referência do projeto não fornecido.",
-			invalid_type_error: "Tipo não válido para o ID de referência do projeto.",
+			error: zodTypeError({ required: "ID de referência do projeto não fornecido.", invalidType: "Tipo não válido para o ID de referência do projeto." }),
 		}),
 	}),
 	premissas: z.object({
 		consumoEnergiaMensal: z.number({
-			required_error: "Premissa de consumo de energia não fornecido.",
-			invalid_type_error: "Tipo não válido para a premissa de consumo de energia.",
+			error: zodTypeError({ required: "Premissa de consumo de energia não fornecido.", invalidType: "Tipo não válido para a premissa de consumo de energia." }),
 		}),
 		fatorSimultaneidade: z.number({
-			required_error: "Premissa de fator de simultaneidade não fornecido.",
-			invalid_type_error: "Tipo não válido para a premissa de fator de simultaneidade.",
+			error: zodTypeError({ required: "Premissa de fator de simultaneidade não fornecido.", invalidType: "Tipo não válido para a premissa de fator de simultaneidade." }),
 		}),
 		distribuidora: z.string({
-			required_error: "Premissa de distribuidora de energia não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de distribuidora de energia.",
+			error: zodTypeError({ required: "Premissa de distribuidora de energia não fornecida.", invalidType: "Tipo não válido para a premissa de distribuidora de energia." }),
 		}),
 		subgrupo: z
 			.string({
-				required_error: "Premissa de subgrupo de tarifa não fornecida.",
-				invalid_type_error: "Tipo não válido para a premissa de subgrupo de tarifa.",
+				error: zodTypeError({ required: "Premissa de subgrupo de tarifa não fornecida.", invalidType: "Tipo não válido para a premissa de subgrupo de tarifa." }),
 			})
 			.optional()
 			.nullable(),
 		tarifaEnergia: z.number({
-			required_error: "Premissa de tarifa de energia não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de tarifa de energia.",
+			error: zodTypeError({ required: "Premissa de tarifa de energia não fornecida.", invalidType: "Tipo não válido para a premissa de tarifa de energia." }),
 		}),
 		tarifaTUSD: z.number({
-			required_error: "Premissa de tarifa de fio B não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de tarifa de fio B.",
+			error: zodTypeError({ required: "Premissa de tarifa de fio B não fornecida.", invalidType: "Tipo não válido para a premissa de tarifa de fio B." }),
 		}),
 		tensaoRede: z.string({
-			required_error: "Premissa de tensão de rede não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de tensão de rede.",
+			error: zodTypeError({ required: "Premissa de tensão de rede não fornecida.", invalidType: "Tipo não válido para a premissa de tensão de rede." }),
 		}),
 		fase: z.string({
-			required_error: "Premissa de fase de distribuição não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de fase de distribuição.",
+			error: zodTypeError({ required: "Premissa de fase de distribuição não fornecida.", invalidType: "Tipo não válido para a premissa de fase de distribuição." }),
 		}),
 		tipoEstrutura: z.string({
-			required_error: "Premissa de tipo de estrutura não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de tipo de estrutura.",
+			error: zodTypeError({ required: "Premissa de tipo de estrutura não fornecida.", invalidType: "Tipo não válido para a premissa de tipo de estrutura." }),
 		}),
 		orientacao: z.string({
-			required_error: "Premissa de orientação não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de orientação.",
+			error: zodTypeError({ required: "Premissa de orientação não fornecida.", invalidType: "Tipo não válido para a premissa de orientação." }),
 		}),
 		distancia: z.number({
-			required_error: "Premissa de distância não fornecida.",
-			invalid_type_error: "Tipo não válido para a premissa de distância.",
+			error: zodTypeError({ required: "Premissa de distância não fornecida.", invalidType: "Tipo não válido para a premissa de distância." }),
 		}),
 	}),
 	kit: z.object({
 		kitId: z.array(z.string()).min(1, "Adicione ao menos um kit."),
-		tipo: z.union([z.literal("TRADICIONAL"), z.literal("PROMOCIONAL")], { required_error: "Tipo do kit não fornecido." }),
-		nome: z.string({ required_error: "Nome do kit não fornecido.", invalid_type_error: "Tipo não válido para o nome do kit." }),
-		topologia: z.string({ required_error: "Topologia do kit não fornecida.", invalid_type_error: "Tipo não válido para a topologia do kit." }),
+		tipo: z.union([z.literal("TRADICIONAL"), z.literal("PROMOCIONAL")], { error: zodTypeError({ required: "Tipo do kit não fornecido." }) }),
+		nome: z.string({ error: zodTypeError({ required: "Nome do kit não fornecido.", invalidType: "Tipo não válido para o nome do kit." }) }),
+		topologia: z.string({ error: zodTypeError({ required: "Topologia do kit não fornecida.", invalidType: "Tipo não válido para a topologia do kit." }) }),
 		modulos: z.array(ModuleSchema, {
-			required_error: "Informações sobre os módulos não fornecidas.",
-			invalid_type_error: "Tipo não válido para informações de módulos.",
+			error: zodTypeError({ required: "Informações sobre os módulos não fornecidas.", invalidType: "Tipo não válido para informações de módulos." }),
 		}),
 		inversores: z.array(InverterSchema, {
-			required_error: "Informações sobre os inversores não fornecida.",
-			invalid_type_error: "Tipo não válido para as informações dos inversores.",
+			error: zodTypeError({ required: "Informações sobre os inversores não fornecida.", invalidType: "Tipo não válido para as informações dos inversores." }),
 		}),
-		fornecedor: z.string({ required_error: "Fornecedor não fornecido.", invalid_type_error: "Tipo não válido para o fornecedor." }),
-		preco: z.number({ required_error: "Preço do kit não fornecido.", invalid_type_error: "Tipo não válido para o preço do kit." }),
+		fornecedor: z.string({ error: zodTypeError({ required: "Fornecedor não fornecido.", invalidType: "Tipo não válido para o fornecedor." }) }),
+		preco: z.number({ error: zodTypeError({ required: "Preço do kit não fornecido.", invalidType: "Tipo não válido para o preço do kit." }) }),
 	}),
-	precificacao: z.record(PricingItemSchema),
-	linkArquivo: z.string({ invalid_type_error: "Tipo não válido para o link do arquivo." }).optional().nullable(),
-	potenciaPico: z.number({ invalid_type_error: "Tipo não válido para a potência pico." }).optional().nullable(),
-	valorProposta: z.number({ invalid_type_error: "Tipo não válido para o valor da proposta." }).optional().nullable(),
+	precificacao: z.record(z.string(), PricingItemSchema),
+	linkArquivo: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o link do arquivo." }) }).optional().nullable(),
+	potenciaPico: z.number({ error: zodTypeError({ invalidType: "Tipo não válido para a potência pico." }) }).optional().nullable(),
+	valorProposta: z.number({ error: zodTypeError({ invalidType: "Tipo não válido para o valor da proposta." }) }).optional().nullable(),
 	autor: z.object({
 		id: z.string({
-			required_error: "ID de referência do autor não fornecido.",
-			invalid_type_error: "Tipo não válido para o ID de referência do autor.",
+			error: zodTypeError({ required: "ID de referência do autor não fornecido.", invalidType: "Tipo não válido para o ID de referência do autor." }),
 		}),
-		nome: z.string({ required_error: "Nome do autor não fornecido.", invalid_type_error: "Tipo n]ao válido para o nome do autor." }),
-		avatar_url: z.string({ invalid_type_error: "Tipo não válido para o avatar o autor." }).optional().nullable(),
+		nome: z.string({ error: zodTypeError({ required: "Nome do autor não fornecido.", invalidType: "Tipo n]ao válido para o nome do autor." }) }),
+		avatar_url: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o avatar o autor." }) }).optional().nullable(),
 	}),
 	dataInsercao: z.string().datetime(),
 });
@@ -198,7 +182,7 @@ export const SolarSystemProposeEntitySchema = z.object({
 		fornecedor: z.string(),
 		preco: z.number(),
 	}),
-	precificacao: z.record(PricingItemSchema),
+	precificacao: z.record(z.string(), PricingItemSchema),
 	linkArquivo: z.string().optional().nullable(),
 	potenciaPico: z.number().optional().nullable(),
 	valorProposta: z.number().optional().nullable(),

@@ -239,7 +239,7 @@ export default apiHandler({
 //       if (!changes) throw new createHttpError.BadRequest('Objeto de mudanças não fornecido.')
 //       if (!id || typeof id != 'string') throw new createHttpError.BadRequest('ID inválido.')
 
-//       const dbResponse = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...changes } })
+//       const dbResponse = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...changes } })
 //       res.json(dbResponse)
 //     } catch (error) {
 //       errorHandler(error, res)

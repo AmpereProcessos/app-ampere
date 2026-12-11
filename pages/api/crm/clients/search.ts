@@ -6,12 +6,13 @@ import connectToCRMDatabase from "@/utils/services/mongodb/crm/main";
 import type { Filter } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetClientsSearchInputSchema = z.object({
-	page: z.string({ invalid_type_error: "Tipo não válido para páginação." }).transform((val) => Number(val)),
-	search: z.string({ invalid_type_error: "Tipo não válido para filtro de pesquisa." }).optional().nullable(),
+	page: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para páginação." }) }).transform((val) => Number(val)),
+	search: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para filtro de pesquisa." }) }).optional().nullable(),
 	onlyValidPhones: z
-		.string({ invalid_type_error: "Tipo não válido para filtro de telefones válidos." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para filtro de telefones válidos." }) })
 		.optional()
 		.nullable()
 		.transform((val) => val === "true"),

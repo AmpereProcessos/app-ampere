@@ -7,6 +7,7 @@ import { appRouterApiHandler, type UnwrapAppRouterNextResponse } from "@/utils/a
 import { PosVendaCallSchema, type TPosVendaCall, type TPosVendaCallDTO } from "@/utils/schemas/pos-venda-calls";
 import connectToCallsDatabase from "@/utils/services/mongodb/calls";
 import { getValidCurrentSessionUncached } from "@/lib/authentication/session";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const dynamic = "force-dynamic";
 
@@ -14,38 +15,33 @@ export const dynamic = "force-dynamic";
 const GetAllPosVendaCallsQueryParamsSchema = z.object({
 	search: z
 		.string({
-			required_error: "Pesquisa é obrigatória",
-			invalid_type_error: "Pesquisa deve ser uma string",
+			error: zodTypeError({ required: "Pesquisa é obrigatória", invalidType: "Pesquisa deve ser uma string" }),
 		})
 		.optional()
 		.nullable(),
 	periodAfter: z
 		.string({
-			required_error: "Data de início é obrigatória",
-			invalid_type_error: "Data de início deve ser uma string",
+			error: zodTypeError({ required: "Data de início é obrigatória", invalidType: "Data de início deve ser uma string" }),
 		})
 		.datetime({ message: "Data de início deve ser uma data válida" })
 		.optional()
 		.nullable(),
 	periodBefore: z
 		.string({
-			required_error: "Data de fim é obrigatória",
-			invalid_type_error: "Data de fim deve ser uma string",
+			error: zodTypeError({ required: "Data de fim é obrigatória", invalidType: "Data de fim deve ser uma string" }),
 		})
 		.datetime({ message: "Data de fim deve ser uma data válida" })
 		.optional()
 		.nullable(),
 	periodField: z
 		.enum(["dataInsercao", "dataEfetivacao"], {
-			required_error: "Campo de período é obrigatório",
-			invalid_type_error: "Campo de período deve ser uma string",
+			error: zodTypeError({ required: "Campo de período é obrigatório", invalidType: "Campo de período deve ser uma string" }),
 		})
 		.optional()
 		.nullable(),
 	ongoingOnly: z
 		.enum(["true", "false"], {
-			required_error: "Campo de período é obrigatório",
-			invalid_type_error: "Campo de período deve ser uma string",
+			error: zodTypeError({ required: "Campo de período é obrigatório", invalidType: "Campo de período deve ser uma string" }),
 		})
 		.optional()
 		.nullable(),
@@ -53,8 +49,7 @@ const GetAllPosVendaCallsQueryParamsSchema = z.object({
 
 const GetPosVendaCallByIdQueryParamsSchema = z.object({
 	id: z.string({
-		required_error: "ID do chamado é obrigatório",
-		invalid_type_error: "ID do chamado deve ser uma string",
+		error: zodTypeError({ required: "ID do chamado é obrigatório", invalidType: "ID do chamado deve ser uma string" }),
 	}),
 });
 
@@ -74,8 +69,7 @@ export type TCreatePosVendaCallInput = z.infer<typeof CreatePosVendaCallInputSch
 // PUT Input Schema
 const UpdatePosVendaCallInputSchema = z.object({
 	id: z.string({
-		required_error: "ID do chamado é obrigatório",
-		invalid_type_error: "ID do chamado deve ser uma string",
+		error: zodTypeError({ required: "ID do chamado é obrigatório", invalidType: "ID do chamado deve ser uma string" }),
 	}),
 	call: PosVendaCallSchema.omit({
 		dataInsercao: true,
@@ -88,8 +82,7 @@ export type TUpdatePosVendaCallInput = z.infer<typeof UpdatePosVendaCallInputSch
 // DELETE Input Schema
 const DeletePosVendaCallInputSchema = z.object({
 	id: z.string({
-		required_error: "ID do chamado é obrigatório",
-		invalid_type_error: "ID do chamado deve ser uma string",
+		error: zodTypeError({ required: "ID do chamado é obrigatório", invalidType: "ID do chamado deve ser uma string" }),
 	}),
 });
 

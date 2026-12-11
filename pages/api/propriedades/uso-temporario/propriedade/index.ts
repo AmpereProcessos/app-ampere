@@ -5,11 +5,11 @@ import createHttpError from "http-errors";
 import { ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import { z } from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const TemporaryUsageByPropertyQueryParams = z.object({
 	openUsagePropertyId: z.string({
-		required_error: "ID da propriedade não informado.",
-		invalid_type_error: "Tipo não válido para o ID da propriedade.",
+		error: zodTypeError({ required: "ID da propriedade não informado.", invalidType: "Tipo não válido para o ID da propriedade." }),
 	}),
 });
 export type TTemporaryUsageByPropertyInput = z.infer<typeof TemporaryUsageByPropertyQueryParams>;

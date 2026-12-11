@@ -5,8 +5,8 @@ import { getExistingProducts } from "@/utils/schemas/crm/kits.schema";
 import { getProjectEquipment, isMaintenanceService, normalizeSystemTopology } from "@/lib/projects/equipment";
 import type { THomologation } from "@/utils/schemas/partial/homologation";
 import type { TProject, TProjectDTO } from "@/utils/schemas/projects";
-import axios from "axios";
 import dayjs from "dayjs";
+import { sendEmail } from "../email";
 import { createNotification } from "../mutation/notifications";
 import { fetchFileReferencesByHomologationId } from "../query/crm/file-references";
 import { fetchHomologationById } from "../query/crm/homologations";
@@ -30,19 +30,7 @@ type HandleSendEmailToCobrancasParams = {
 	contractName: string;
 };
 export async function handleSendEmailToCobrancas({ requestId, contractName }: HandleSendEmailToCobrancasParams) {
-	await axios.post("/api/integracao/email", {
-		emailTo: "contasareceber@ampereenergias.com.br", // amperecontasareceber@gmail.com
-		subject: "SOLICITAÇÃO DE CONTRATO",
-		message: `Olá, acabo de aprovar uma solicitação de contrato do cliente ${contractName}. Formulário disponível no link: https://app.ampereenergias.com.br/comercial/publicoFormulario/${requestId} . Desde já agradeço, Volts.`,
-		copy: [
-			"comercial@ampereenergias.com.br",
-			// 'adm02@ampereenergias.com.br',
-			// 'estagioadm@ampereenergias.com.br',
-			"estagioadmampere@outlook.com",
-			"amperecontasareceber@outlook.com",
-			"felipe.tadeu@ampereenergias.com.br",
-		],
-	});
+	await sendEmail({ kind: "SOLICITACAO_CONTRATO_APROVADA", nomeContrato: contractName, idSolicitacao: requestId });
 	return "Email enviado com sucesso !";
 }
 

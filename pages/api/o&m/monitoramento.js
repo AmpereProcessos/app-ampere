@@ -48,7 +48,7 @@ export default async function handler(req, res) {
 		let id = req.body._id;
 		let changes = { ...req.body };
 		delete changes._id;
-		var newObj = await collection.updateOne({ _id: ObjectId(id) }, { $set: { ...changes } });
+		var newObj = await collection.updateOne({ _id: new ObjectId(id) }, { $set: { ...changes } });
 		res.json("Alterações feitas!");
 	}
 }

@@ -10,12 +10,12 @@ import { type Filter, type WithId, type Collection, type Db, ObjectId } from "mo
 import { type NextApiHandler, type NextApiRequest, type NextApiResponse } from "next";
 import z from "zod";
 import createHttpError from "http-errors";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GetFinancialAccountsInputSchema = z.object({
   id: z
     .string({
-      required_error: "ID não informado.",
-      invalid_type_error: "Tipo inválido para o ID.",
+      error: zodTypeError({ required: "ID não informado.", invalidType: "Tipo inválido para o ID." }),
     })
     .optional()
     .nullable(),
@@ -205,8 +205,7 @@ const getFinancialAccountsRoute: NextApiHandler = async (
 
 const UpdateFinancialAccountInputSchema = z.object({
   accountId: z.string({
-    required_error: "ID da conta financeira não informado.",
-    invalid_type_error: "Tipo inválido para o ID da conta financeira.",
+    error: zodTypeError({ required: "ID da conta financeira não informado.", invalidType: "Tipo inválido para o ID da conta financeira." }),
   }),
   account: FinancialAccountsSchema,
 });

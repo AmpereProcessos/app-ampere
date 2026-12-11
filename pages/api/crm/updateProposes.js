@@ -15,12 +15,13 @@ export default async function handler(req, res) {
 			if (!changes || changes == {}) throw new createHttpError.BadRequest("Mudanças não especificadas.");
 
 			let newObj = await collection.findOneAndUpdate(
-				{ _id: ObjectId(proposeId) },
+				{ _id: new ObjectId(proposeId) },
 				{
 					$set: {
 						...changes,
 					},
 				},
+				{ includeResultMetadata: true },
 			);
 			res.json({ data: newObj });
 		} catch (error) {

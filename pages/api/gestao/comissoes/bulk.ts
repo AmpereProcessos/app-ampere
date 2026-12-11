@@ -6,30 +6,26 @@ import connectToDatabase from "@/utils/services/mongodb/projects";
 import { apiHandler, validateAuthenticationWithSession } from "@/utils/api";
 import type { NextApiRequest, NextApiResponse } from "next";
 import createHttpError from "http-errors";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const BulkUpdateProjectsComissionSchema = z.array(
 	z.object({
-		projectId: z.string({ required_error: "ID do projeto é obrigatório.", invalid_type_error: "ID do projeto é obrigatório." }),
+		projectId: z.string({ error: zodTypeError({ required: "ID do projeto é obrigatório.", invalidType: "ID do projeto é obrigatório." }) }),
 		comissionableValue: z.number({
-			required_error: "Valor comissionável é obrigatório.",
-			invalid_type_error: "Valor comissionável é obrigatório.",
+			error: zodTypeError({ required: "Valor comissionável é obrigatório.", invalidType: "Valor comissionável é obrigatório." }),
 		}),
 		sellerComissionPercentage: z.number({
-			required_error: "Porcentagem de comissão do vendedor é obrigatória.",
-			invalid_type_error: "Porcentagem de comissão do vendedor é obrigatória.",
+			error: zodTypeError({ required: "Porcentagem de comissão do vendedor é obrigatória.", invalidType: "Porcentagem de comissão do vendedor é obrigatória." }),
 		}),
 		insiderComissionPercentage: z.number({
-			required_error: "Porcentagem de comissão do insider é obrigatória.",
-			invalid_type_error: "Porcentagem de comissão do insider é obrigatória.",
+			error: zodTypeError({ required: "Porcentagem de comissão do insider é obrigatória.", invalidType: "Porcentagem de comissão do insider é obrigatória." }),
 		}),
 		comissionableItems: z.array(z.enum(ComissionableItems as [TComissionableItemsEnum, ...TComissionableItemsEnum[]])),
 		comissionDefined: z.boolean({
-			required_error: "Definição de comissão é obrigatória.",
-			invalid_type_error: "Definição de comissão é obrigatória.",
+			error: zodTypeError({ required: "Definição de comissão é obrigatória.", invalidType: "Definição de comissão é obrigatória." }),
 		}),
 		comissionPaid: z.boolean({
-			required_error: "Pagamento de comissão é obrigatório.",
-			invalid_type_error: "Pagamento de comissão é obrigatório.",
+			error: zodTypeError({ required: "Pagamento de comissão é obrigatório.", invalidType: "Pagamento de comissão é obrigatório." }),
 		}),
 	}),
 );

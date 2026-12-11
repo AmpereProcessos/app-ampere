@@ -85,7 +85,7 @@ export default async function handler(req, res) {
 					assinaturaContratada: false,
 					assinaturaValidador: false,
 				};
-				await collection.updateOne({ _id: ObjectId(projectId) }, { $set: { assinaturaDigital: digitalSignObject } });
+				await collection.updateOne({ _id: new ObjectId(projectId) }, { $set: { assinaturaDigital: digitalSignObject } });
 				const signerKey = createSignerResponse.signer.key;
 				const validator = "8cb69cac-4044-48fd-8ada-1d699f64bd1d";
 				const contractee = "06d287f1-ae2a-4e01-ba10-4ca31c944dd2";

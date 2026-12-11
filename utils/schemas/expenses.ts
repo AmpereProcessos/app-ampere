@@ -3,39 +3,34 @@ import { z } from "zod";
 import type { TProject, TProjectDTO } from "./projects";
 import { AuthorSchema } from "./users";
 import { ExpenseMetadataSchema } from "./labor-costs";
+import { zodTypeError } from "@/lib/zod-errors";
 
 export const ExpenseServiceOrderReferenceSchema = z.object({
 	id: z.string({
-		required_error: "ID da ordem de serviço não informado.",
-		invalid_type_error: "Tipo não válido para o ID da ordem de serviço.",
+		error: zodTypeError({ required: "ID da ordem de serviço não informado.", invalidType: "Tipo não válido para o ID da ordem de serviço." }),
 	}),
 	descricao: z.string({
-		required_error: "Descrição da ordem de serviço não informada.",
-		invalid_type_error: "Tipo não válido para a descrição da ordem de serviço.",
+		error: zodTypeError({ required: "Descrição da ordem de serviço não informada.", invalidType: "Tipo não válido para a descrição da ordem de serviço." }),
 	}),
 });
 
 const PaymentItemSchema = z.object({
 	titulo: z.string({
-		required_error: "Titulo do pagamento não informado.",
-		invalid_type_error: "Tipo não válido para o titulo do recebimento.",
+		error: zodTypeError({ required: "Titulo do pagamento não informado.", invalidType: "Tipo não válido para o titulo do recebimento." }),
 	}),
 	valor: z.number({
-		required_error: "Valor do item de pagamento não informado.",
-		invalid_type_error: "Tipo não válido para o item de pagamento.",
+		error: zodTypeError({ required: "Valor do item de pagamento não informado.", invalidType: "Tipo não válido para o item de pagamento." }),
 	}),
 	porcentagem: z.number({
-		required_error: "Porcentagem do item de pagamento não informado.",
-		invalid_type_error: "Tipo não válido para a porcentagem do item de pagamento.",
+		error: zodTypeError({ required: "Porcentagem do item de pagamento não informado.", invalidType: "Tipo não válido para a porcentagem do item de pagamento." }),
 	}),
 	dataPrevisaoPagamento: z
 		.string({
-			required_error: "Data de previsão de pagamento não informada.",
-			invalid_type_error: "Tipo não válido para data de previsão de pagamento.",
+			error: zodTypeError({ required: "Data de previsão de pagamento não informada.", invalidType: "Tipo não válido para data de previsão de pagamento." }),
 		})
 		.datetime({ message: "Tipo não válido para data de previsão pagamento." }),
 	dataPagamento: z
-		.string({ invalid_type_error: "Tipo não válido para data de pagamento." })
+		.string({ error: zodTypeError({ invalidType: "Tipo não válido para data de pagamento." }) })
 		.datetime({ message: "Tipo não válido para data de pagamento." })
 		.optional()
 		.nullable(),
@@ -44,27 +39,23 @@ const PaymentItemSchema = z.object({
 const ExpenseItemSchema = z.object({
 	idMaterial: z.string().optional().nullable(),
 	descricao: z.string({
-		required_error: "Descrição do item de despesa não fornecida.",
-		invalid_type_error: "TIpo não válido para a descrição do item de despesa.",
+		error: zodTypeError({ required: "Descrição do item de despesa não fornecida.", invalidType: "TIpo não válido para a descrição do item de despesa." }),
 	}),
 	unidade: z.string({
-		required_error: "Unidade do item de despesa não fornecida.",
-		invalid_type_error: "Tipo não válido para a unidade do item de despesa.",
+		error: zodTypeError({ required: "Unidade do item de despesa não fornecida.", invalidType: "Tipo não válido para a unidade do item de despesa." }),
 	}),
 	preco: z.number({
-		required_error: "Preço do item de despesa não fornecido.",
-		invalid_type_error: "Tipo não válido para o preço do item de despesa.",
+		error: zodTypeError({ required: "Preço do item de despesa não fornecido.", invalidType: "Tipo não válido para o preço do item de despesa." }),
 	}),
 	qtde: z.number({
-		required_error: "Quantidade do item de despesa não fornecida.",
-		invalid_type_error: "Tipo não válido para a quantidade do item de despesa.",
+		error: zodTypeError({ required: "Quantidade do item de despesa não fornecida.", invalidType: "Tipo não válido para a quantidade do item de despesa." }),
 	}),
 });
 export type TExpenseItem = z.infer<typeof ExpenseItemSchema>;
 
 const GeneralExpenseSchema = z.object({
 	rateio: z.string(),
-	identificador: z.string({ invalid_type_error: "Tipo não válido para o identificador da despesa." }).optional().nullable(),
+	identificador: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o identificador da despesa." }) }).optional().nullable(),
 	categoria: z.string(),
 	descricao: z.string(),
 	projeto: z.object({
@@ -92,60 +83,53 @@ const GeneralExpenseSchema = z.object({
 export const InsertExpenseSchema = z
 	.object({
 		rateio: z.string({
-			required_error: "Rateio da despesa não informado.",
-			invalid_type_error: "Tipo não válido para o rateio da despesa.",
+			error: zodTypeError({ required: "Rateio da despesa não informado.", invalidType: "Tipo não válido para o rateio da despesa." }),
 		}),
 		categoria: z.string({
-			required_error: "Categoria da despesa não informada.",
-			invalid_type_error: "Tipo não válido para a categoria da despesa.",
+			error: zodTypeError({ required: "Categoria da despesa não informada.", invalidType: "Tipo não válido para a categoria da despesa." }),
 		}),
 		descricao: z.string({
-			required_error: "Descrição da despesa não fornecida.",
-			invalid_type_error: "Tipo não válido para a descrição da despesa.",
+			error: zodTypeError({ required: "Descrição da despesa não fornecida.", invalidType: "Tipo não válido para a descrição da despesa." }),
 		}),
 		projeto: z.object({
-			id: z.string({ invalid_type_error: "Tipo não válido para o ID do projeto de referência." }).optional().nullable(),
-			nome: z.string({ invalid_type_error: "Tipo não válido para o nome do projeto de referência." }).optional().nullable(),
+			id: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID do projeto de referência." }) }).optional().nullable(),
+			nome: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o nome do projeto de referência." }) }).optional().nullable(),
 			identificador: z
 				.union([z.string(), z.number()], {
-					invalid_type_error: "Tipo não válido para o identificador do projeto de referência.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o identificador do projeto de referência." }),
 				})
 				.optional()
 				.nullable(),
-			tipo: z.string({ invalid_type_error: "Tipo não válido para o tipo do projeto de referência." }).optional().nullable(),
+			tipo: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o tipo do projeto de referência." }) }).optional().nullable(),
 		}),
 		ordemServico: ExpenseServiceOrderReferenceSchema.optional().nullable(),
 		metadados: ExpenseMetadataSchema.optional().nullable(),
-		idFormularioAlmoxarifado: z.string({ invalid_type_error: "Tipo não válido para o ID de formulário de almoxarifado." }).optional().nullable(),
+		idFormularioAlmoxarifado: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o ID de formulário de almoxarifado." }) }).optional().nullable(),
 		itens: z.array(ExpenseItemSchema),
 		total: z.number({
-			required_error: "Total da despesa não fornecido.",
-			invalid_type_error: "Tipo não válido para o total da despesa.",
+			error: zodTypeError({ required: "Total da despesa não fornecido.", invalidType: "Tipo não válido para o total da despesa." }),
 		}),
 		efetivacao: z.object({
-			efetivado: z.boolean({ invalid_type_error: "Tipo não válido para o status de efetivação da despesa." }).optional().nullable(),
+			efetivado: z.boolean({ error: zodTypeError({ invalidType: "Tipo não válido para o status de efetivação da despesa." }) }).optional().nullable(),
 			data: z
 				.string({
-					invalid_type_error: "Tipo não válido para data ou previsão de efetivação da despesa.",
+					error: zodTypeError({ invalidType: "Tipo não válido para data ou previsão de efetivação da despesa." }),
 				})
 				.datetime()
 				.optional()
 				.nullable(),
 		}),
 		criterioReferencia: z.boolean({
-			required_error: "Condição do critério de referência não informada.",
-			invalid_type_error: "Tipo não válido para condição do critério de referência.",
+			error: zodTypeError({ required: "Condição do critério de referência não informada.", invalidType: "Tipo não válido para condição do critério de referência." }),
 		}),
 		criterioCompetencia: z.boolean({
-			required_error: "Condição do critério de competência não informada.",
-			invalid_type_error: "Tipo não válido para condição do critério de competência.",
+			error: zodTypeError({ required: "Condição do critério de competência não informada.", invalidType: "Tipo não válido para condição do critério de competência." }),
 		}),
 		pagamentos: z.array(PaymentItemSchema),
 		autor: AuthorSchema,
 		dataInsercao: z
 			.string({
-				required_error: "Data de inserção não fornecida.",
-				invalid_type_error: "Tipo não válido para a data de inserção.",
+				error: zodTypeError({ required: "Data de inserção não fornecida.", invalidType: "Tipo não válido para a data de inserção." }),
 			})
 			.datetime({ message: "Formato inválido para data de inserção." }),
 	})
@@ -224,26 +208,21 @@ export const ExpenseSimplifiedProjection = {
 
 export const ExpenseQueryFilters = z.object({
 	search: z.string({
-		required_error: "Filtro de pesquisa não informado.",
-		invalid_type_error: "Tipo não válido para o filtro de pesquisa.",
+		error: zodTypeError({ required: "Filtro de pesquisa não informado.", invalidType: "Tipo não válido para o filtro de pesquisa." }),
 	}),
 	status: z.array(
 		z.enum(["PAGO", "PAGO PARCIAL", "PENDENTE"], {
-			required_error: "Status de filtro não informado.",
-			invalid_type_error: "Tipo não válido para status de filtro.",
+			error: zodTypeError({ required: "Status de filtro não informado.", invalidType: "Tipo não válido para status de filtro." }),
 		}),
 		{
-			required_error: "Lista de status de filtro não informada.",
-			invalid_type_error: "Tipo não válido para a lista de status de filtro.",
+			error: zodTypeError({ required: "Lista de status de filtro não informada.", invalidType: "Tipo não válido para a lista de status de filtro." }),
 		}
 	),
-	apportionments: z.array(z.string({ invalid_type_error: "Tipo não válido para o rateio da despesa." }), {
-		required_error: "Lista de rateios da despesa não informada.",
-		invalid_type_error: "Tipo não válido para lista de rasteios da despesa.",
+	apportionments: z.array(z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o rateio da despesa." }) }), {
+		error: zodTypeError({ required: "Lista de rateios da despesa não informada.", invalidType: "Tipo não válido para lista de rasteios da despesa." }),
 	}),
-	categories: z.array(z.string({ invalid_type_error: "Tipo não válido para a categoria da despesa." }), {
-		required_error: "Lista  a categorias da despesa não informada.",
-		invalid_type_error: "Tipo não válido para lista de categorias da despesa.",
+	categories: z.array(z.string({ error: zodTypeError({ invalidType: "Tipo não válido para a categoria da despesa." }) }), {
+		error: zodTypeError({ required: "Lista  a categorias da despesa não informada.", invalidType: "Tipo não válido para lista de categorias da despesa." }),
 	}),
 });
 export type TExpenseQueryFilters = z.infer<typeof ExpenseQueryFilters>;

@@ -6,6 +6,7 @@ import createHttpError from "http-errors";
 import { type Collection, type Filter, ObjectId } from "mongodb";
 import type { NextApiHandler } from "next";
 import z from "zod";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const projection = {
 	acessoAtivo: 1,
@@ -25,26 +26,26 @@ const projection = {
 };
 
 const GetUsersInputSchema = z.object({
-	id: z.string({ invalid_type_error: "Tipo não válido para ID." }).optional().nullable(),
+	id: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para ID." }) }).optional().nullable(),
 
-	search: z.string({ invalid_type_error: "Tipo não válido para filtro de pesquisa." }).optional().nullable(),
+	search: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para filtro de pesquisa." }) }).optional().nullable(),
 	activeOnly: z
 		.string({
-			invalid_type_error: "Tipo não válido para filtro de usuários ativos.",
+			error: zodTypeError({ invalidType: "Tipo não válido para filtro de usuários ativos." }),
 		})
 		.optional()
 		.nullable()
 		.transform((val) => val === "true"),
 	activeEmployeesOnly: z
 		.string({
-			invalid_type_error: "Tipo não válido para filtro de colaboradores ativos.",
+			error: zodTypeError({ invalidType: "Tipo não válido para filtro de colaboradores ativos." }),
 		})
 		.optional()
 		.nullable()
 		.transform((val) => val === "true"),
 	byPermission: z
 		.string({
-			invalid_type_error: "Tipo não válido para filtro de permissão.",
+			error: zodTypeError({ invalidType: "Tipo não válido para filtro de permissão." }),
 		})
 		.optional()
 		.nullable()

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ProductItemSchema, ServiceItemSchema } from "./crm/kits.schema";
+import { zodTypeError } from "@/lib/zod-errors";
 
 const GeneralContractRequestSchema = z.object({
 	idVendedor: z.string().optional().nullable(),
@@ -45,7 +46,7 @@ const GeneralContractRequestSchema = z.object({
 	tipoDaLigacao: z.enum(["NOVA", "EXISTENTE"]).nullable().optional(),
 	tipoDaInstalacao: z.enum(["URBANO", "RURAL"]).nullable().optional(),
 	homologacaoFastTrack: z.boolean().optional().nullable(),
-	observacoesHomologacao: z.string({ invalid_type_error: "Tipo não válido para as observações da homologação." }).optional().nullable(),
+	observacoesHomologacao: z.string({ error: zodTypeError({ invalidType: "Tipo não válido para as observações da homologação." }) }).optional().nullable(),
 	cepInstalacao: z.string(),
 	enderecoInstalacao: z.string(),
 	numeroResInstalacao: z.string().optional(),
@@ -130,52 +131,49 @@ const GeneralContractRequestSchema = z.object({
 	valorPadrao: z.number().nullable().optional(),
 	/** PAYMENT INFORMATION */
 	pagador: z.object({
-		nome: z.string({ required_error: "Nome do pagador não informado.", invalid_type_error: "Tipo não válido para o nome do pagador." }),
+		nome: z.string({ error: zodTypeError({ required: "Nome do pagador não informado.", invalidType: "Tipo não válido para o nome do pagador." }) }),
 		cpfCnpj: z.string({
-			required_error: "CPF ou CNPJ do pagador não informado.",
-			invalid_type_error: "Tipo não válido para o CPF ou CNPJ do pagador.",
+			error: zodTypeError({ required: "CPF ou CNPJ do pagador não informado.", invalidType: "Tipo não válido para o CPF ou CNPJ do pagador." }),
 		}),
-		telefone: z.string({ required_error: "Telefone do pagador não informado.", invalid_type_error: "Tipo não válido para o telefone do pagador." }),
+		telefone: z.string({ error: zodTypeError({ required: "Telefone do pagador não informado.", invalidType: "Tipo não válido para o telefone do pagador." }) }),
 		email: z
-			.string({ required_error: "Email do pagador não informado.", invalid_type_error: "Tipo não válido para o email do pagador." })
+			.string({ error: zodTypeError({ required: "Email do pagador não informado.", invalidType: "Tipo não válido para o email do pagador." }) })
 			.optional()
 			.nullable(),
 		localizacao: z.object({
 			cep: z
 				.string({
-					invalid_type_error: "Tipo não válido para o CEP do pagador.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o CEP do pagador." }),
 				})
 				.optional()
 				.nullable(),
 			uf: z.string({
-				required_error: "UF do pagador não informada.",
-				invalid_type_error: "Tipo não válido para a UF do pagador.",
+				error: zodTypeError({ required: "UF do pagador não informada.", invalidType: "Tipo não válido para a UF do pagador." }),
 			}),
 			cidade: z.string({
-				required_error: "Cidade do pagador não informada.",
-				invalid_type_error: "Tipo não válido para a cidade do pagador.",
+				error: zodTypeError({ required: "Cidade do pagador não informada.", invalidType: "Tipo não válido para a cidade do pagador." }),
 			}),
 			bairro: z
 				.string({
-					invalid_type_error: "Tipo não válido para o bairro do pagador.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o bairro do pagador." }),
 				})
 				.optional()
 				.nullable(),
 			endereco: z
 				.string({
-					invalid_type_error: "Tipo não válido para o endereço do pagador.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o endereço do pagador." }),
 				})
 				.optional()
 				.nullable(),
 			numeroOuIdentificador: z
 				.string({
-					invalid_type_error: "Tipo não válido para o número ou identificador do pagador.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o número ou identificador do pagador." }),
 				})
 				.optional()
 				.nullable(),
 			complemento: z
 				.string({
-					invalid_type_error: "Tipo não válido para o complemento do endereço do pagador.",
+					error: zodTypeError({ invalidType: "Tipo não válido para o complemento do endereço do pagador." }),
 				})
 				.optional()
 				.nullable(),
@@ -267,32 +265,25 @@ export const ContractRequestSimplified = {
 };
 export const ContractRequestsQueryFiltersSchema = z.object({
 	name: z.string({
-		required_error: "Filtro de pesquisa por nome não informado.",
-		invalid_type_error: "Tipo não válido para o filtro de pesquisa por nome.",
+		error: zodTypeError({ required: "Filtro de pesquisa por nome não informado.", invalidType: "Tipo não válido para o filtro de pesquisa por nome." }),
 	}),
 	cpfCnpj: z.string({
-		required_error: "Filtro de pesquisa por CPF/CNPJ não informado.",
-		invalid_type_error: "Tipo não válido para o filtro de pesquisa por CPF/CNPJ.",
+		error: zodTypeError({ required: "Filtro de pesquisa por CPF/CNPJ não informado.", invalidType: "Tipo não válido para o filtro de pesquisa por CPF/CNPJ." }),
 	}),
-	serviceTypes: z.array(z.string({ invalid_type_error: "Tipo não válido para o filtro de tipos de serviço." }), {
-		required_error: "Lista de filtro por tipos de serviço não informada.",
-		invalid_type_error: "Tipo não válido para o filtro por tipos de serviço.",
+	serviceTypes: z.array(z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de tipos de serviço." }) }), {
+		error: zodTypeError({ required: "Lista de filtro por tipos de serviço não informada.", invalidType: "Tipo não válido para o filtro por tipos de serviço." }),
 	}),
-	ufs: z.array(z.string({ invalid_type_error: "Tipo não válido para o filtro de estados." }), {
-		required_error: "Lista de filtro por estado não informada.",
-		invalid_type_error: "Tipo não válido para o filtro por estados.",
+	ufs: z.array(z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de estados." }) }), {
+		error: zodTypeError({ required: "Lista de filtro por estado não informada.", invalidType: "Tipo não válido para o filtro por estados." }),
 	}),
-	cities: z.array(z.string({ invalid_type_error: "Tipo não válido para o filtro de cidades." }), {
-		required_error: "Lista de filtro por cidade não informada.",
-		invalid_type_error: "Tipo não válido para o filtro por cidade.",
+	cities: z.array(z.string({ error: zodTypeError({ invalidType: "Tipo não válido para o filtro de cidades." }) }), {
+		error: zodTypeError({ required: "Lista de filtro por cidade não informada.", invalidType: "Tipo não válido para o filtro por cidade." }),
 	}),
 	pendingApproval: z.boolean({
-		required_error: "Flag de filtro por aprovações pendentes não informado.",
-		invalid_type_error: "Tipo não válido para a flag de filtro por aprovações pendentes.",
+		error: zodTypeError({ required: "Flag de filtro por aprovações pendentes não informado.", invalidType: "Tipo não válido para a flag de filtro por aprovações pendentes." }),
 	}),
 	pendingConfection: z.boolean({
-		required_error: "Flag de filtro por confecções pendentes não informado.",
-		invalid_type_error: "Tipo não válido para a flag de filtro por confecções pendentes.",
+		error: zodTypeError({ required: "Flag de filtro por confecções pendentes não informado.", invalidType: "Tipo não válido para a flag de filtro por confecções pendentes." }),
 	}),
 });
 export type TContractRequestsQueryFilters = z.infer<typeof ContractRequestsQueryFiltersSchema>;
